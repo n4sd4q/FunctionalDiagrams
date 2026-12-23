@@ -207,7 +207,8 @@ True
 
 ## How high an order can I compute?
 
-The number of diagrams grows factorially with the order. The Green function of the electron gas at fourth order:
+The number of diagrams grows factorially with the order. The Green function of fermions with a two-body interaction at fourth order,
+with the diagrams of Hartree type:
 
 ```mathematica
 green4 = -PerturbativeCorrelationFunction[Z0, {psi[x], psibar[y]}, interaction, {4}];
@@ -218,7 +219,8 @@ Length[DiagramTerms[green4]]
 706
 ```
 
-This takes about a second; the fifth order (8162 diagrams) about twenty seconds. Compute only the orders you need:
+The orders before it have 1, 2, 10 and 74, the fifth has 8162: each one costs over ten times the previous one. Compute only the orders
+you need:
 [Orders and simplification](Orders-and-Simplification#selecting-and-counting-orders).
 
 ## Does the package do the momentum integrals?

@@ -31,8 +31,8 @@ front of a picture times the values of its lines is the term.
 FunctionalDiagrams derives Feynman diagrams the way one does on paper: from a generating functional and an interaction, by
 functional derivatives with respect to the sources and the propagators. The diagrams are expressions, with labels as symbols:
 they can be compared up to relabelling, sorted into classes, differentiated again, checked against exact equations, evaluated in
-a few common cases, and drawn in Mathematica or exported as TikZ. The same diagrams hold in any dimension, at zero or finite
-temperature and on the Keldysh contour.
+a few common cases, and drawn in Mathematica or exported as TikZ. A label stands for position, time and any other index (also the
+branch of the Keldysh contour), so that the same diagrams serve at zero and at finite temperature.
 
 The [website](https://n4sd4q.github.io/FunctionalDiagrams/) shows the package on one page. The
 [showcase](https://n4sd4q.github.io/FunctionalDiagrams/Showcase/FunctionalDiagrams_Showcase.pdf) goes through the physics and the
@@ -111,8 +111,8 @@ disorder and QCD (quarks, gluons, ghosts).
 **Scope.** The package computes exact symbolic sums of diagrams; it is not a program for the numerical evaluation of
 Feynman integrals. It does the frequency sums at finite temperature (the momentum integrals stay symbolic), the loop
 integrals that reduce to nested one-loop ones in dimensional regularization, and one-loop QED. The number of diagrams
-grows factorially with the order: the Green function of the electron gas has 706 diagrams at fourth order and 8162 at
-fifth ([timings](https://github.com/n4sd4q/FunctionalDiagrams/wiki/FAQ#how-high-an-order-can-i-compute)). The pictures
+grows factorially with the order: for fermions with a two-body interaction the Green function has 706 at fourth order and
+8162 at fifth ([how far to go](https://github.com/n4sd4q/FunctionalDiagrams/wiki/FAQ#how-high-an-order-can-i-compute)). The pictures
 follow rules made for many-body diagrams and trees of vertex functions; other diagrams get a general layout, readable
 but not always as in a textbook.
 
