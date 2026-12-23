@@ -94,6 +94,8 @@ h1 { position: relative; margin: 0; font-size: 64px; line-height: 68px; font-wei
 .result { min-height: 24px; overflow-x: auto; overflow-y: hidden; }
 .result > svg { display: block; max-width: none; margin-right: 0 !important; }
 .fn { color: var(--accent); }
+a.fn { text-decoration: none; }
+a.fn:hover { text-decoration: underline; }
 .comment { color: var(--ink-3); }
 .string { color: var(--ink-2); }
 
@@ -152,6 +154,24 @@ figure { margin: 0; }
 .rows .what { max-width: 640px; color: var(--ink-2); }
 .rows .kind { color: var(--ink-3); font-size: 16px; }
 .rows.documents > li { grid-template-columns: 224px minmax(0, 1fr) 140px; }
+
+/* the functions of a package: a field to find one, the list by groups, what each does */
+.find { display: flex; align-items: baseline; gap: 16px; margin: 28px 0 0; }
+.find[hidden], .reference [hidden] { display: none; }
+.find input { width: 100%; max-width: 384px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--rule-strong); border-radius: 0;
+  background: none; color: var(--ink); font: 17px/24px var(--text); }
+.find input::placeholder { color: var(--ink-3); opacity: 1; }
+.find input:focus { outline: none; border-color: var(--accent); }
+.find span { color: var(--ink-3); font-size: 16px; }
+.rows.index .what { max-width: none; line-height: 26px; }
+.rows.index .what a { display: inline-block; margin-right: 12px; text-decoration: none; }
+.rows.index a:hover { text-decoration: underline; }
+.rows.index a.off { color: var(--rule-strong); }
+.entry { max-width: 720px; margin: 0 0 28px; }
+.entry h3 { margin: 0 0 4px; font: 16px/28px var(--code); }
+.entry h3 a { text-decoration: none; }
+.entry h3 a:hover, .entry:target h3 a { text-decoration: underline; }
+.entry p { margin: 0 0 8px; }
 .after { margin-top: 24px; }
 
 /* the foot of the page */
@@ -159,6 +179,11 @@ figure { margin: 0; }
 .foot p { max-width: 672px; margin: 0 0 8px; }
 
 /* narrow windows: the labels go over the cells, the names of the rows over their text */
+/* on a wide screen the top of the page stays in sight */
+@media (min-width: 1001px) {
+  html { scroll-padding-top: 80px; }
+  .top { position: sticky; top: 0; z-index: 2; padding: 20px 0 12px; background: var(--paper); }
+}
 @media (max-width: 1000px) {
   .page { padding: 0 24px; }
   .mark { position: static; display: block; margin: 0 0 12px -4px; }

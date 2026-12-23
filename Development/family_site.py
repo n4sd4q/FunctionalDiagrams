@@ -312,16 +312,22 @@ NAME = r"\$?[A-Za-z][A-Za-z0-9]*"
 TOKEN = re.compile(r'\(\*.*?\*\)|"(?:[^"\\]|\\.)*"|' + NAME, re.S)
 
 
+USAGE = re.compile(r'^(?:\w+`)*(%s)::usage\s*=\s*"((?:[^"\\]|\\.)*)"|^\(\* -{10,} (.+?) \*\)$' % NAME, re.M | re.S)
+
+
 def usage_names(*sources):
     """The names of a package: those with a usage message in its sources."""
-    return {n for text in sources for n in re.findall(r"^(%s)::usage" % NAME, text, re.M)}
+    return {m.group(1) for text in sources for m in USAGE.finditer(text) if m.group(1)}
 
 
 def highlight(code, names):
-    """Wolfram Language as HTML, with the names of the package, the comments and the strings marked."""
+    """Wolfram Language as HTML, with the names of the package, the comments and the strings marked; `names` may be a dictionary of the
+    pages that describe them, and the names are then links."""
     def token(m):
         t = m.group(0)
         kind = "comment" if t.startswith("(*") else "string" if t.startswith('"') else "fn" if t in names else None
+        if kind == "fn" and isinstance(names, dict):
+            return '\2<a class="fn" href="%s">%s</a>\2' % (names[t], esc(t))
         return '\2<span class="%s">%s</span>\2' % (kind, esc(t)) if kind else t
 
     parts = TOKEN.sub(token, code).split("\2")
@@ -454,6 +460,14 @@ def top(sections, away):
     return ('<header class="top"><nav aria-label="Sections"><ul>%s</ul></nav><ul class="away">%s</ul>'
             '<button class="theme" id="theme" type="button" aria-label="Switch between the light and the dark page">%s%s</button></header>'
             % (items(sections), items(away), MOON, SUN))
+
+
+def package_top(repo, gallery, home=""):
+    """The top of the pages of a package; `home` is the address of its first page, from the others."""
+    places = [("What it does", "#what"), ("Example", "#example"), ("Gallery", "#gallery"), ("Functions", "functions.html"),
+              ("Install", "#install"), ("Documentation", "#docs"), ("Cite", "#cite")]
+    return top([(text, url if url[0] != "#" else home + url) for text, url in places if gallery or url != "#gallery"],
+               [("All packages", HUB), ("GitHub", repo)])
 
 
 def title(name, white_logo):
@@ -606,7 +620,7 @@ def package_page(root, name, info, kernels, axis=None, typeset=False, one_sessio
     showcase, manual = "Showcase/%s_Showcase.pdf" % name, "Documentation/%s_Manual.pdf" % name
     readme, paclet, cff = Readme(os.path.join(root, "README.md")), read(info), read("CITATION.cff")
     link, formulas = Links(repo, site, {"installation": "install"}), Formulas()
-    names = usage_names(*map(read, kernels))
+    names = {n: "functions.html#" + n for n in usage_names(*map(read, kernels))}
     copyable = Copyable(names)
     css, colours = stylesheet(name)
 
@@ -658,9 +672,7 @@ def package_page(root, name, info, kernels, axis=None, typeset=False, one_sessio
     bibtex = ("@software{africani_%s,\n  author  = {Africani, Nazzareno},\n  title   = {{%s}: %s},\n  version = {%s},\n"
               "  year    = {%s},\n  url     = {%s}\n}" % (name.lower(), name, about_cited, version, date[:4], repo))
 
-    places = [("What it does", "#what"), ("Example", "#example"), ("Gallery", "#gallery"), ("Install", "#install"), ("Documentation", "#docs"),
-              ("Cite", "#cite")]
-    body = f"""{top([p for p in places if gallery or p[1] != "#gallery"], [("All packages", HUB), ("GitHub", repo)])}
+    body = f"""{package_top(repo, bool(gallery))}
 <main id="main">
 <div class="opening">
 {title(name, read("Logo", name + "_logo_white.svg"))}
@@ -699,3 +711,162 @@ def package_page(root, name, info, kernels, axis=None, typeset=False, one_sessio
                "     PDFs, with the common look of the packages: edit those, then run python3 Development/make_site.py." % (name, info))
     return page("%s: %s" % (name, tagline), "%s: %s. %s." % (name, tagline, plain[:1].upper() + plain[1:]), site,
                 icon_link(root, "Logo", name + "_logo_small.svg"), css, colours, formulas.fill(body), comment)
+
+
+# ------------------------------------------------------------------------------------------------ the functions of a package
+LETTERS = dict(zip("Alpha Beta Gamma Delta Epsilon Zeta Eta Theta Kappa Lambda Mu Nu Xi Pi Rho Sigma Tau Phi CurlyPhi Chi Psi Omega".split(),
+                   "αβγδϵζηθκλμνξπρστϕφχψω"))
+CHARACTERS = dict(LETTERS, CapitalGamma="Γ", CapitalDelta="Δ", CapitalTheta="Θ", CapitalLambda="Λ", CapitalSigma="Σ", CapitalPhi="Φ",
+                  CapitalPsi="Ψ", CapitalOmega="Ω", ADoubleDot="ä", EAcute="é", CenterDot="·", Conjugate="*", Dagger="†", Dash="–",
+                  DownArrow="↓", UpArrow="↑", Ellipsis="…", Integral="∫", PartialD="∂", PlusMinus="±", Rule="->", Times="×", SmallCircle="∘",
+                  ScriptCapitalF="ℱ", ScriptCapitalG="𝒢", ScriptL="ℓ")
+ATOM = re.compile(r"\$?[^\W\d_][^\W_]*(?:`[^\W\d_][^\W_]*)*`?|\d+(?:\.\d+)?")          # a name, perhaps with its context, or a number
+JOINED = re.compile(r"\s*(?:->|:>|/\.|\*\*|==|<>)\s*")                                    # what holds two pieces of code together
+
+
+def wolfram_string(text):
+    """The characters of a string of a .wl file, from its source."""
+    def character(m):
+        t = m.group(0)
+        if t.startswith("\\["):
+            return CHARACTERS.get(t[2:-1]) or fail("the character %s has no entry in CHARACTERS" % t)
+        return {"\\n": "\n", "\\t": " ", "\\\n": ""}.get(t, t[1])
+    return re.sub(r"\\\[\w+\]|\\.", character, text, flags=re.S)
+
+
+def closing(text, k):
+    """The end of the bracket (or of the string) that opens at text[k], or None."""
+    pairs, stack = {"[": "]", "{": "}", "(": ")"}, []
+    while k < len(text):
+        if text[k] == '"':
+            k = text.find('"', k + 1)
+            if k < 0:
+                return None
+        elif text.startswith("<|", k) or text.startswith("|>", k):
+            stack.append("|>") if text[k] == "<" else stack.pop() if stack else None
+            k += 1
+        elif text[k] in pairs:
+            stack.append(pairs[text[k]])
+        elif text[k] in "])}":
+            if not stack or stack.pop() != text[k]:
+                return None
+        k += 1
+        if not stack:
+            return k
+    return None
+
+
+def code_at(text, k, names, inside=False):
+    """The end of the code that begins at text[k], or None if a word of the sentence begins there: a call, a name of the package, a
+    string, a list, an association, and what a rule or a product joins to them (`inside`: after a rule, where any name is code)."""
+    if text[k] in '"{' or text.startswith("<|", k):
+        end = closing(text, k)
+        if end is None:
+            return None
+    else:
+        m = ATOM.match(text, k)
+        if not m:
+            return None
+        end = m.end()
+        called = end < len(text) and text[end] == "["
+        while end < len(text) and text[end] == "[":
+            end = closing(text, end)
+            if end is None:
+                return None
+        rule = re.match(r"\s*(?:->|:>)\s*\S", text[end:])
+        if not (inside or called or rule or m.group(0) in names or m.group(0)[0] == "$" or m.group(0)[-1] == "`"):
+            return None
+    more = JOINED.match(text, end)
+    after = more and more.end() < len(text) and code_at(text, more.end(), names, True)
+    return after or end
+
+
+def description(text, names, own):
+    """The text of a usage message as HTML: its code in the typeface of the code, with links to the other functions."""
+    others = {n: "#" + n for n in names if n != own}
+    paragraphs = []
+    for paragraph in filter(str.strip, text.split("\n")):
+        out, k, words = [], 0, 0
+        while k < len(paragraph):
+            starts = k == 0 or not (paragraph[k - 1].isalnum() or paragraph[k - 1] in "$_")
+            end = code_at(paragraph, k, names) if starts else None
+            if end:
+                out += [html.escape(paragraph[words:k], quote=False), "<code>%s</code>" % highlight(paragraph[k:end], others)]
+                k = words = end
+            else:
+                k += 1
+        paragraphs.append("<p>%s</p>" % "".join(out + [html.escape(paragraph[words:], quote=False)]))
+    return "".join(paragraphs)
+
+
+def functions_page(root, name, kernels):
+    """The reference of a package: what each of its functions does, from the usage messages of its `kernels`, in the groups that
+    their comments make ("(* ------------ the title of a group *)"); what is before the first group belongs to the package itself."""
+    def read(*path):
+        with open(os.path.join(root, *path), encoding="utf-8") as fh:
+            return fh.read()
+
+    package, groups = "the package", {}
+    for text in map(read, kernels):
+        group = package
+        for m in USAGE.finditer(text):
+            if m.group(3):
+                group = m.group(3)
+            else:
+                groups.setdefault(group, []).append((m.group(1), wolfram_string(m.group(2))))
+    groups = {g: groups[g] for g in sorted((g for g in groups if groups[g]), key=lambda g: g == package)}      # the package itself at the end
+    names = {n for entries in groups.values() for n, _ in entries}
+    example = next(n for n in re.findall(NAME, need(r"```mathematica\n(.*?)```", read("README.md"), "the opening").group(1)) if n in names)
+    capital = lambda text: text[:1].upper() + text[1:]
+    place = lambda group: re.sub(r"\W+", "-", group.lower())
+    index = rows([('<a href="#%s">%s</a>' % (place(g), esc(capital(g))),
+                   " ".join('<a href="#%s"><code>%s</code></a>' % (n, n) for n, _ in entries)) for g, entries in groups.items()], "index")
+    entries = "\n".join('<section id="%s"><h2>%s</h2>\n%s</section>' % (place(g), esc(capital(g)), "\n".join(
+        '<div class="entry" id="%s"><h3><a href="#%s">%s</a></h3>%s</div>' % (n, n, n, description(text, names, n)) for n, text in entries))
+        for g, entries in groups.items())
+    manual = "Documentation/%s_Manual.pdf" % name
+    css, colours = stylesheet(name)
+    about = "What each of the %d functions and variables of %s does" % (len(names), name)
+    body = f"""{package_top(OWNER + "/" + name, "\n## Gallery\n" in read("README.md"), "./")}
+<main id="main" class="reference">
+<div class="opening">
+{title("Functions", read("Logo", name + "_logo_white.svg"))}
+<p class="about">{about}: the text that <code>?</code> prints in Mathematica, as in <code>?{example}</code>. The
+<a href="{manual}">manual</a> (PDF, {pdf_pages(os.path.join(root, manual))} pages) has the options and an example of each.</p>
+</div>
+<div id="find" class="find" hidden><input type="search" id="query" placeholder="Find a function or a word" aria-label="Find a function or a word"
+autocomplete="off" spellcheck="false"><span id="found" aria-live="polite"></span></div>
+{index}
+{entries}
+</main>
+<footer class="foot"><p><a href="./">{name}</a> is written by Nazzareno Africani, SISSA, Trieste.</p></footer>
+<script>
+{FIND}</script>"""
+    comment = ("The functions of %s, written by Development/make_site.py from the usage messages of the package:\n"
+               "     edit those, then run python3 Development/make_site.py." % name)
+    return page("The functions of %s" % name, about + ".", HUB + name + "/functions.html",
+                icon_link(root, "Logo", name + "_logo_small.svg"), css, colours, body, comment)
+
+
+# the field that keeps the functions whose name or description has the words written in it; "/" goes to the field
+FIND = """(function () {
+  var field = document.getElementById('query'), found = document.getElementById('found');
+  var entries = [].slice.call(document.querySelectorAll('.entry')), text = entries.map(function (e) { return e.textContent.toLowerCase(); });
+  function update() {
+    var words = field.value.toLowerCase().split(/\\s+/).filter(Boolean), shown = {}, count = 0;
+    entries.forEach(function (e, k) {
+      var yes = words.every(function (w) { return text[k].indexOf(w) >= 0; });
+      e.hidden = !yes; shown[e.id] = yes; count += yes;
+    });
+    document.querySelectorAll('.reference section').forEach(function (s) { s.hidden = !s.querySelector('.entry:not([hidden])'); });
+    document.querySelectorAll('.index code').forEach(function (c) { c.parentNode.classList.toggle('off', !shown[c.textContent]); });
+    found.textContent = words.length ? count + (count === 1 ? ' function' : ' functions') : '';
+  }
+  document.getElementById('find').hidden = false;
+  field.addEventListener('input', update);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== field) { e.preventDefault(); field.focus(); }
+  });
+  if (field.value) update();
+})();
+"""

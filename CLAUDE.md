@@ -84,6 +84,9 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
 - `Development/benchmark.wl` — timings of about fifty representative calculations (`--list`; a case or group by name,
   `--runs 3` for the minimum of three runs), each output compared with its reference in `build/optim/reference/`
   (`--save`, from the code before a change), so that a faster package is checked to give exactly the same results.
+- `functions.html` — what each function does, on the website: the usage messages of the kernel in the groups of its comments
+  (`(* ------------ title *)` before the first message of a group), written by `make_site.py`; the names in the code of the
+  examples link to it.
 - `index.html` — the website (GitHub Pages: https://n4sd4q.github.io/FunctionalDiagrams/), **generated** by `python3
   Development/make_site.py` from the README (the opening with its diagrams, "- Name: what it is" in What it does, the first
   example, the gallery, installation, the table of the documents, checks, related software), `PacletInfo.wl`, `CITATION.cff` and

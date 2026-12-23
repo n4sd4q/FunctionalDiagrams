@@ -236,6 +236,7 @@ problems: the wiki's [Installation](https://github.com/n4sd4q/FunctionalDiagrams
 | [Website](https://n4sd4q.github.io/FunctionalDiagrams/) | the package on one page, with the demo video |
 | [Showcase](https://n4sd4q.github.io/FunctionalDiagrams/Showcase/FunctionalDiagrams_Showcase.pdf) (PDF) | the physics step by step, for the electron gas and φ⁴ theory |
 | [Manual](https://n4sd4q.github.io/FunctionalDiagrams/Documentation/FunctionalDiagrams_Manual.pdf) (PDF) | every function, option and convention |
+| [Functions](https://n4sd4q.github.io/FunctionalDiagrams/functions.html) | what each function does, in groups, with a field to find one |
 | [Guided tour](Examples.wl) | a notebook to run: in the paclet, or [to download](https://n4sd4q.github.io/FunctionalDiagrams/Examples.nb) |
 | [Map of the functions](https://n4sd4q.github.io/FunctionalDiagrams/Documentation/function_map.html) | the public functions by their role in a calculation; select one to read its usage message and to see what it uses |
 | [Wiki](https://github.com/n4sd4q/FunctionalDiagrams/wiki) | practical guides, the conventions and a FAQ |
