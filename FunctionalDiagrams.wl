@@ -8887,33 +8887,12 @@ $publicNames = {"IntegralOver", "DeltaFunction", "GrassmannProduct", "DummyVaria
 With[{bad = Select[$publicNames, With[{sym = Symbol[#]}, Context[sym]] =!= "FunctionalDiagrams`" &]},
   If[bad =!= {}, Message[FunctionalDiagrams::clash, bad]]];
 
-(* the banner shown when the package is loaded in a notebook: the logo (the exchange vacuum diagram on a badge in the
-   gradient of the family of packages, the geometry of Development/make_logo.py in a 128 x 128 box, y upwards), the attribution "FunctionalDiagrams, by
+(* the banner shown when the package is loaded in a notebook: the logo (the exchange vacuum diagram on the accent of
+   the package, the geometry of Development/make_logo.py in a 128 x 128 box, y upwards), the attribution "FunctionalDiagrams, by
    Nazzareno Africani" word for word (term (b) of NOTICE), the version, license and how to cite, with links to the
    repository and the manual; built here, printed by the footer only when $Notebooks *)
-$logoStart = RGBColor[23/255, 59/255, 108/255];
-$logoEnd = RGBColor[24/255, 117/255, 143/255];
 $logoAccent = RGBColor[24/255, 88/255, 126/255];
 $logoLight = RGBColor[152/255, 216/255, 228/255];
-(* the badge as make_logo.py draws it: the rounded square (corners of radius 28) in the gradient from $logoStart at the
-   top left to $logoEnd at the bottom right, under a soft white light centred at (36, 108), of radius 96 and opacity 0.2
-   at its centre. A mesh of rings around the centre, each vertex with its colour (VertexColors, from Mathematica 12.1;
-   the colours are interpolated linearly on each triangle, so the gradient is exact and the light nearly so) *)
-logoBadgeOutline[] := N[Join @@ Table[
-    With[{c = {{100, 100}, {28, 100}, {28, 28}, {100, 28}}[[q]], next = {{28, 100}, {28, 28}, {100, 28}, {100, 100}}[[q]],
-       side = {Cos[90 q Degree], Sin[90 q Degree]}},
-      Join[Table[c + 28 {Cos[a Degree], Sin[a Degree]}, {a, 90 (q - 1), 90 q - 15, 15}],
-        Table[c + 28 side + s (next - c), {s, 0, 5/6, 1/6}]]], {q, 4}]];
-logoBadgeColour[{x_, y_}] := With[{t = (x + 128 - y)/256, a = 0.2 Max[0, 1 - Norm[{x, y} - {36, 108}]/96]},
-   Blend[{Blend[{$logoStart, $logoEnd}, t], White}, a]];
-logoBadge[] := Module[{outline = logoBadgeOutline[], rings = 4, n, points},
-    n = Length[outline];
-    points = Prepend[Join @@ Table[{64., 64.} + k/rings (# - {64., 64.}) & /@ outline, {k, rings}], {64., 64.}];
-    GraphicsComplex[points,
-      Polygon[Join[Table[{1, 1 + i, 2 + Mod[i, n]}, {i, n}],
-        Join @@ Join @@ Table[With[{a = 1 + (k - 1) n + i, b = 2 + (k - 1) n + Mod[i, n]}, {{a, b, b + n}, {a, b + n, a + n}}],
-          {k, rings - 1}, {i, n}]]],
-      VertexColors -> (logoBadgeColour /@ points)]];
 logoWavyPoints[{ax_, ay_}, {bx_, by_}, amplitude_, halfwaves_, n_:120] :=
   Module[{length = Sqrt[(bx - ax)^2 + (by - ay)^2], nx, ny},
     {nx, ny} = {-(by - ay), bx - ax}/length;
@@ -8931,9 +8910,7 @@ packageLogo[size_:30, small_:True] :=
   Module[{r, loop, wave, amplitude, halfwaves},
     {r, loop, wave, amplitude, halfwaves} = If[small, {42, 12, 10, 9, 4}, {38, 6.5, 6, 7.5, 6}];
     Graphics[{
-       logoBadge[],
-       {EdgeForm[{White, Opacity[0.16], Thickness[2/128]}], FaceForm[None],
-        Rectangle[{1, 1}, {127, 127}, RoundingRadius -> 27]},
+       $logoAccent, Rectangle[{0, 0}, {128, 128}, RoundingRadius -> 16],
        CapForm["Round"], JoinForm["Round"], $logoLight, Thickness[wave/128],
        Line[logoWavyPoints[{64 - r, 64}, {64 + r, 64}, amplitude, halfwaves]],
        White, Thickness[loop/128], Circle[{64, 64}, r],

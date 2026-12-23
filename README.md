@@ -41,8 +41,8 @@ PDF); the [guided tour](Examples.wl) is a notebook, the [wiki](https://github.co
 and the conventions, and one line [installs it](#installation).
 
 <a href="https://n4sd4q.github.io/FunctionalDiagrams/Media/demo.mp4"><img src="Media/demo_preview.webp" width="760" alt="Preview of the
-demo video: the Luttinger–Ward functional and its derivatives Σ and Γ⁰, the Bethe–Salpeter and parquet equations of the
-electron gas, Hedin's equations"></a>
+demo video: the Luttinger–Ward functional and its derivatives Σ and Γ⁰, the Green function to second order, the self-energy
+of a local interaction in closed form, the anomalous magnetic moment of the electron"></a>
 
 ## What it does
 

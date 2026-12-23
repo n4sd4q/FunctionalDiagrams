@@ -47,6 +47,9 @@ def themed(svg, name, accent, tint):
     svg = re.sub(r'(fill|stroke)="rgb\(([^)]*)\)"', paint, svg)
     svg = re.sub(r'<path fill-rule="evenodd" fill="rgb\(100%, 99\.99\d*%, 100%\)"[^>]*/>\s*', "", svg)      # the page of the front end
     svg = re.sub(r'<path[^>]*stroke="rgb\(50%, 50%, 50%\)"[^>]*>', grid_line, svg)
+    # the other greys, those of the lines that join a label to its curve, are the ink of the page made lighter
+    svg = re.sub(r'stroke="rgb\((\d+\.\d+)%, \1%, \1%\)" stroke-opacity="1"',
+                 lambda m: 'stroke="currentColor" stroke-opacity="%.2f"' % (1 - float(m.group(1)) / 100), svg)
     others = {c for c in re.findall(r'(?:fill|stroke)="(rgb\([^)]*\))"', svg) if c != "rgb(100%, 100%, 100%)"}
     if others:      # its own colours: black stays black
         print("  %s has colours of its own: %s" % (name, ", ".join(sorted(others)[:3])))
