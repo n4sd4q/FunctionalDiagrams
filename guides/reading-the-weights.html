@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FunctionalDiagrams: Reading the weights</title>
+<meta name="description" content="DiagramPlot writes a number in front of every picture: its weight. The rule is the one of the textbooks: the weight, times the values of the elements of th">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCI+Cjx0aXRsZT5GdW5jdGlvbmFsRGlhZ3JhbXM8L3RpdGxlPgo8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjE2IiBmaWxsPSIjMTg1ODdFIi8+CjxwYXRoIGQ9Ik0gMjYuMDAgNjQuMDAgTCAyNi4zMiA2NC4wMSBMIDI2LjYzIDY0LjA2IEwgMjYuOTUgNjQuMTMgTCAyNy4yNyA2NC4yMyBMIDI3LjU4IDY0LjM2IEwgMjcuOTAgNjQuNTEgTCAyOC4yMiA2NC42OSBMIDI4LjUzIDY0Ljg4IEwgMjguODUgNjUuMTAgTCAyOS4xNyA2NS4zMyBMIDI5LjQ4IDY1LjU3IEwgMjkuODAgNjUuODIgTCAzMC4xMiA2Ni4wOCBMIDMwLjQzIDY2LjM0IEwgMzAuNzUgNjYuNjAgTCAzMS4wNyA2Ni44NSBMIDMxLjM4IDY3LjEwIEwgMzEuNzAgNjcuMzMgTCAzMi4wMiA2Ny41NSBMIDMyLjMzIDY3Ljc1IEwgMzIuNjUgNjcuOTMgTCAzMi45NyA2OC4wNyBMIDMzLjI4IDY4LjE5IEwgMzMuNjAgNjguMjggTCAzMy45MiA2OC4zMyBMIDM0LjIzIDY4LjM0IEwgMzQuNTUgNjguMzIgTCAzNC44NyA2OC4yNSBMIDM1LjE4IDY4LjEzIEwgMzUuNTAgNjcuOTggTCAzNS44MiA2Ny43NyBMIDM2LjEzIDY3LjUzIEwgMzYuNDUgNjcuMjMgTCAzNi43NyA2Ni44OSBMIDM3LjA4IDY2LjUxIEwgMzcuNDAgNjYuMDkgTCAzNy43MiA2NS42MiBMIDM4LjAzIDY1LjExIEwgMzguMzUgNjQuNTcgTCAzOC42NyA2NC4wMCBMIDM4Ljk4IDYzLjQxIEwgMzkuMzAgNjIuODMgTCAzOS42MiA2Mi4yNSBMIDM5LjkzIDYxLjY4IEwgNDAuMjUgNjEuMTMgTCA0MC41NyA2MC42MCBMIDQwLjg4IDYwLjA4IEwgNDEuMjAgNTkuNTkgTCA0MS41MiA1OS4xMyBMIDQxLjgzIDU4LjcwIEwgNDIuMTUgNTguMzAgTCA0Mi40NyA1Ny45MyBMIDQyLjc4IDU3LjYxIEwgNDMuMTAgNTcuMzIgTCA0My40MiA1Ny4wNyBMIDQzLjczIDU2Ljg3IEwgNDQuMDUgNTYuNzEgTCA0NC4zNyA1Ni41OSBMIDQ0LjY4IDU2LjUyIEwgNDUuMDAgNTYuNTAgTCA0NS4zMiA1Ni41MiBMIDQ1LjYzIDU2LjU5IEwgNDUuOTUgNTYuNzEgTCA0Ni4yNyA1Ni44NyBMIDQ2LjU4IDU3LjA3IEwgNDYuOTAgNTcuMzIgTCA0Ny4yMiA1Ny42MSBMIDQ3LjUzIDU3LjkzIEwgNDcuODUgNTguMzAgTCA0OC4xNyA1OC43MCBMIDQ4LjQ4IDU5LjEzIEwgNDguODAgNTkuNTkgTCA0OS4xMiA2MC4wOCBMIDQ5LjQzIDYwLjYwIEwgNDkuNzUgNjEuMTMgTCA1MC4wNyA2MS42OCBMIDUwLjM4IDYyLjI1IEwgNTAuNzAgNjIuODMgTCA1MS4wMiA2My40MSBMIDUxLjMzIDY0LjAwIEwgNTEuNjUgNjQuNTkgTCA1MS45NyA2NS4xNyBMIDUyLjI4IDY1Ljc1IEwgNTIuNjAgNjYuMzIgTCA1Mi45MiA2Ni44NyBMIDUzLjIzIDY3LjQwIEwgNTMuNTUgNjcuOTIgTCA1My44NyA2OC40MSBMIDU0LjE4IDY4Ljg3IEwgNTQuNTAgNjkuMzAgTCA1NC44MiA2OS43MCBMIDU1LjEzIDcwLjA3IEwgNTUuNDUgNzAuMzkgTCA1NS43NyA3MC42OCBMIDU2LjA4IDcwLjkzIEwgNTYuNDAgNzEuMTMgTCA1Ni43MiA3MS4yOSBMIDU3LjAzIDcxLjQxIEwgNTcuMzUgNzEuNDggTCA1Ny42NyA3MS41MCBMIDU3Ljk4IDcxLjQ4IEwgNTguMzAgNzEuNDEgTCA1OC42MiA3MS4yOSBMIDU4LjkzIDcxLjEzIEwgNTkuMjUgNzAuOTMgTCA1OS41NyA3MC42OCBMIDU5Ljg4IDcwLjM5IEwgNjAuMjAgNzAuMDcgTCA2MC41MiA2OS43MCBMIDYwLjgzIDY5LjMwIEwgNjEuMTUgNjguODcgTCA2MS40NyA2OC40MSBMIDYxLjc4IDY3LjkyIEwgNjIuMTAgNjcuNDAgTCA2Mi40MiA2Ni44NyBMIDYyLjczIDY2LjMyIEwgNjMuMDUgNjUuNzUgTCA2My4zNyA2NS4xNyBMIDYzLjY4IDY0LjU5IEwgNjQuMDAgNjQuMDAgTCA2NC4zMiA2My40MSBMIDY0LjYzIDYyLjgzIEwgNjQuOTUgNjIuMjUgTCA2NS4yNyA2MS42OCBMIDY1LjU4IDYxLjEzIEwgNjUuOTAgNjAuNjAgTCA2Ni4yMiA2MC4wOCBMIDY2LjUzIDU5LjU5IEwgNjYuODUgNTkuMTMgTCA2Ny4xNyA1OC43MCBMIDY3LjQ4IDU4LjMwIEwgNjcuODAgNTcuOTMgTCA2OC4xMiA1Ny42MSBMIDY4LjQzIDU3LjMyIEwgNjguNzUgNTcuMDcgTCA2OS4wNyA1Ni44NyBMIDY5LjM4IDU2LjcxIEwgNjkuNzAgNTYuNTkgTCA3MC4wMiA1Ni41MiBMIDcwLjMzIDU2LjUwIEwgNzAuNjUgNTYuNTIgTCA3MC45NyA1Ni41OSBMIDcxLjI4IDU2LjcxIEwgNzEuNjAgNTYuODcgTCA3MS45MiA1Ny4wNyBMIDcyLjIzIDU3LjMyIEwgNzIuNTUgNTcuNjEgTCA3Mi44NyA1Ny45MyBMIDczLjE4IDU4LjMwIEwgNzMuNTAgNTguNzAgTCA3My44MiA1OS4xMyBMIDc0LjEzIDU5LjU5IEwgNzQuNDUgNjAuMDggTCA3NC43NyA2MC42MCBMIDc1LjA4IDYxLjEzIEwgNzUuNDAgNjEuNjggTCA3NS43MiA2Mi4yNSBMIDc2LjAzIDYyLjgzIEwgNzYuMzUgNjMuNDEgTCA3Ni42NyA2NC4wMCBMIDc2Ljk4IDY0LjU5IEwgNzcuMzAgNjUuMTcgTCA3Ny42MiA2NS43NSBMIDc3LjkzIDY2LjMyIEwgNzguMjUgNjYuODcgTCA3OC41NyA2Ny40MCBMIDc4Ljg4IDY3LjkyIEwgNzkuMjAgNjguNDEgTCA3OS41MiA2OC44NyBMIDc5LjgzIDY5LjMwIEwgODAuMTUgNjkuNzAgTCA4MC40NyA3MC4wNyBMIDgwLjc4IDcwLjM5IEwgODEuMTAgNzAuNjggTCA4MS40MiA3MC45MyBMIDgxLjczIDcxLjEzIEwgODIuMDUgNzEuMjkgTCA4Mi4zNyA3MS40MSBMIDgyLjY4IDcxLjQ4IEwgODMuMDAgNzEuNTAgTCA4My4zMiA3MS40OCBMIDgzLjYzIDcxLjQxIEwgODMuOTUgNzEuMjkgTCA4NC4yNyA3MS4xMyBMIDg0LjU4IDcwLjkzIEwgODQuOTAgNzAuNjggTCA4NS4yMiA3MC4zOSBMIDg1LjUzIDcwLjA3IEwgODUuODUgNjkuNzAgTCA4Ni4xNyA2OS4zMCBMIDg2LjQ4IDY4Ljg3IEwgODYuODAgNjguNDEgTCA4Ny4xMiA2Ny45MiBMIDg3LjQzIDY3LjQwIEwgODcuNzUgNjYuODcgTCA4OC4wNyA2Ni4zMiBMIDg4LjM4IDY1Ljc1IEwgODguNzAgNjUuMTcgTCA4OS4wMiA2NC41OSBMIDg5LjMzIDY0LjAwIEwgODkuNjUgNjMuNDMgTCA4OS45NyA2Mi44OSBMIDkwLjI4IDYyLjM4IEwgOTAuNjAgNjEuOTEgTCA5MC45MiA2MS40OSBMIDkxLjIzIDYxLjExIEwgOTEuNTUgNjAuNzcgTCA5MS44NyA2MC40NyBMIDkyLjE4IDYwLjIzIEwgOTIuNTAgNjAuMDIgTCA5Mi44MiA1OS44NyBMIDkzLjEzIDU5Ljc1IEwgOTMuNDUgNTkuNjggTCA5My43NyA1OS42NiBMIDk0LjA4IDU5LjY3IEwgOTQuNDAgNTkuNzIgTCA5NC43MiA1OS44MSBMIDk1LjAzIDU5LjkzIEwgOTUuMzUgNjAuMDcgTCA5NS42NyA2MC4yNSBMIDk1Ljk4IDYwLjQ1IEwgOTYuMzAgNjAuNjcgTCA5Ni42MiA2MC45MCBMIDk2LjkzIDYxLjE1IEwgOTcuMjUgNjEuNDAgTCA5Ny41NyA2MS42NiBMIDk3Ljg4IDYxLjkyIEwgOTguMjAgNjIuMTggTCA5OC41MiA2Mi40MyBMIDk4LjgzIDYyLjY3IEwgOTkuMTUgNjIuOTAgTCA5OS40NyA2My4xMiBMIDk5Ljc4IDYzLjMxIEwgMTAwLjEwIDYzLjQ5IEwgMTAwLjQyIDYzLjY0IEwgMTAwLjczIDYzLjc3IEwgMTAxLjA1IDYzLjg3IEwgMTAxLjM3IDYzLjk0IEwgMTAxLjY4IDYzLjk5IEwgMTAyLjAwIDY0LjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5OEQ4RTQiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxjaXJjbGUgY3g9IjY0IiBjeT0iNjQiIHI9IjM4IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjYuNSIvPgo8cGF0aCBkPSJNIDU2LjQ2IDI2LjAwIEwgNzEuNTQgMTYuNjQgTCA3MS41NCAzNS4zNiBaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNIDcxLjU0IDEwMi4wMCBMIDU2LjQ2IDExMS4zNiBMIDU2LjQ2IDkyLjY0IFoiIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9IjI2IiBjeT0iNjQiIHI9IjciIGZpbGw9IndoaXRlIi8+CjxjaXJjbGUgY3g9IjEwMiIgY3k9IjY0IiByPSI3IiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<div class="bar"><nav aria-label="Main"><a class="name" href="../index.html"><svg aria-hidden="true"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="16" fill="#18587E"/>
+<path d="M 26.00 64.00 L 26.32 64.01 L 26.63 64.06 L 26.95 64.13 L 27.27 64.23 L 27.58 64.36 L 27.90 64.51 L 28.22 64.69 L 28.53 64.88 L 28.85 65.10 L 29.17 65.33 L 29.48 65.57 L 29.80 65.82 L 30.12 66.08 L 30.43 66.34 L 30.75 66.60 L 31.07 66.85 L 31.38 67.10 L 31.70 67.33 L 32.02 67.55 L 32.33 67.75 L 32.65 67.93 L 32.97 68.07 L 33.28 68.19 L 33.60 68.28 L 33.92 68.33 L 34.23 68.34 L 34.55 68.32 L 34.87 68.25 L 35.18 68.13 L 35.50 67.98 L 35.82 67.77 L 36.13 67.53 L 36.45 67.23 L 36.77 66.89 L 37.08 66.51 L 37.40 66.09 L 37.72 65.62 L 38.03 65.11 L 38.35 64.57 L 38.67 64.00 L 38.98 63.41 L 39.30 62.83 L 39.62 62.25 L 39.93 61.68 L 40.25 61.13 L 40.57 60.60 L 40.88 60.08 L 41.20 59.59 L 41.52 59.13 L 41.83 58.70 L 42.15 58.30 L 42.47 57.93 L 42.78 57.61 L 43.10 57.32 L 43.42 57.07 L 43.73 56.87 L 44.05 56.71 L 44.37 56.59 L 44.68 56.52 L 45.00 56.50 L 45.32 56.52 L 45.63 56.59 L 45.95 56.71 L 46.27 56.87 L 46.58 57.07 L 46.90 57.32 L 47.22 57.61 L 47.53 57.93 L 47.85 58.30 L 48.17 58.70 L 48.48 59.13 L 48.80 59.59 L 49.12 60.08 L 49.43 60.60 L 49.75 61.13 L 50.07 61.68 L 50.38 62.25 L 50.70 62.83 L 51.02 63.41 L 51.33 64.00 L 51.65 64.59 L 51.97 65.17 L 52.28 65.75 L 52.60 66.32 L 52.92 66.87 L 53.23 67.40 L 53.55 67.92 L 53.87 68.41 L 54.18 68.87 L 54.50 69.30 L 54.82 69.70 L 55.13 70.07 L 55.45 70.39 L 55.77 70.68 L 56.08 70.93 L 56.40 71.13 L 56.72 71.29 L 57.03 71.41 L 57.35 71.48 L 57.67 71.50 L 57.98 71.48 L 58.30 71.41 L 58.62 71.29 L 58.93 71.13 L 59.25 70.93 L 59.57 70.68 L 59.88 70.39 L 60.20 70.07 L 60.52 69.70 L 60.83 69.30 L 61.15 68.87 L 61.47 68.41 L 61.78 67.92 L 62.10 67.40 L 62.42 66.87 L 62.73 66.32 L 63.05 65.75 L 63.37 65.17 L 63.68 64.59 L 64.00 64.00 L 64.32 63.41 L 64.63 62.83 L 64.95 62.25 L 65.27 61.68 L 65.58 61.13 L 65.90 60.60 L 66.22 60.08 L 66.53 59.59 L 66.85 59.13 L 67.17 58.70 L 67.48 58.30 L 67.80 57.93 L 68.12 57.61 L 68.43 57.32 L 68.75 57.07 L 69.07 56.87 L 69.38 56.71 L 69.70 56.59 L 70.02 56.52 L 70.33 56.50 L 70.65 56.52 L 70.97 56.59 L 71.28 56.71 L 71.60 56.87 L 71.92 57.07 L 72.23 57.32 L 72.55 57.61 L 72.87 57.93 L 73.18 58.30 L 73.50 58.70 L 73.82 59.13 L 74.13 59.59 L 74.45 60.08 L 74.77 60.60 L 75.08 61.13 L 75.40 61.68 L 75.72 62.25 L 76.03 62.83 L 76.35 63.41 L 76.67 64.00 L 76.98 64.59 L 77.30 65.17 L 77.62 65.75 L 77.93 66.32 L 78.25 66.87 L 78.57 67.40 L 78.88 67.92 L 79.20 68.41 L 79.52 68.87 L 79.83 69.30 L 80.15 69.70 L 80.47 70.07 L 80.78 70.39 L 81.10 70.68 L 81.42 70.93 L 81.73 71.13 L 82.05 71.29 L 82.37 71.41 L 82.68 71.48 L 83.00 71.50 L 83.32 71.48 L 83.63 71.41 L 83.95 71.29 L 84.27 71.13 L 84.58 70.93 L 84.90 70.68 L 85.22 70.39 L 85.53 70.07 L 85.85 69.70 L 86.17 69.30 L 86.48 68.87 L 86.80 68.41 L 87.12 67.92 L 87.43 67.40 L 87.75 66.87 L 88.07 66.32 L 88.38 65.75 L 88.70 65.17 L 89.02 64.59 L 89.33 64.00 L 89.65 63.43 L 89.97 62.89 L 90.28 62.38 L 90.60 61.91 L 90.92 61.49 L 91.23 61.11 L 91.55 60.77 L 91.87 60.47 L 92.18 60.23 L 92.50 60.02 L 92.82 59.87 L 93.13 59.75 L 93.45 59.68 L 93.77 59.66 L 94.08 59.67 L 94.40 59.72 L 94.72 59.81 L 95.03 59.93 L 95.35 60.07 L 95.67 60.25 L 95.98 60.45 L 96.30 60.67 L 96.62 60.90 L 96.93 61.15 L 97.25 61.40 L 97.57 61.66 L 97.88 61.92 L 98.20 62.18 L 98.52 62.43 L 98.83 62.67 L 99.15 62.90 L 99.47 63.12 L 99.78 63.31 L 100.10 63.49 L 100.42 63.64 L 100.73 63.77 L 101.05 63.87 L 101.37 63.94 L 101.68 63.99 L 102.00 64.00" fill="none" stroke="#98D8E4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="64" cy="64" r="38" fill="none" stroke="white" stroke-width="6.5"/>
+<path d="M 56.46 26.00 L 71.54 16.64 L 71.54 35.36 Z" fill="white"/>
+<path d="M 71.54 102.00 L 56.46 111.36 L 56.46 92.64 Z" fill="white"/>
+<circle cx="26" cy="64" r="7" fill="white"/>
+<circle cx="102" cy="64" r="7" fill="white"/>
+</svg>FunctionalDiagrams</a><a href="index.html" aria-current="page">Guides</a><a href="functions.html">Functions</a><a href="https://n4sd4q.github.io/FunctionalDiagrams/Documentation/FunctionalDiagrams_Manual.pdf">Manual (PDF)</a><a href="https://github.com/n4sd4q/FunctionalDiagrams">GitHub</a></nav></div>
+<div class="frame">
+<aside><div class="search" hidden><input type="search" id="query" placeholder="Search" aria-label="Search the guides and the functions" autocomplete="off" spellcheck="false"><ul id="results" aria-live="polite"></ul></div>
+<nav aria-label="Guides"><h2>Start</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="declaring-a-theory.html">Declaring a theory</a></li><li><a href="reading-the-weights.html" aria-current="page">Reading the weights</a><ul><li><a href="#the-electron-gas-at-first-order">The electron gas at first order</a></li><li><a href="#couplings-φ⁴-theory">Couplings: φ⁴ theory</a></li><li><a href="#more">More</a></li></ul></li><li><a href="faq.html">FAQ</a></li></ul><h2>Recipes</h2><ul><li><a href="orders-and-simplification.html">Orders and simplification</a></li><li><a href="exact-equations.html">Exact equations</a></li><li><a href="particle-particle-diagrams.html">Particle–particle diagrams</a></li><li><a href="evaluating-diagrams.html">Evaluating diagrams</a></li><li><a href="pictures-in-latex.html">Pictures in LaTeX</a></li><li><a href="working-in-scripts.html">Working in scripts</a></li></ul><h2>Reference</h2><ul><li><a href="conventions.html">Conventions</a></li></ul></nav></aside>
+<main id="text">
+<h1>Reading the weights</h1>
+<p><code>DiagramPlot</code> writes a number in front of every picture: its <b>weight</b>. The rule is the one of the textbooks: the weight, times the values of the elements of the picture, integrated over the internal points, is the term.</p>
+<ul><li>a propagator stands for itself (an arrow from y to x is G(x, y));</li><li>an interaction line (declared with <code>DeclareInteractionLine</code>) stands for <b>−V</b>;</li><li>a vertex stands for <b>minus its coupling</b> (declared with <code>DeclareCoupling</code>), and a local vertex (<code>DeclareLocalVertex</code>) for minus its kernel.</li></ul>
+<p>The minus signs are those of exp(−S<sub>int</sub>): with them the weight of a diagram is its symmetry factor times the sign of its fermion loops, and does not depend on the order.</p>
+<h2 id="the-electron-gas-at-first-order"><a href="#the-electron-gas-at-first-order">The electron gas at first order</a></h2>
+<p>The electron gas of the README, and its self-energy at first order as the derivative of the Luttinger–Ward functional, Σ(x, y) = δΦ/δG(y, x):</p>
+<div class="code"><pre><code>Needs["FunctionalDiagrams`"]
+DeclareGrassmannSource[eta, etabar];
+DeclareField[psi, etabar]; DeclareField[psibar, eta, -1];
+Z0 = Exp[-IntegralOver[G0[x, y] etabar[x] ** eta[y], {x, y}]];
+DeclareSymmetric[V]; DeclareInteractionLine[V]; DeclareDirectedPropagator[G0, G];
+interaction =
+  1/2 IntegralOver[V[x, y] psibar[x] ** psibar[y] ** psi[y] ** psi[x], {x, y}];
+Phi = LuttingerWardFunctional[Z0, interaction, 1, G0 -&gt; G];
+sigma = FunctionalDerivative[Phi, G[y, x]]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out"><code>DeltaFunction[x, y] IntegralOver[G[z1, z1] V[x, z1], {z1}] - G[x, y] V[x, y]</code></pre>
+<div class="code"><pre><code>DiagramPlot[sigma, {x, y}]</code></pre><button type="button" data-copy>Copy</button></div>
+<figure class="out"><svg role="img" aria-label="The first-order self-energy: the Fock diagram with the weight 1 and the Hartree diagram with the weight -1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="182.11pt" height="67.48pt" viewBox="0 0 121.408 44.984">
+<!-- wiki picture, TikZ SHA-1 e475098394787b45360d49334cd1f676a79a9765: drawn by Development/check_wiki.wl -->
+
+<defs>
+<g>
+<g id="weights_sigma_first_order-glyph-0-0">
+<path d="M 4.390625 -3.609375 C 4.0625 -3.546875 3.96875 -3.25 3.96875 -3.125 C 3.96875 -2.953125 4.09375 -2.796875 4.3125 -2.796875 C 4.5625 -2.796875 4.796875 -3.015625 4.796875 -3.328125 C 4.796875 -3.734375 4.359375 -3.9375 3.9375 -3.9375 C 3.40625 -3.9375 3.09375 -3.46875 2.984375 -3.28125 C 2.8125 -3.71875 2.421875 -3.9375 1.984375 -3.9375 C 1.03125 -3.9375 0.515625 -2.796875 0.515625 -2.5625 C 0.515625 -2.484375 0.578125 -2.46875 0.640625 -2.46875 C 0.71875 -2.46875 0.75 -2.5 0.765625 -2.5625 C 1.046875 -3.4375 1.625 -3.71875 1.96875 -3.71875 C 2.234375 -3.71875 2.46875 -3.546875 2.46875 -3.125 C 2.46875 -2.8125 2.078125 -1.390625 1.96875 -0.953125 C 1.890625 -0.671875 1.625 -0.125 1.140625 -0.125 C 0.953125 -0.125 0.765625 -0.1875 0.671875 -0.234375 C 0.921875 -0.28125 1.09375 -0.484375 1.09375 -0.71875 C 1.09375 -0.953125 0.921875 -1.046875 0.765625 -1.046875 C 0.5 -1.046875 0.265625 -0.828125 0.265625 -0.515625 C 0.265625 -0.078125 0.75 0.09375 1.125 0.09375 C 1.640625 0.09375 1.9375 -0.328125 2.078125 -0.578125 C 2.296875 0.015625 2.828125 0.09375 3.0625 0.09375 C 4.03125 0.09375 4.546875 -1.0625 4.546875 -1.28125 C 4.546875 -1.328125 4.515625 -1.390625 4.421875 -1.390625 C 4.328125 -1.390625 4.3125 -1.34375 4.28125 -1.21875 C 4.078125 -0.578125 3.5625 -0.125 3.09375 -0.125 C 2.84375 -0.125 2.59375 -0.28125 2.59375 -0.71875 C 2.59375 -0.90625 2.71875 -1.40625 2.796875 -1.734375 C 2.84375 -1.90625 3.078125 -2.859375 3.09375 -2.921875 C 3.203125 -3.25 3.46875 -3.71875 3.921875 -3.71875 C 4.09375 -3.71875 4.25 -3.6875 4.390625 -3.609375 Z M 4.390625 -3.609375 "/>
+</g>
+<g id="weights_sigma_first_order-glyph-0-1">
+<path d="M 4.484375 -3.4375 C 4.484375 -3.484375 4.5 -3.53125 4.5 -3.59375 C 4.5 -3.703125 4.421875 -3.84375 4.234375 -3.84375 C 4.109375 -3.84375 3.953125 -3.78125 3.875 -3.609375 C 3.875 -3.5625 3.78125 -3.203125 3.734375 -3 L 3.28125 -1.21875 C 3.21875 -0.96875 3.21875 -0.953125 3.1875 -0.859375 C 3.1875 -0.828125 2.8125 -0.125 2.171875 -0.125 C 1.609375 -0.125 1.609375 -0.6875 1.609375 -0.859375 C 1.609375 -1.265625 1.734375 -1.6875 2.109375 -2.6875 C 2.1875 -2.90625 2.234375 -3.03125 2.234375 -3.1875 C 2.234375 -3.625 1.90625 -3.9375 1.46875 -3.9375 C 0.609375 -3.9375 0.265625 -2.671875 0.265625 -2.5625 C 0.265625 -2.484375 0.328125 -2.46875 0.390625 -2.46875 C 0.484375 -2.46875 0.484375 -2.515625 0.53125 -2.625 C 0.71875 -3.296875 1.078125 -3.71875 1.453125 -3.71875 C 1.65625 -3.71875 1.65625 -3.546875 1.65625 -3.421875 C 1.65625 -3.28125 1.625 -3.109375 1.546875 -2.90625 C 1.125 -1.796875 1.015625 -1.421875 1.015625 -0.984375 C 1.015625 0 1.8125 0.09375 2.140625 0.09375 C 2.578125 0.09375 2.890625 -0.140625 3.046875 -0.296875 C 2.9375 0.15625 2.84375 0.5625 2.484375 1.015625 C 2.21875 1.359375 1.859375 1.609375 1.46875 1.609375 C 1.21875 1.609375 0.921875 1.515625 0.796875 1.265625 C 1.28125 1.265625 1.34375 0.875 1.34375 0.78125 C 1.34375 0.59375 1.203125 0.46875 1 0.46875 C 0.78125 0.46875 0.5 0.640625 0.5 1.046875 C 0.5 1.5 0.90625 1.828125 1.46875 1.828125 C 2.375 1.828125 3.359375 1.046875 3.609375 0.015625 Z M 4.484375 -3.4375 "/>
+</g>
+<g id="weights_sigma_first_order-glyph-1-0">
+<path d="M 6.53125 -2.28125 C 6.703125 -2.28125 6.890625 -2.28125 6.890625 -2.484375 C 6.890625 -2.671875 6.703125 -2.671875 6.53125 -2.671875 L 1.171875 -2.671875 C 1 -2.671875 0.828125 -2.671875 0.828125 -2.484375 C 0.828125 -2.28125 1 -2.28125 1.171875 -2.28125 Z M 6.53125 -2.28125 "/>
+</g>
+</g>
+<clipPath id="weights_sigma_first_order-clip-0">
+<path clip-rule="nonzero" d="M 14 15 L 56 15 L 56 44.867188 L 14 44.867188 Z M 14 15 "/>
+</clipPath>
+<clipPath id="weights_sigma_first_order-clip-1">
+<path clip-rule="nonzero" d="M 84 8 L 108 8 L 108 44.867188 L 84 44.867188 Z M 84 8 "/>
+</clipPath>
+<clipPath id="weights_sigma_first_order-clip-2">
+<path clip-rule="nonzero" d="M 80 0.101562 L 112 0.101562 L 112 29 L 80 29 Z M 80 0.101562 "/>
+</clipPath>
+</defs>
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M 9.92004 -0.00083095 L -9.922338 -0.00083095 " transform="matrix(0.995148, 0, 0, -0.995148, 34.991378, 35.530423)"/>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 33.074219 35.53125 L 36.90625 37.167969 L 35.664062 35.53125 L 36.90625 33.890625 Z M 33.074219 35.53125 "/>
+<g clip-path="url(#weights_sigma_first_order-clip-0)">
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M -9.922338 -0.00083095 C -9.922338 -0.00083095 -10.47188 0.427026 -10.656369 0.693947 C -10.840858 0.960867 -10.923289 1.137505 -10.87226 1.369098 C -10.825156 1.60069 -10.675995 1.7263 -10.397299 1.883312 C -10.118603 2.044249 -9.82028 2.083502 -9.443452 2.181634 C -9.070549 2.283692 -8.76045 2.291543 -8.473903 2.401451 C -8.183431 2.507434 -8.042121 2.558463 -7.955764 2.739027 C -7.873333 2.91959 -7.936138 3.0452 -8.038195 3.331746 C -8.136328 3.622218 -8.316891 3.873438 -8.473903 4.226714 C -8.62699 4.579991 -8.776151 4.839061 -8.831105 5.160935 C -8.882134 5.478884 -8.897835 5.686925 -8.748674 5.875339 C -8.603438 6.059828 -8.399323 6.091231 -8.077448 6.110857 C -7.751649 6.130484 -7.465102 6.040202 -7.084348 5.973472 C -6.703594 5.902816 -6.417048 5.785057 -6.110874 5.753655 C -5.808626 5.722253 -5.671241 5.69085 -5.518154 5.812534 C -5.361143 5.938144 -5.353292 6.08338 -5.317964 6.389553 C -5.282637 6.695726 -5.349367 6.990124 -5.337591 7.382653 C -5.325815 7.771258 -5.349367 8.081356 -5.259085 8.39538 C -5.164878 8.705479 -5.078521 8.886042 -4.86263 8.9881 C -4.646738 9.094083 -4.446548 9.046979 -4.148226 8.929221 C -3.845978 8.811462 -3.626161 8.603421 -3.312137 8.371828 C -3.002039 8.144161 -2.801849 7.900793 -2.538854 7.739855 C -2.279784 7.574993 -2.1581 7.492562 -1.96576 7.539665 C -1.773421 7.586769 -1.710616 7.720229 -1.549679 7.975373 C -1.384816 8.234443 -1.314161 8.524915 -1.129672 8.870341 C -0.949108 9.211842 -0.835275 9.502314 -0.615458 9.741757 C -0.395641 9.9812 -0.23863 10.098959 0.000813612 10.098959 C 0.240257 10.098959 0.397269 9.9812 0.617085 9.741757 C 0.836902 9.502314 0.950736 9.211842 1.131299 8.870341 C 1.311863 8.524915 1.386444 8.234443 1.547381 7.975373 C 1.708318 7.720229 1.771123 7.586769 1.963462 7.539665 C 2.155802 7.492562 2.277486 7.574993 2.540481 7.739855 C 2.803476 7.900793 2.999741 8.144161 3.313765 8.371828 C 3.627788 8.603421 3.847605 8.811462 4.145928 8.929221 C 4.448176 9.046979 4.64444 9.094083 4.860332 8.9881 C 5.076223 8.886042 5.166505 8.705479 5.256787 8.39538 C 5.350994 8.081356 5.327442 7.771258 5.339218 7.382653 C 5.350994 6.990124 5.284264 6.695726 5.319592 6.389553 C 5.350994 6.08338 5.36277 5.938144 5.515856 5.812534 C 5.668943 5.69085 5.806328 5.722253 6.112502 5.753655 C 6.414749 5.785057 6.701296 5.902816 7.08205 5.973472 C 7.466729 6.040202 7.753276 6.130484 8.07515 6.110857 C 8.40095 6.091231 8.605065 6.059828 8.750301 5.875339 C 8.895537 5.686925 8.883762 5.478884 8.828807 5.160935 C 8.777778 4.839061 8.628617 4.579991 8.471605 4.226714 C 8.318519 3.873438 8.137955 3.622218 8.035897 3.331746 C 7.937765 3.0452 7.871035 2.91959 7.957391 2.739027 C 8.039823 2.558463 8.185059 2.507434 8.471605 2.401451 C 8.762077 2.291543 9.072176 2.283692 9.445079 2.181634 C 9.817982 2.083502 10.12023 2.044249 10.398926 1.883312 C 10.673697 1.7263 10.822858 1.60069 10.873887 1.369098 C 10.924916 1.137505 10.842485 0.960867 10.654071 0.693947 C 10.469582 0.427026 9.92004 -0.00083095 9.92004 -0.00083095 " transform="matrix(0.995148, 0, 0, -0.995148, 34.991378, 35.530423)"/>
+</g>
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M -9.922338 -0.00083095 L -21.827765 -0.00083095 " transform="matrix(0.995148, 0, 0, -0.995148, 34.991378, 35.530423)"/>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 16.6875 35.53125 L 20.515625 37.167969 L 19.273438 35.53125 L 20.515625 33.890625 Z M 16.6875 35.53125 "/>
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M 9.92004 -0.00083095 L 21.825467 -0.00083095 " transform="matrix(0.995148, 0, 0, -0.995148, 34.991378, 35.530423)"/>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 48.28125 35.53125 L 52.113281 37.167969 L 50.867188 35.53125 L 52.113281 33.890625 Z M 48.28125 35.53125 "/>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 26.382812 35.53125 C 26.382812 34.832031 25.816406 34.265625 25.117188 34.265625 C 24.421875 34.265625 23.855469 34.832031 23.855469 35.53125 C 23.855469 36.226562 24.421875 36.792969 25.117188 36.792969 C 25.816406 36.792969 26.382812 36.226562 26.382812 35.53125 Z M 26.382812 35.53125 "/>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 46.128906 35.53125 C 46.128906 34.832031 45.5625 34.265625 44.863281 34.265625 C 44.167969 34.265625 43.601562 34.832031 43.601562 35.53125 C 43.601562 36.226562 44.167969 36.792969 44.863281 36.792969 C 45.5625 36.792969 46.128906 36.226562 46.128906 35.53125 Z M 46.128906 35.53125 "/>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#weights_sigma_first_order-glyph-0-0" x="5.948992" y="37.452053"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#weights_sigma_first_order-glyph-0-1" x="58.836108" y="36.584284"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#weights_sigma_first_order-glyph-1-0" x="66.427094" y="38.091933"/>
+</g>
+<g clip-path="url(#weights_sigma_first_order-clip-1)">
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M -0.0000877043 -0.00083095 C -0.0000877043 -0.00083095 -0.659538 0.360296 -0.914682 0.595814 C -1.165901 0.831332 -1.311137 0.976568 -1.311137 1.212086 C -1.311137 1.443678 -1.165901 1.573213 -0.914682 1.804806 C -0.659538 2.036398 -0.353364 2.165933 -0.0000877043 2.401451 C 0.353189 2.636969 0.659362 2.782205 0.914507 3.017723 C 1.165726 3.249315 1.310962 3.37885 1.310962 3.610443 C 1.310962 3.842035 1.165726 3.97157 0.914507 4.207088 C 0.659362 4.442606 0.353189 4.587842 -0.0000877043 4.823359 C -0.353364 5.054952 -0.659538 5.180562 -0.914682 5.416079 C -1.165901 5.651597 -1.311137 5.796833 -1.311137 6.032351 C -1.311137 6.267869 -1.165901 6.397404 -0.914682 6.628996 C -0.659538 6.860589 -0.353364 6.986198 -0.0000877043 7.221716 C 0.353189 7.457234 0.659362 7.60247 0.914507 7.837988 C 1.165726 8.073506 1.310962 8.20304 1.310962 8.434633 C 1.310962 8.666226 1.165726 8.791835 0.914507 9.027353 C 0.659362 9.262871 0.353189 9.408107 -0.0000877043 9.643625 C -0.353364 9.879142 -0.659538 10.008677 -0.914682 10.24027 C -1.165901 10.471862 -1.311137 10.597472 -1.311137 10.83299 C -1.311137 11.068508 -1.165901 11.213744 -0.914682 11.449261 C -0.659538 11.684779 -0.353364 11.810389 -0.0000877043 12.045907 C 0.353189 12.281424 0.659362 12.422735 0.914507 12.658253 C 1.165726 12.893771 1.310962 13.023306 1.310962 13.254898 C 1.310962 13.486491 1.165726 13.616026 0.914507 13.851543 C 0.659362 14.087061 0.353189 14.228372 -0.0000877043 14.46389 C -0.353364 14.699408 -0.659538 14.828942 -0.914682 15.060535 C -1.165901 15.292128 -1.311137 15.421662 -1.311137 15.65718 C -1.311137 15.892698 -1.165901 16.037934 -0.914682 16.269527 C -0.659538 16.505044 -0.0000877043 16.866172 -0.0000877043 16.866172 " transform="matrix(0.995148, 0, 0, -0.995148, 96.062587, 35.530423)"/>
+</g>
+<g clip-path="url(#weights_sigma_first_order-clip-2)">
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M -0.0000877043 16.866172 C 3.069495 16.866172 5.554208 19.35481 5.554208 22.420467 C 5.554208 25.49005 3.069495 27.978689 -0.0000877043 27.978689 C -3.06967 27.978689 -5.554383 25.49005 -5.554383 22.420467 C -5.554383 19.35481 -3.06967 16.866172 -0.0000877043 16.866172 " transform="matrix(0.995148, 0, 0, -0.995148, 96.062587, 35.530423)"/>
+</g>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 94.148438 7.6875 L 97.976562 9.328125 L 96.734375 7.6875 L 97.976562 6.050781 Z M 94.148438 7.6875 "/>
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M -0.0000877043 -0.00083095 L -11.905515 -0.00083095 " transform="matrix(0.995148, 0, 0, -0.995148, 96.062587, 35.530423)"/>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 87.632812 35.53125 L 91.460938 37.167969 L 90.21875 35.53125 L 91.460938 33.890625 Z M 87.632812 35.53125 "/>
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M -0.0000877043 -0.00083095 L 11.905339 -0.00083095 " transform="matrix(0.995148, 0, 0, -0.995148, 96.062587, 35.530423)"/>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 99.480469 35.53125 L 103.308594 37.167969 L 102.066406 35.53125 L 103.308594 33.890625 Z M 99.480469 35.53125 "/>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 97.328125 35.53125 C 97.328125 34.832031 96.761719 34.265625 96.0625 34.265625 C 95.363281 34.265625 94.800781 34.832031 94.800781 35.53125 C 94.800781 36.226562 95.363281 36.792969 96.0625 36.792969 C 96.761719 36.792969 97.328125 36.226562 97.328125 35.53125 Z M 97.328125 35.53125 "/>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 97.328125 18.746094 C 97.328125 18.046875 96.761719 17.480469 96.0625 17.480469 C 95.363281 17.480469 94.800781 18.046875 94.800781 18.746094 C 94.800781 19.445312 95.363281 20.007812 96.0625 20.007812 C 96.761719 20.007812 97.328125 19.445312 97.328125 18.746094 Z M 97.328125 18.746094 "/>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#weights_sigma_first_order-glyph-0-0" x="76.892065" y="37.452053"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#weights_sigma_first_order-glyph-0-1" x="110.034459" y="36.584284"/>
+</g>
+</svg></figure>
+<p>The Fock term, −G(x, y) V(x, y), is drawn with the weight +1: one line G and one wavy line, −V. The Hartree term, +δ(x, y) ∫ G(z, z) V(x, z), has the weight −1: (−1) × (−V) × G gives it back. The −1 is the sign of its closed fermion loop: a diagram of G or Σ with n closed loops has the weight (−1)ⁿ.</p>
+<div class="code"><pre><code>ClosedLoopCount[#, {G}] &amp; /@ DiagramTerms[sigma]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out"><code>{1, 0}</code></pre>
+<p>The expression itself keeps the coefficients, +1 for Hartree and −1 for Fock: <code>DiagramTerms</code> lists the terms with them, and <code>DiagramPlot[sigma, {x, y}, "Weights" -&gt; "Coefficients"]</code> writes the coefficients in front of the pictures, every line and vertex then standing for its own kernel.</p>
+<h2 id="couplings-φ⁴-theory"><a href="#couplings-φ⁴-theory">Couplings: φ<sup>4</sup> theory</a></h2>
+<p>A coupling declared with <code>DeclareCoupling</code> is absorbed into the vertices. The propagator of φ<sup>4</sup> theory at first order:</p>
+<div class="code"><pre><code>DeclareSource[J]; DeclareField[phi, J]; DeclareSymmetric[D0]; DeclareCoupling[lambda];
+Zb = Exp[1/2 IntegralOver[J[x] D0[x, y] J[y], {x, y}]];
+phi4 = lambda/24 IntegralOver[phi[z]^4, {z}];
+propagator = PerturbativeCorrelationFunction[Zb, {phi[a], phi[b]}, phi4, 1]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out"><code>           lambda IntegralOver[D0[a, z1] D0[b, z1] D0[z1, z1], {z1}]
+D0[a, b] - ---------------------------------------------------------
+                                       2</code></pre>
+<p>The tadpole is −λ/2 ∫ D<sub>0</sub> D<sub>0</sub> D<sub>0</sub>, and its vertex stands for −λ: its weight is ½, the symmetry factor:</p>
+<div class="code"><pre><code>DiagramPlot[propagator, {a, b}]</code></pre><button type="button" data-copy>Copy</button></div>
+<figure class="out"><svg role="img" aria-label="The propagator of phi^4 theory at first order: the free line with the weight 1 and the tadpole with the weight 1/2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="219.29pt" height="49.23pt" viewBox="0 0 146.191 32.823">
+<!-- wiki picture, TikZ SHA-1 adc18f65ad0f26d1150c6b847e1f64c74f0ef368: drawn by Development/check_wiki.wl -->
+
+<defs>
+<g>
+<g id="weights_phi4_first_order-glyph-0-0">
+<path d="M 3.40625 -3.390625 C 3.234375 -3.71875 2.96875 -3.9375 2.5625 -3.9375 C 1.53125 -3.9375 0.375 -2.71875 0.375 -1.34375 C 0.375 -0.359375 1 0.09375 1.59375 0.09375 C 2.171875 0.09375 2.65625 -0.390625 2.796875 -0.546875 C 2.890625 -0.0625 3.34375 0.09375 3.625 0.09375 C 3.875 0.09375 4.109375 -0.015625 4.296875 -0.390625 C 4.453125 -0.6875 4.578125 -1.234375 4.578125 -1.28125 C 4.578125 -1.328125 4.5625 -1.390625 4.46875 -1.390625 C 4.359375 -1.390625 4.359375 -1.34375 4.3125 -1.171875 C 4.125 -0.390625 3.921875 -0.125 3.65625 -0.125 C 3.421875 -0.125 3.375 -0.34375 3.375 -0.53125 C 3.375 -0.703125 3.421875 -0.890625 3.5 -1.203125 L 3.71875 -2.109375 C 3.78125 -2.34375 3.9375 -3 3.984375 -3.140625 C 4.015625 -3.265625 4.0625 -3.484375 4.0625 -3.5 C 4.0625 -3.65625 3.953125 -3.765625 3.796875 -3.765625 C 3.671875 -3.765625 3.453125 -3.6875 3.40625 -3.390625 Z M 2.828125 -1.09375 C 2.78125 -0.921875 2.78125 -0.90625 2.640625 -0.734375 C 2.3125 -0.359375 1.953125 -0.125 1.625 -0.125 C 1.1875 -0.125 1.03125 -0.578125 1.03125 -0.96875 C 1.03125 -1.40625 1.296875 -2.421875 1.5 -2.859375 C 1.796875 -3.390625 2.203125 -3.71875 2.5625 -3.71875 C 3.15625 -3.71875 3.296875 -3 3.296875 -2.9375 C 3.296875 -2.90625 3.28125 -2.84375 3.265625 -2.8125 Z M 2.828125 -1.09375 "/>
+</g>
+<g id="weights_phi4_first_order-glyph-0-1">
+<path d="M 2.125 -5.890625 C 2.171875 -6.015625 2.171875 -6.03125 2.171875 -6.0625 C 2.171875 -6.140625 2.109375 -6.1875 2.03125 -6.1875 C 1.90625 -6.1875 1.125 -6.125 0.953125 -6.109375 C 0.859375 -6.09375 0.765625 -6.078125 0.765625 -5.9375 C 0.765625 -5.8125 0.859375 -5.8125 1 -5.8125 C 1.421875 -5.8125 1.421875 -5.75 1.421875 -5.671875 C 1.421875 -5.625 1.421875 -5.609375 1.359375 -5.359375 L 0.890625 -3.484375 C 0.765625 -2.984375 0.640625 -2.53125 0.546875 -2.109375 C 0.484375 -1.875 0.421875 -1.609375 0.421875 -1.328125 C 0.421875 -0.5625 0.84375 0.09375 1.609375 0.09375 C 2.65625 0.09375 3.796875 -1.15625 3.796875 -2.5 C 3.796875 -3.40625 3.234375 -3.9375 2.5625 -3.9375 C 2.109375 -3.9375 1.71875 -3.625 1.515625 -3.4375 Z M 1.390625 -2.921875 C 1.640625 -3.28125 2.09375 -3.71875 2.546875 -3.71875 C 2.96875 -3.71875 3.140625 -3.296875 3.140625 -2.875 C 3.140625 -2.484375 2.890625 -1.375 2.609375 -0.90625 C 2.28125 -0.328125 1.890625 -0.125 1.609375 -0.125 C 1.171875 -0.125 0.984375 -0.578125 0.984375 -1.03125 C 0.984375 -1.34375 1.046875 -1.578125 1.265625 -2.390625 Z M 1.390625 -2.921875 "/>
+</g>
+<g id="weights_phi4_first_order-glyph-1-0">
+<path d="M 4.046875 -2.28125 L 6.8125 -2.28125 C 6.953125 -2.28125 7.140625 -2.28125 7.140625 -2.484375 C 7.140625 -2.671875 6.953125 -2.671875 6.8125 -2.671875 L 4.046875 -2.671875 L 4.046875 -5.453125 C 4.046875 -5.59375 4.046875 -5.78125 3.859375 -5.78125 C 3.65625 -5.78125 3.65625 -5.59375 3.65625 -5.453125 L 3.65625 -2.671875 L 0.875 -2.671875 C 0.75 -2.671875 0.5625 -2.671875 0.5625 -2.484375 C 0.5625 -2.28125 0.75 -2.28125 0.875 -2.28125 L 3.65625 -2.28125 L 3.65625 0.5 C 3.65625 0.640625 3.65625 0.828125 3.859375 0.828125 C 4.046875 0.828125 4.046875 0.640625 4.046875 0.5 Z M 4.046875 -2.28125 "/>
+</g>
+<g id="weights_phi4_first_order-glyph-1-1">
+<path d="M 2.90625 -6.34375 C 2.90625 -6.578125 2.90625 -6.59375 2.6875 -6.59375 C 2.078125 -5.96875 1.203125 -5.96875 0.875 -5.96875 L 0.875 -5.65625 C 1.078125 -5.65625 1.671875 -5.65625 2.171875 -5.90625 L 2.171875 -0.78125 C 2.171875 -0.421875 2.15625 -0.3125 1.265625 -0.3125 L 0.9375 -0.3125 L 0.9375 0 C 1.28125 -0.03125 2.15625 -0.03125 2.546875 -0.03125 C 2.9375 -0.03125 3.796875 -0.03125 4.15625 0 L 4.15625 -0.3125 L 3.828125 -0.3125 C 2.9375 -0.3125 2.90625 -0.421875 2.90625 -0.78125 Z M 2.90625 -6.34375 "/>
+</g>
+<g id="weights_phi4_first_order-glyph-1-2">
+<path d="M 1.265625 -0.765625 L 2.3125 -1.78125 C 3.859375 -3.15625 4.453125 -3.6875 4.453125 -4.671875 C 4.453125 -5.8125 3.5625 -6.59375 2.34375 -6.59375 C 1.234375 -6.59375 0.5 -5.6875 0.5 -4.796875 C 0.5 -4.25 0.984375 -4.25 1.015625 -4.25 C 1.1875 -4.25 1.53125 -4.375 1.53125 -4.78125 C 1.53125 -5.03125 1.359375 -5.296875 1.015625 -5.296875 C 0.9375 -5.296875 0.90625 -5.296875 0.875 -5.28125 C 1.109375 -5.921875 1.640625 -6.296875 2.21875 -6.296875 C 3.125 -6.296875 3.546875 -5.484375 3.546875 -4.671875 C 3.546875 -3.890625 3.046875 -3.09375 2.5 -2.484375 L 0.609375 -0.359375 C 0.5 -0.25 0.5 -0.234375 0.5 0 L 4.171875 0 L 4.453125 -1.71875 L 4.203125 -1.71875 C 4.15625 -1.421875 4.078125 -0.984375 3.984375 -0.84375 C 3.90625 -0.765625 3.265625 -0.765625 3.046875 -0.765625 Z M 1.265625 -0.765625 "/>
+</g>
+</g>
+<clipPath id="weights_phi4_first_order-clip-0">
+<path clip-rule="nonzero" d="M 94 0.00390625 L 126 0.00390625 L 126 28 L 94 28 Z M 94 0.00390625 "/>
+</clipPath>
+</defs>
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M -17.859759 0.000591062 L 17.856332 0.000591062 " transform="matrix(0.994497, 0, 0, -0.994497, 32.26147, 17.344338)"/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M -16.268973 0.000591062 C -16.268973 0.876505 -16.979917 1.587449 -17.859759 1.587449 C -18.735673 1.587449 -19.446617 0.876505 -19.446617 0.000591062 C -19.446617 -0.875323 -18.735673 -1.586267 -17.859759 -1.586267 C -16.979917 -1.586267 -16.268973 -0.875323 -16.268973 0.000591062 Z M -16.268973 0.000591062 " transform="matrix(0.994497, 0, 0, -0.994497, 32.26147, 17.344338)"/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M 19.447118 0.000591062 C 19.447118 0.876505 18.736174 1.587449 17.856332 1.587449 C 16.980418 1.587449 16.269474 0.876505 16.269474 0.000591062 C 16.269474 -0.875323 16.980418 -1.586267 17.856332 -1.586267 C 18.736174 -1.586267 19.447118 -0.875323 19.447118 0.000591062 Z M 19.447118 0.000591062 " transform="matrix(0.994497, 0, 0, -0.994497, 32.26147, 17.344338)"/>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#weights_phi4_first_order-glyph-0-0" x="5.945101" y="19.263716"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#weights_phi4_first_order-glyph-0-1" x="53.722706" y="20.440206"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#weights_phi4_first_order-glyph-1-0" x="60.401745" y="19.904172"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#weights_phi4_first_order-glyph-1-1" x="72.04929" y="13.201265"/>
+</g>
+<path fill="none" stroke-width="0.398" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00149993 0.00110586 L 4.982035 0.00110586 " transform="matrix(0.994497, 0, 0, -0.994497, 72.04929, 17.426881)"/>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#weights_phi4_first_order-glyph-1-2" x="72.04929" y="26.699567"/>
+</g>
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M -21.828378 0.000591062 L -0.0012234 0.000591062 " transform="matrix(0.994497, 0, 0, -0.994497, 110.106685, 17.344338)"/>
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M 21.825931 0.000591062 L -0.0012234 0.000591062 " transform="matrix(0.994497, 0, 0, -0.994497, 110.106685, 17.344338)"/>
+<g clip-path="url(#weights_phi4_first_order-clip-0)">
+<path fill="none" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M -0.0012234 0.000591062 C 3.070368 0.000591062 5.556708 2.486931 5.556708 5.554594 C 5.556708 8.626186 3.070368 11.112526 -0.0012234 11.112526 C -3.068887 11.112526 -5.555227 8.626186 -5.555227 5.554594 C -5.555227 2.486931 -3.068887 0.000591062 -0.0012234 0.000591062 " transform="matrix(0.994497, 0, 0, -0.994497, 110.106685, 17.344338)"/>
+</g>
+<path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 111.371094 17.34375 C 111.371094 16.648438 110.804688 16.082031 110.105469 16.082031 C 109.410156 16.082031 108.84375 16.648438 108.84375 17.34375 C 108.84375 18.042969 109.410156 18.605469 110.105469 18.605469 C 110.804688 18.605469 111.371094 18.042969 111.371094 17.34375 Z M 111.371094 17.34375 "/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M -20.24152 0.000591062 C -20.24152 0.876505 -20.948536 1.587449 -21.828378 1.587449 C -22.704292 1.587449 -23.415236 0.876505 -23.415236 0.000591062 C -23.415236 -0.875323 -22.704292 -1.586267 -21.828378 -1.586267 C -20.948536 -1.586267 -20.24152 -0.875323 -20.24152 0.000591062 Z M -20.24152 0.000591062 " transform="matrix(0.994497, 0, 0, -0.994497, 110.106685, 17.344338)"/>
+<path fill-rule="nonzero" fill="rgb(100%, 100%, 100%)" fill-opacity="1" stroke-width="0.69739" stroke-linecap="butt" stroke-linejoin="miter" stroke="currentColor" stroke-opacity="1" stroke-miterlimit="10" d="M 23.41279 0.000591062 C 23.41279 0.876505 22.701846 1.587449 21.825931 1.587449 C 20.950017 1.587449 20.239073 0.876505 20.239073 0.000591062 C 20.239073 -0.875323 20.950017 -1.586267 21.825931 -1.586267 C 22.701846 -1.586267 23.41279 -0.875323 23.41279 0.000591062 Z M 23.41279 0.000591062 " transform="matrix(0.994497, 0, 0, -0.994497, 110.106685, 17.344338)"/>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#weights_phi4_first_order-glyph-0-0" x="79.843159" y="19.263716"/>
+</g>
+<g fill="currentColor" fill-opacity="1">
+<use xlink:href="#weights_phi4_first_order-glyph-0-1" x="135.515079" y="20.440206"/>
+</g>
+</svg></figure>
+<p>Without <code>DeclareCoupling[lambda]</code> the weight would be −λ/2. For one picture only, the option <code>"Couplings" -&gt; {lambda}</code> does the same as the declaration.</p>
+<h2 id="more"><a href="#more">More</a></h2>
+<ul><li>An interaction declared in another style (<code>DeclareInteractionLine[W, "DoubleWavy"]</code>) still stands for minus itself; a line declared only with <code>DeclareLineStyle</code> (a phonon, <code>"Dashed"</code>) is a propagator and stands for itself. The option <code>"Interactions" -&gt; {W}</code> treats <code>W</code> as an interaction line in one picture.</li><li>An anomalous line (<code>"DivergingArrows"</code>, <code>"ConvergingArrows"</code>) shows no orientation: the weight reads it along its fermion line, around a loop in either sense, along an open line from its end at the first external label.</li><li>The manual, section <i>The weights</i>, has the details; <a href="conventions.html">Conventions</a> the signs of the propagators.</li></ul>
+<nav class="near" aria-label="Previous and next guide"><a class="back" href="declaring-a-theory.html"><span>Previous</span>Declaring a theory</a><a class="on" href="faq.html"><span>Next</span>FAQ</a></nav>
+</main>
+</div>
+<script src="search.js"></script>
+<script>
+// a button copies the code beside it; where the clipboard is not allowed (a page opened from a file) it selects the code
+document.querySelectorAll('[data-copy]').forEach(function (button) {
+  var word = button.textContent, code = button.parentElement.querySelector('code');
+  button.addEventListener('click', function () {
+    var say = function (t) { button.textContent = t; setTimeout(function () { button.textContent = word; }, 2000); };
+    var select = function () { getSelection().selectAllChildren(code); say(document.execCommand('copy') ? 'Copied' : 'Selected'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(code.textContent).then(function () { say('Copied'); }, select); else select();
+  });
+});
+// the search: every section of the guides and every function is an entry of PAGES (search.js); an entry must have all the words
+(function () {
+  var field = document.getElementById('query'), list = document.getElementById('results');
+  if (!field || !window.PAGES) return;
+  field.parentNode.hidden = false;
+  function show() {
+    var words = field.value.toLowerCase().split(/\s+/).filter(Boolean);
+    list.textContent = '';
+    if (!words.length) return;
+    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.k.indexOf(w) >= 0; }); });
+    // those with the first word in the title come first
+    found.sort(function (a, b) { return (b.t.toLowerCase().indexOf(words[0]) >= 0) - (a.t.toLowerCase().indexOf(words[0]) >= 0); });
+    found.slice(0, 12).forEach(function (e) {
+      var item = list.appendChild(document.createElement('li')), link = item.appendChild(document.createElement('a'));
+      link.href = e.u; link.textContent = e.t;
+      item.appendChild(document.createElement('span')).textContent = e.p;
+    });
+    if (!found.length) list.appendChild(document.createElement('li')).textContent = 'Nothing found';
+    if (found.length > 12) list.appendChild(document.createElement('li')).textContent = 'and ' + (found.length - 12) + ' more';
+  }
+  field.addEventListener('input', show);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); field.focus(); }
+    if (e.key === 'Escape' && document.activeElement === field) { field.value = ''; show(); }
+  });
+  show();
+})();
+</script>
+</body>
+</html>

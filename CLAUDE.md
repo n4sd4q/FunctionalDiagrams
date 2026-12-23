@@ -85,20 +85,13 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
 - `Development/benchmark.wl` — timings of about fifty representative calculations (`--list`; a case or group by name,
   `--runs 3` for the minimum of three runs), each output compared with its reference in `build/optim/reference/`
   (`--save`, from the code before a change), so that a faster package is checked to give exactly the same results.
-- `functions.html` — what each function does, on the website: the usage messages of the kernel in the groups of its comments
-  (`(* ------------ title *)` before the first message of a group), written by `make_site.py`; the names in the code of the
-  examples link to it.
-- `index.html` — the website (GitHub Pages: https://n4sd4q.github.io/FunctionalDiagrams/), **generated** by `python3
-  Development/make_site.py` from the README (the opening with its diagrams, "- Name: what it is" in What it does, the first
-  example, the gallery, installation, the table of the documents, checks, related software), `PacletInfo.wl`, `CITATION.cff` and
-  the PDFs (pages). Never edit it; a part of the README that cannot be found stops the script with a message. No external
-  scripts, fonts or trackers, and no TeX: GitHub runs the script on every push. The common look of the packages —
-  `family_site.py`, `family.css`, `fonts.css`, `palette.json` and `readme_pictures.py` in `Development/` — are copies of
-  the files of the hub (github.com/n4sd4q/n4sd4q.github.io, `design/`): change them there, then copy
-  (`design/copy_to_packages.sh`). A page reads as a notebook on paper: one left edge, the labels `In[n]:=` and `Out[n]=` in the
-  margin, the brackets of the cells on the right, one colour, no boxes, bands or shadows. `.nojekyll` (empty) — GitHub Pages serves the main branch as it is, so that the README can
-  link the interactive map (`https://n4sd4q.github.io/FunctionalDiagrams/Documentation/function_map.html`) and the video
-  (`.../Media/demo.mp4`).
+- `index.html` and `guides/`: the website (GitHub Pages serves main: https://n4sd4q.github.io/FunctionalDiagrams/), **generated** by
+  `python3 Development/make_site.py`, which calls the repository of the common site (github.com/n4sd4q/n4sd4q.github.io,
+  `design/layouts/publish.py`), a folder next to this one; never edit them. The words and the examples of the front page are there,
+  `design/layouts/content/functionaldiagrams/content.toml`; `guides/` has the pages of `wiki/`, and `functions.html`: the usage messages of
+  the kernel in the groups of its comments (`(* ------------ title *)` before the first message of a group), each with its first
+  example in the manual, after the table *Which function do I need* of the FAQ. Run the script after changing any of these.
+  `.nojekyll` (empty) lets Pages serve the files as they are.
 - `PacletInfo.wl` — the repository is a paclet (``Needs["FunctionalDiagrams`"]`` after `PacletDirectoryLoad` or
   `PacletInstall`); `Development/build_paclet.wl` builds `build/FunctionalDiagrams-<version>.paclet` for a GitHub release.
   The version is the same in `PacletInfo.wl`, `CITATION.cff` and `$FunctionalDiagramsVersion` (`00_header.wl`).
