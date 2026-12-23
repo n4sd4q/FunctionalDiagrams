@@ -2126,12 +2126,12 @@ With[{banner = FunctionalDiagrams`Private`loadBanner[]},
 (* the full logo (make_logo.py): two arrow heads on the loop, each wider at its base than twice the line of the loop, so
    that the arrows read at small sizes; the small badge of the banner has no arrows *)
 With[{full = FunctionalDiagrams`Private`packageLogo[64, False], small = FunctionalDiagrams`Private`packageLogo[30]},
-  check["logo: arrow heads wider than twice the loop; the small badge without them; both badges in the gradient",
+  check["logo: arrow heads wider than twice the loop; the small badge without them; both badges flat, on the accent",
     {Length[Cases[full, Polygon[{{_?NumericQ, _?NumericQ}, _, _}], Infinity]],
      Min[Cases[full, Polygon[{{_?NumericQ, _?NumericQ}, b_, c_}] :> Norm[b - c], Infinity]] > 2 128 Last[Cases[full, Thickness[t_] :> t, Infinity]],
      Count[small, Polygon[{{_?NumericQ, _?NumericQ}, _, _}], Infinity],
-     Count[#, GraphicsComplex[_, _Polygon, VertexColors -> _], Infinity] & /@ {full, small}},
-    {2, True, 0, {1, 1}}]];
+     {FreeQ[#, VertexColors], !FreeQ[#, c_RGBColor /; ColorDistance[c, RGBColor["#18587E"]] < 0.001]} & /@ {full, small}},
+    {2, True, 0, {{True, True}, {True, True}}}]];
 
 (* ------------------------------------------------------------------------- *)
 (* the update check at load (section 21 of the package), without the network: the versions compared, the answer of
