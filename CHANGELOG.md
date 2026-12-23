@@ -14,6 +14,7 @@ Changes to the documents alone need no release; they are listed under the next v
 ### Documents
 
 - The presentation and the manual have the look of the website: a page as a notebook on paper, without bands and boxes.
+- In the showcase the irreducible vertex Γ⁰ comes right after Φ[G] and Σ, before the derivatives with respect to the means.
 - The guide on evaluation has the random-phase approximation: the chain of bubbles from the diagrams, the Lindhard function, the
   plasmon of the electron gas.
 - The website has a page of the functions, with a field to find one: what each does, as `?` prints it. The names in the code of

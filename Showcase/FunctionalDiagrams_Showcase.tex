@@ -2084,33 +2084,6 @@ order of $\Phi$, at $G(k,i\omega)=1/(i\omega-\epsilon_k)$) and the Hartree appro
 \frac{\Omega_{\rm H}}{\mathcal V}=\formulasplit{ea_omega_hartree}
 \end{gather*}
 
-\subsection{The derivatives with respect to the means}\label{sec:meanderivatives}
-
-The stationarity conditions of $\Gamma[\bar\phi,G]$ are the field equation and the Dyson equation with
-$\Sigma[\bar\phi,G]=-2\,\delta\Gamma_2/\delta G$:
-\begin{ordersum}{\frac{\delta\Gamma}{\delta\bar\phi(a)}-\int D_0^{-1}\bar\phi}
-\orderrow{\lambda}{ea_field_equation_1}
-\orderrow{\lambda^2}{ea_field_equation_2}
-\end{ordersum}
-\figuresum{\Sigma[\bar\phi,G]-\Sigma[0,G]}{ea_sigma_phi_2}
-to second order (the first-order $\lambda\bar\phi^2/2$ is in $D^{-1}[\bar\phi]$). The bubble with two vertices $\lambda\bar\phi$ is a
-skeleton, but not 2PI as an open graph (cutting its two lines separates $a$ from $b$): in the background the perturbative
-$\Sigma$ is selected with \pkg{SkeletonDiagrams}.
-
-At zero mean field and fixed $G$ the derivatives with respect to the means are skeleton vertex functions. Differentiating
-twice opens the diagrams with two means into the skeleton self-energy from the second order on: for an interaction even
-in the field the second derivative is $D_0^{-1}-\Sigma[G]$ at any $G$ ($\delta^2\Gamma/\delta\bar\Psi\,\delta\Psi=G_0^{-1}-\Sigma[G]$ for fermions), which is $G^{-1}$
-on the Dyson equation. The fourth derivative is the fully irreducible vertex, with which the parquet equations of
-section~\ref{sec:parquet} begin.
-\begin{result}
-\begin{tabular}{@{}l@{\quad}l@{}}
-$\Gamma[0,G]=\Gamma[G]$ & \val{CheckEAZeroMeanField}\\
-$\Gamma_2[0,G]-\Gamma_2[G]$ to $\lambda^3$; $\delta^2\Gamma_2/\delta\bar\phi(a)\,\delta\bar\phi(b)|_{\bar\phi=0}+\Sigma[G](a,b)$ at $\lambda^2$, $\lambda^3$ & \val{Check2PIMeansPhi4}\\
-$\delta^2\Gamma/\delta\bar\phi\,\delta\bar\phi|_{\bar\phi=0,G}=D_0^{-1}-\Sigma[G]$, orders 0 to 3 & \val{CheckEAMeanFieldSecondDerivative}\\
-$\Gamma_2[0,0,G]-\Phi[G]$; $\delta^2\Gamma_2/\delta\bar\Psi(x)\,\delta\Psi(y)|_{0}+\Sigma[G](x,y)$ at $V^2$, $V^3$ & \val{Check2PIMeansElectronGas}\\
-$\delta^2\Gamma/\delta\bar\Psi\,\delta\Psi|_{0,G}=G_0^{-1}-\Sigma[G]$ (first order) & \val{CheckEAFermionMeans}
-\end{tabular}
-\end{result}
 \subsection{The irreducible vertex and the Ward identity}\label{sec:vertex}
 
 Differentiating once more gives the vertex irreducible in the particle--hole channel, the kernel of the Bethe--Salpeter
@@ -2192,6 +2165,34 @@ $s$ $(ab|cd)$. In $\phi^4$ theory, to third order, the bubbles of the channels $
 symmetries $\Gamma^0_{ab;cd}=\Gamma^0_{ba;cd}=\Gamma^0_{cd;ab}$, homogeneity $\int G_{cd}\,\Gamma^{0(m)}_{ab;cd}=-2(2m-1)\,
 \Sigma^{(m)}_{ab}$, $m=1,2,3$, $\Gamma^{(4)}-R_s-\Gamma^0$ (section~\ref{sec:parquet}) and the Bethe--Salpeter
 equation of the channel $s$ (section~\ref{sec:twoparticle}): \val{CheckPhi4Gamma0}
+\end{result}
+
+\subsection{The derivatives with respect to the means}\label{sec:meanderivatives}
+
+The stationarity conditions of $\Gamma[\bar\phi,G]$ are the field equation and the Dyson equation with
+$\Sigma[\bar\phi,G]=-2\,\delta\Gamma_2/\delta G$:
+\begin{ordersum}{\frac{\delta\Gamma}{\delta\bar\phi(a)}-\int D_0^{-1}\bar\phi}
+\orderrow{\lambda}{ea_field_equation_1}
+\orderrow{\lambda^2}{ea_field_equation_2}
+\end{ordersum}
+\figuresum{\Sigma[\bar\phi,G]-\Sigma[0,G]}{ea_sigma_phi_2}
+to second order (the first-order $\lambda\bar\phi^2/2$ is in $D^{-1}[\bar\phi]$). The bubble with two vertices $\lambda\bar\phi$ is a
+skeleton, but not 2PI as an open graph (cutting its two lines separates $a$ from $b$): in the background the perturbative
+$\Sigma$ is selected with \pkg{SkeletonDiagrams}.
+
+At zero mean field and fixed $G$ the derivatives with respect to the means are skeleton vertex functions. Differentiating
+twice opens the diagrams with two means into the skeleton self-energy from the second order on: for an interaction even
+in the field the second derivative is $D_0^{-1}-\Sigma[G]$ at any $G$ ($\delta^2\Gamma/\delta\bar\Psi\,\delta\Psi=G_0^{-1}-\Sigma[G]$ for fermions), which is $G^{-1}$
+on the Dyson equation. The fourth derivative is the fully irreducible vertex, with which the parquet equations of
+section~\ref{sec:parquet} begin.
+\begin{result}
+\begin{tabular}{@{}l@{\quad}l@{}}
+$\Gamma[0,G]=\Gamma[G]$ & \val{CheckEAZeroMeanField}\\
+$\Gamma_2[0,G]-\Gamma_2[G]$ to $\lambda^3$; $\delta^2\Gamma_2/\delta\bar\phi(a)\,\delta\bar\phi(b)|_{\bar\phi=0}+\Sigma[G](a,b)$ at $\lambda^2$, $\lambda^3$ & \val{Check2PIMeansPhi4}\\
+$\delta^2\Gamma/\delta\bar\phi\,\delta\bar\phi|_{\bar\phi=0,G}=D_0^{-1}-\Sigma[G]$, orders 0 to 3 & \val{CheckEAMeanFieldSecondDerivative}\\
+$\Gamma_2[0,0,G]-\Phi[G]$; $\delta^2\Gamma_2/\delta\bar\Psi(x)\,\delta\Psi(y)|_{0}+\Sigma[G](x,y)$ at $V^2$, $V^3$ & \val{Check2PIMeansElectronGas}\\
+$\delta^2\Gamma/\delta\bar\Psi\,\delta\Psi|_{0,G}=G_0^{-1}-\Sigma[G]$ (first order) & \val{CheckEAFermionMeans}
+\end{tabular}
 \end{result}
 
 % ------------------------------------------------------------------ 10
