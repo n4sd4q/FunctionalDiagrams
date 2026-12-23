@@ -61,15 +61,14 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
   pdflatex, pdftocairo, PIL, ffmpeg) from the figures of the showcase and the first example of the README: run it again
   when they change, and look at frames of the result (`--frames` writes some to `build/video/frames`). Its lengths in
   pixels are written for a frame 1280 px wide and scaled to the frame (`S`, `px`).
-- Map of the functions (in the README): `Development/make_function_map.wl` (Mathematica) reads the group (block of
+- Map of the functions (linked by the README and the website): `Development/make_function_map.wl` (Mathematica) reads the group (block of
   `00_header.wl`), kind (function or inert data head), usage message and dependencies of every public name (from its
   held definitions, through the private helpers, stopping at public names) into `Documentation/function_map.json`;
   `Development/make_function_map.py` (numpy, matplotlib for the text metrics) lays out the names by their role in a
   calculation, in six stages (declare, write a functional, differentiate around `FunctionalDerivative`, classify and
   check, draw, evaluate; `STAGE_OVERRIDE` holds the few editorial placements, `PARTNER_NOTE` the captions of the names
   `FunctionalDerivative` itself uses, drawn beside it), with the names built on another indented
-  under it and "uses" notes, and writes `Documentation/function_map.svg` (a white card legible on light and dark pages,
-  the one the README shows) and the self-contained interactive `function_map.html` (the same layout, light and dark,
+  under it and "uses" notes, and writes `Documentation/function_map.svg` (a white card legible on light and dark pages) and the self-contained interactive `function_map.html` (the same layout, light and dark,
   every dependency drawn for the selected name, under a bar in the style of the site that links back to it).
 - `wiki/` — the GitHub wiki (practical guides and a FAQ: what the README, the showcase and the manual do not already
   give, linking the manual for the details), as Markdown with GitHub's conventions: `Home.md`, `_Sidebar.md` (every page
@@ -86,15 +85,15 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
 - `Development/benchmark.wl` — timings of about fifty representative calculations (`--list`; a case or group by name,
   `--runs 3` for the minimum of three runs), each output compared with its reference in `build/optim/reference/`
   (`--save`, from the code before a change), so that a faster package is checked to give exactly the same results.
-- `index.html` — the landing page of GitHub Pages, a site of its own (hero with the buttons, the demo video, what the
-  package does with the panels of the README, the first example, installation, the documents and the map, Checks and
-  Related software with the scope, how to cite), **generated**: `python3 Development/make_site.py` writes it from the template
-  `Development/site_template.html` (markup, CSS, the few lines of JavaScript: copy buttons, the light/dark toggle) and
-  the sources of every fact on it: the README (tagline, opening paragraphs, install lines, the first example with its
-  pictures and captions, the gallery, the scope, the text of the map, Checks, Related software, the BibTeX), `PacletInfo.wl`,
-  `00_header.wl`, `CITATION.cff`, `Tests/RunTests.out`, `function_map.json`, the PDFs (pages), the video (length). Never
-  edit it directly; no external scripts, fonts or trackers. A README section it needs that cannot be found stops the
-  script with a message. `.nojekyll` (empty) — GitHub Pages serves the main branch as it is, so that the README can
+- `index.html` — the website (GitHub Pages: https://n4sd4q.github.io/FunctionalDiagrams/), **generated** by `python3
+  Development/make_site.py` from the README (the opening with its diagrams, "- Name: what it is" in What it does, the first
+  example, the gallery, installation, the table of the documents, checks, related software), `PacletInfo.wl`, `CITATION.cff` and
+  the PDFs (pages). Never edit it; a part of the README that cannot be found stops the script with a message. No external
+  scripts, fonts or trackers, and no TeX: GitHub runs the script on every push. The common look of the packages —
+  `family_site.py`, `family.css`, `fonts.css`, `palette.json` and `readme_pictures.py` in `Development/` — are copies of
+  the files of the hub (github.com/n4sd4q/n4sd4q.github.io, `design/`): change them there, then copy
+  (`design/copy_to_packages.sh`). A page reads as a notebook on paper: one left edge, the labels `In[n]:=` and `Out[n]=` in the
+  margin, the brackets of the cells on the right, one colour, no boxes, bands or shadows. `.nojekyll` (empty) — GitHub Pages serves the main branch as it is, so that the README can
   link the interactive map (`https://n4sd4q.github.io/FunctionalDiagrams/Documentation/function_map.html`) and the video
   (`.../Media/demo.mp4`).
 - `PacletInfo.wl` — the repository is a paclet (``Needs["FunctionalDiagrams`"]`` after `PacletDirectoryLoad` or
@@ -117,14 +116,14 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
 5. `python3 Development/check_consistency.py` (also run by GitHub on every push) checks that the package, the notebook,
    the site and the documentation of the public names are up to date: after a change to the README, the tests, the PDFs
    or the version, `python3 Development/make_site.py` writes `index.html` again (look at it in a browser, light and
-   dark, wide and at 375 px, when the template changes); `Development/make_readme_figure.sh` redraws the pictures of
+   dark, wide and at 375 px, when the common look changes); `Development/make_readme_figure.sh` redraws the pictures of
    the README (`Development/readme_gallery.tex`) and the social preview from the figures of the showcase (the social
    preview keeps a panel of its own, `\socialpreviewpanel`: the PNG is uploaded by hand, so it must not change unasked);
-   `wolfram -script Development/check_readme.wl` runs the first example of the README and checks that each `DiagramPlot`
-   gives the bands of the panel after it, weights and pictures (run it when the example, its panels or the figures
-   change). The README uses
-   plain `<img>` elements, one file legible on light and dark pages for each picture: no `<picture>` (the GitHub mobile
-   apps do not show it). When public names or their dependencies change, redraw the map of the
+   `wolfram -script Development/check_readme.wl` runs the code of the README (the opening and the first example, one session) and
+   checks that it gives what is shown after it, diagrams, formula and number (run it when the example, its panels or the
+   figures change). The README uses plain `<img>` elements, one file for each picture, whose ink follows the light and the
+   dark theme: no `<picture>` (the GitHub mobile apps do not show it). Lines of code of at most 96 characters: the page shows
+   100. When public names or their dependencies change, redraw the map of the
    functions: `wolfram -script Development/make_function_map.wl && python3 Development/make_function_map.py` (about
    fifteen seconds; look at the SVG), also after a version bump: `check_consistency.py` compares the map with `$publicNames` and
    the version.

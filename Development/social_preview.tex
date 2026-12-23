@@ -7,23 +7,19 @@
 \usepackage[sc]{mathpazo}
 \usepackage{tikz,graphicx}
 \providecommand{\panelpdf}{social_panel.pdf}
-\definecolor{accent}{HTML}{18587E}
-\definecolor{muted}{HTML}{59636E}
-\definecolor{edge}{HTML}{D0D7DE}
+\definecolor{ink}{HTML}{1B1C1F}
+\definecolor{muted}{HTML}{505259}
 \begin{document}
 \begin{tikzpicture}[x=1bp, y=1bp]
   \useasboundingbox (0, 0) rectangle (640, 320);
   \fill[white] (0, 0) rectangle (640, 320);
-  \fill[accent] (0, 0) rectangle (640, 5);
-  % left: logo, name, what it is; right: the panel, on a card; both centred vertically, the card
-  % 280bp high, so that the 2:1 picture keeps a margin of about 40 px above and below it
-  \node[anchor=west, inner sep=0pt] at (40, 163) {\begin{minipage}{262bp}\raggedright
-    \includegraphics[height=66bp]{../Logo/FunctionalDiagrams_logo.pdf}\par\vskip 22bp
-    {\color{accent}\fontsize{23}{28}\selectfont\bfseries FunctionalDiagrams}\par\vskip 12bp
+  % left: logo, name, what it is; right: the panel; both centred vertically
+  \node[anchor=west, inner sep=0pt] at (40, 160) {\begin{minipage}{270bp}\raggedright\color{ink}
+    \includegraphics[height=56bp]{../Logo/FunctionalDiagrams_logo.pdf}\par\vskip 20bp
+    {\fontsize{28}{32}\selectfont FunctionalDiagrams}\par\vskip 10bp
     {\fontsize{14}{18}\selectfont Feynman diagrams from\\ functional derivatives}\par\vskip 9bp
-    {\color{muted}\fontsize{10.5}{14}\selectfont A Mathematica package for perturbation theory,\\ effective actions and many-body physics}
+    {\color{muted}\fontsize{10.5}{14}\selectfont Perturbation theory, effective actions\\ and many-body physics, in Mathematica}
   \end{minipage}};
-  \node[anchor=east, inner sep=5bp, draw=edge, line width=0.6bp, rounded corners=4bp, fill=white] at (608, 163)
-    {\includegraphics[height=270bp, page=1]{\panelpdf}};
+  \node[anchor=east, inner sep=0pt] at (612, 160) {\includegraphics[height=284bp, page=1]{\panelpdf}};
 \end{tikzpicture}
 \end{document}

@@ -1,19 +1,21 @@
 (* ::Package:: *)
 
-(* Checks that the first example of README.md gives the pictures that follow it. The code blocks of its section
-   "A first example" are run, one after the other, in this kernel, with the package of this repository; each block is
-   followed in the README by a panel, Documentation/readme_N.svg, which Development/readme_gallery.tex draws from the
-   figures of the showcase (Showcase/figures/NAME.terms, written by Showcase/make_figures.wl), one sum per DiagramPlot of
-   the block (\ordersum), one band per order (\orderrow{order}{\fig{NAME}}). For every DiagramPlot of a block the check
-   takes the same call with DiagramToTikZ, at the size of the showcase's pictures (pictureOptions of make_figures.wl),
-   splits its terms by order as make_figures.wl does, and compares them with the bands of the panel: the same orders,
-   and in each the same weights and the same TikZ code, in the same order. So a change of the code of the README, of the
-   package or of the figures that makes the README show something else than its code gives is caught.
+(* Checks that the code of README.md gives what is shown after it. The code blocks of the opening and of the section "A first
+   example" are one session: they are run in order in this kernel, with the package of this repository. After a block there is
+   - a picture, Documentation/readme_N.svg, the panel N of Development/readme_gallery.tex, which draws it from the figures of
+     the showcase (Showcase/figures/NAME.terms, written by Showcase/make_figures.wl): one sum per DiagramPlot of the block
+     (\ordersum), one row per order (\orderrow{order}{\fig{NAME}}). For every DiagramPlot the check takes the same call with
+     DiagramToTikZ, at the size of the showcase's pictures (pictureOptions of make_figures.wl), splits its terms by order as
+     make_figures.wl does, and compares them with the rows of the panel: the same orders, and in each the same weights and
+     the same TikZ code, in the same order;
+   - or a picture of a formula (\formula{NAME} in the panel): the block ends with the LaTeX of Showcase/figures/formula_NAME.tex,
+     which this script writes when the environment has README_WRITE=1;
+   - or a text, the InputForm of its last expression.
 
      wolfram -script Development/check_readme.wl
 
-   Run it after changing the first example of the README, its panels, or the package (with the figures of the showcase
-   computed again). It needs Mathematica; the README's pictures are drawn by Development/make_readme_figure.sh. *)
+   Run it after changing the code of the README, its panels, or the package (with the figures of the showcase computed again). It
+   needs Mathematica; the pictures are drawn by Development/make_readme_figure.sh. *)
 
 Begin["CheckReadme`"];
 
@@ -23,12 +25,17 @@ failures = 0;
 fail[msg__] := (failures++; Print["FAIL ", msg]);
 
 (* ---------------------------------------------------------------- the README *)
-(* the code blocks of the section "A first example", each with the number N of the first picture readme_N.svg after it *)
+(* the code blocks of the opening and of the section "A first example", each with what the README shows before the next one: the
+   number N of a picture readme_N.svg, a text *)
 readme = ReadString[FileNameJoin[{$root, "README.md"}]];
-section = First[StringCases[readme, "\n## A first example\n" ~~ s : Shortest[___] ~~ "\n## " :> s, 1]];
-blocks = StringCases[section, "```mathematica\n" ~~ code : Shortest[___] ~~ "\n```" ~~ after : Shortest[___] ~~
-     (("\n```mathematica\n") | EndOfString) :> {code, StringCases[after, "Documentation/readme_" ~~ n : DigitCharacter .. ~~ ".svg" :> ToExpression[n], 1]},
-   Overlaps -> True];
+opening = First[StringSplit[readme, "\n## "]];
+example = First[StringCases[readme, "\n## A first example\n" ~~ s : Shortest[___] ~~ "\n## " :> s, 1]];
+blocks = Join @@ Table[
+   StringCases[part, "```mathematica\n" ~~ code : Shortest[___] ~~ "\n```" ~~ after : Shortest[___] ~~
+      (("\n```mathematica\n") | EndOfString) :> <|"Code" -> code,
+       "Picture" -> First[StringCases[after, "Documentation/readme_" ~~ n : DigitCharacter .. ~~ ".svg" :> ToExpression[n], 1], None],
+       "Text" -> First[StringCases[after, "```text\n" ~~ t : Shortest[___] ~~ "\n```" :> t, 1], None]|>, Overlaps -> True],
+   {part, {opening, example}}];
 
 (* the statements of a block, as in a notebook: a line that completes an expression ends a statement *)
 withoutComments[s_String] := StringReplace[s, "(*" ~~ Shortest[___] ~~ "*)" -> ""];
@@ -50,10 +57,13 @@ orderOf[label_String] := Module[{base, power},
       {b : Except["^"] .. ~~ "^{" ~~ p : DigitCharacter .. ~~ "}" :> {b, p}, b : Except["^"] .. ~~ "^" ~~ p : DigitCharacter :> {b, p},
        b : Except["^"] .. :> {b, "1"}}, 1]];
    {StringDelete[base, "\\"], ToExpression[power]}];
+panelTexts = StringCases[readmePart, "\\begin{panel}" ~~ body : Shortest[___] ~~ "\\end{panel}" :> body];
 panels = Table[
    Table[{orderOf[#1], #2} & @@@ StringCases[sum, "\\orderrow{" ~~ order : Except["}"] .. ~~ "}{\\fig{" ~~ name : Except["}"] .. ~~ "}}" :> {order, name}],
     {sum, Rest[StringSplit[panel, "\\ordersum"]]}],
-   {panel, StringCases[readmePart, "\\begin{panel}" ~~ body : Shortest[___] ~~ "\\end{panel}" :> body]}];
+   {panel, panelTexts}];
+(* the name of the formula of a panel that is one formula *)
+formulaOf[n_] := First[StringCases[StringTrim[panelTexts[[n]]], StartOfString ~~ "$\\displaystyle\\formula{" ~~ name : Except["}"] .. ~~ "}$" ~~ EndOfString :> name], None];
 
 (* ---------------------------------------------------------------- the figures of the showcase *)
 figures = FileNameJoin[{$root, "Showcase", "figures"}];
@@ -95,15 +105,25 @@ compare[where_String, args_List, sum_List] := Module[{e = args[[1]], ext = If[Le
       True, fail[where, ": order ", m, " of ", coupling, ": the weights or the pictures differ from ", name]]],
     {band, sum}]];
 
-Module[{plots, n, panel, where},
- If[blocks === {}, fail["README.md: no code block in the section A first example"]];
+(* the formula of a panel against the LaTeX that the block gives *)
+compareFormula[where_String, name_String, tex_] := Module[{file = FileNameJoin[{figures, "formula_" <> name <> ".tex"}]},
+   If[Environment["README_WRITE"] === "1" && StringQ[tex], Export[file, tex, "Text"]];
+   Which[! FileExistsQ[file], fail[where, ": Showcase/figures/formula_", name, ".tex is missing (README_WRITE=1 writes it)"],
+    StringTrim[ReadString[file]] === tex, Print[where, ": the formula of ", name],
+    True, fail[where, ": the block gives\n", tex, "\nnot the formula of ", name]]];
+
+Module[{plots, n, where, last},
+ If[blocks === {}, fail["README.md: no code block in the opening and in the section A first example"]];
  Do[
-  {n, panel} = {If[block[[2]] === {}, None, First[block[[2]]]], None};
-  plots = {};
-  Do[With[{a = plotArguments[s]}, If[a === None, evaluate[s], AppendTo[plots, a]]], {s, statements[block[[1]]]}];
+  n = block["Picture"]; plots = {}; last = Null;
+  Do[With[{a = plotArguments[s]}, If[a === None, last = evaluate[s], AppendTo[plots, a]]], {s, statements[block["Code"]]}];
   where = "README block " <> ToString[k];
   Which[
-   plots === {}, Null,
+   plots === {} && n === None && block["Text"] === None, Null,
+   plots === {} && n =!= None && n <= Length[panels] && formulaOf[n] =!= None, compareFormula[where, formulaOf[n], last],
+   plots === {} && block["Text"] =!= None,
+   If[ToString[last, InputForm] === block["Text"], Print[where, ": ", block["Text"]],
+    fail[where, ": the block gives ", ToString[last, InputForm], ", not ", block["Text"]]],
    n === None || n > Length[panels], fail[where, ": no panel of readme_gallery.tex follows it"],
    Length[plots] =!= Length[panels[[n]]],
    fail[where, ": ", Length[plots], " DiagramPlot, but panel ", n, " (readme_", n, ".svg) has ", Length[panels[[n]]], " sums"],
@@ -112,6 +132,6 @@ Module[{plots, n, panel, where},
    MapIndexed[compare[where <> ", DiagramPlot " <> ToString[First[#2]], #1, panels[[n, First[#2]]]] &, plots]],
   {k, Length[blocks]}, {block, {blocks[[k]]}}]];
 
-Print[If[failures === 0, "README: the first example gives the pictures that follow it", "README: " <> ToString[failures] <> " failures"]];
+Print[If[failures === 0, "README: the code gives what is shown after it", "README: " <> ToString[failures] <> " failures"]];
 End[];
 Exit[If[CheckReadme`failures === 0, 0, 1]];

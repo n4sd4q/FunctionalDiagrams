@@ -48,7 +48,7 @@ from matplotlib.textpath import TextPath
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCUMENTATION = os.path.join(ROOT, 'Documentation')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from make_site import paclet_info, site_url  # noqa: E402  (the addresses of the repository and of the site)
+from family_site import HUB, OWNER  # noqa: E402  (the addresses of the repository and of the site)
 FONT_STACK = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 MONO_STACK = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 
@@ -1127,14 +1127,15 @@ def render_html():
              for a in NAMES]
     data = dict(version=MAP['version'], groups=[title(c) for c in CATEGORIES],
                 stages=['%s %s' % (n, t) for _, n, t in STAGES], notation=CATEGORIES.index('notation'), nodes=nodes)
-    repo = paclet_info()['url']
+    repo, site = OWNER + '/FunctionalDiagrams', HUB + 'FunctionalDiagrams/'
     with open(os.path.join(ROOT, 'Logo', 'FunctionalDiagrams_logo_small.svg'), encoding='utf-8') as f:
         favicon = 'data:image/svg+xml;base64,' + base64.b64encode(f.read().strip().encode('utf-8')).decode('ascii')
     with open(os.path.join(ROOT, 'Logo', 'FunctionalDiagrams_logo_white.svg'), encoding='utf-8') as f:
         mark = re.sub(r'<title>.*?</title>\s*', '', f.read().strip(), flags=re.S)
+    mark = re.sub(r'"white"|"#[0-9A-Fa-f]{6}"', '"currentColor"', mark)       # one colour, that of the text
     mark = mark.replace('<svg ', '<svg aria-hidden="true" focusable="false" ', 1)
     page = HTML_PAGE
-    for key, value in [('{{REPO}}', esc(repo)), ('{{SITE}}', esc(site_url(repo))), ('{{FAVICON}}', esc(favicon)),
+    for key, value in [('{{REPO}}', esc(repo)), ('{{SITE}}', esc(site)), ('{{FAVICON}}', esc(favicon)),
                        ('{{MARK}}', mark), ('{{DESCRIPTION}}', esc(description())),
                        ('{{LIGHT}}', block('light')), ('{{DARK}}', block('dark')), ('{{SVG}}', svg),
                        ('{{DATA}}', json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')),
@@ -1161,26 +1162,26 @@ HTML_PAGE = r'''<!doctype html>
 <meta property="og:image" content="{{SITE}}Logo/social_preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>
-  try { var t = localStorage.getItem('FunctionalDiagrams.theme');
+  try { var t = localStorage.getItem('n4sd4q.theme');
         if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
 <style>
-:root { color-scheme: light; {{LIGHT}} --page: #ffffff; --sheet: #f6f8fa; --button: #f6f8fa; --ring: #0969da; --bar: #173b6c; }
+:root { color-scheme: light; {{LIGHT}} --page: #ffffff; --sheet: #f6f8fa; --button: #f6f8fa; --ring: #18587e; --accent: #18587e; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { color-scheme: dark; {{DARK}} --page: #0d1117; --sheet: #151b23; --button: #212830; --ring: #4493f8; --bar: #122e54; }
+  :root:not([data-theme="light"]) { color-scheme: dark; {{DARK}} --page: #0d1117; --sheet: #151b23; --button: #212830; --ring: #98d8e4; --accent: #98d8e4; }
 }
-:root[data-theme="dark"] { color-scheme: dark; {{DARK}} --page: #0d1117; --sheet: #151b23; --button: #212830; --ring: #4493f8; --bar: #122e54; }
+:root[data-theme="dark"] { color-scheme: dark; {{DARK}} --page: #0d1117; --sheet: #151b23; --button: #212830; --ring: #98d8e4; --accent: #98d8e4; }
 * { box-sizing: border-box; }
 html { overflow-x: hidden; }  /* on html only: on body it would make body a scroll container, and the side panel would not stick */
 body { margin: 0; background: var(--page); color: var(--ink); font-family: {{FONTS}}; font-size: 14px; line-height: 1.45; }
-.site { background: var(--bar); color: #ffffff; }
+.site { border-bottom: 1px solid var(--hair); }
 .site .in { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; padding: 6px 20px; min-height: 52px; }
-.site a { display: inline-flex; align-items: center; min-height: 36px; color: #ccecf2; text-decoration: none; font-size: 14px; }
-.site a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
-.site a:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; border-radius: 4px; }
-.site .home { gap: 9px; margin-right: auto; color: #ffffff; font-weight: 650; font-size: 15px; }
+.site a { display: inline-flex; align-items: center; min-height: 36px; color: var(--ink2); text-decoration: none; font-size: 14px; }
+.site a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.site a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+.site .home { gap: 9px; margin-right: auto; color: var(--accent); font-weight: 650; font-size: 15px; }
 .site .home svg { width: 26px; height: 26px; flex: none; }
-.site .home span { color: #bfe7ee; font-weight: 400; }
+.site .home span { color: var(--ink2); font-weight: 400; }
 .site nav { display: flex; flex-wrap: wrap; gap: 0 16px; }
 header { padding: 16px 20px 8px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-end; justify-content: space-between; }
 h1 { margin: 0; font-size: 20px; font-weight: 700; }
@@ -1445,7 +1446,7 @@ aside h3 svg { flex: none; }
     var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark'
       : window.matchMedia('(prefers-color-scheme: dark)').matches;
     root.setAttribute('data-theme', dark ? 'light' : 'dark');
-    try { localStorage.setItem('FunctionalDiagrams.theme', dark ? 'light' : 'dark'); } catch (e) {}
+    try { localStorage.setItem('n4sd4q.theme', dark ? 'light' : 'dark'); } catch (e) {}
   });
 })();
 </script>

@@ -13,6 +13,13 @@ Changes to the documents alone need no release; they are listed under the next v
 
 ### Documents
 
+- **The README and the website open with a result.** The functional Φ[G], its derivative Σ and the derivative of Σ, Γ⁰: the
+  code and the diagrams it draws. The first example goes on with the same session: the Green function, the second-order
+  self-energy for a local repulsion with its frequency sums done, and Schwinger's α/2π from the one-loop vertex of QED, in
+  place of the propagator of φ⁴ theory. `Development/check_readme.wl` runs all of it.
+- **The page reads as a notebook on paper**, as those of the other packages: one typeface for the text and one for the code,
+  the diagrams in the ink of the page, on light and dark pages, without cards and bands. It is written by the module common to
+  the packages (`Development/family_site.py`), from the README. The logo keeps its drawing on a flat ground.
 - **The demo video loops without a seam.** Its title card is its end card, with the address of the repository, and the
   wavy line of the logo goes on from the last frame to the first. On the end card the logo draws itself in.
 - **The wiki is published by content.** The workflow that mirrors `wiki/` into the GitHub wiki compares the pages by

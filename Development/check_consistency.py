@@ -32,15 +32,11 @@ with tempfile.TemporaryDirectory() as tmp:
     if open(nb, encoding='utf-8').read() != open(os.path.join(root, 'Examples.nb'), encoding='utf-8').read():
         problems.append('Examples.nb is not generated from Examples.wl: run Development/make_notebook.py')
 
-# the landing page of GitHub Pages, generated from Development/site_template.html, the README and the other sources
-with tempfile.TemporaryDirectory() as tmp:
-    site = os.path.join(tmp, 'index.html')
-    made = subprocess.run([sys.executable, os.path.join(root, 'Development', 'make_site.py'), site],
-                          stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
-    if made.returncode:
-        problems.append('Development/make_site.py fails: ' + (made.stderr.strip().splitlines() or ['?'])[-1])
-    elif open(site, encoding='utf-8').read() != open(os.path.join(root, 'index.html'), encoding='utf-8').read():
-        problems.append('index.html is not generated from its sources: run Development/make_site.py')
+# the website of GitHub Pages, generated from the README and the other sources
+made = subprocess.run([sys.executable, os.path.join(root, 'Development', 'make_site.py'), '--check'],
+                      stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+if made.returncode:
+    problems.append('Development/make_site.py: ' + (made.stderr.strip().splitlines() or ['?'])[-1])
 
 # public names, usage messages, manual
 package = open(os.path.join(root, 'FunctionalDiagrams.wl'), encoding='utf-8').read()
@@ -103,13 +99,13 @@ minor = stated(os.path.join('Showcase', 'FunctionalDiagrams_Showcase.tex'),
 if minor != '.'.join(version.split('.')[:2]):
     problems.append('the title of the showcase states the version %s, not %s' % (minor, '.'.join(version.split('.')[:2])))
 
-# the badge of the README: the number of checks of the last run of the tests
+# the number of tests in the README (Checks): that of the last run
 readme = open(os.path.join(root, 'README.md'), encoding='utf-8').read()
-badge = re.search(r'tests-(\d+)%20passed', readme)
+stated_tests = re.search(r'RunTests\.wl`, (\d+) tests\)', readme)
 ran = re.search(r'^(\d+) passed, 0 failed', open(os.path.join(root, 'Tests', 'RunTests.out'), encoding='utf-8').read(), re.M)
-if not badge or not ran or badge.group(1) != ran.group(1):
-    problems.append('the badge of README.md (%s passed) does not match Tests/RunTests.out (%s passed, 0 failed)'
-                    % (badge.group(1) if badge else '?', ran.group(1) if ran else '?'))
+if not stated_tests or not ran or stated_tests.group(1) != ran.group(1):
+    problems.append('the tests in README.md (%s) are not those of Tests/RunTests.out (%s passed, 0 failed)'
+                    % (stated_tests.group(1) if stated_tests else '?', ran.group(1) if ran else '?'))
 
 # the map of the functions (README): read from the current public names, drawn from the current data
 fmap = json.load(open(os.path.join(root, 'Documentation', 'function_map.json'), encoding='utf-8'))

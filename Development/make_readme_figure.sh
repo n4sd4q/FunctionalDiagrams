@@ -19,21 +19,25 @@ for name in $(grep -o '\\fig{[^}]*}' readme_gallery.tex | sed 's/\\fig{\(.*\)}/\
     s/line width=([0-9.]+)pt/sprintf("line width=%.3fpt", $1 * $lines)/ge;
     s/font=\\(tiny|scriptsize)\b/font=\\footnotesize/g' "../Showcase/figures/$name.tex" > "$build/figures/$name.tex"
 done
-pdflatex -interaction=nonstopmode -halt-on-error -output-directory "$build" -jobname readme_gallery \
-  "\def\figdir{$build/figures}\input{readme_gallery.tex}" > /dev/null ||
-  { tail -20 "$build/readme_gallery.log"; exit 1; }
-# each panel as SVG, on a white card with rounded corners and a grey edge: legible on light and dark pages alike
+# typeset JOB DEFINITIONS: readme_gallery.tex with the figures just copied and some definitions of its own
+typeset_gallery() {
+  pdflatex -interaction=nonstopmode -halt-on-error -output-directory "$build" -jobname "$1" \
+    "\def\figdir{$build/figures}$2\input{readme_gallery.tex}" > /dev/null || { tail -20 "$build/$1.log"; exit 1; }
+}
+typeset_gallery readme_gallery ""
+# each panel as SVG; readme_pictures.py makes its ink, its accent and its paper follow the light and the dark theme
 pages=$(pdfinfo "$build/readme_gallery.pdf" | awk '/^Pages:/ {print $2}')
 for n in $(seq 1 "$pages"); do
-  svg="../Documentation/readme_$n.svg"
-  pdftocairo -svg -f "$n" -l "$n" "$build/readme_gallery.pdf" "$svg"
-  perl -0pi -e 's{(<svg [^>]*viewBox="0 0 ([0-9.]+) ([0-9.]+)"[^>]*>)}{sprintf(qq{%s\n<rect x="0.5" y="0.5" width="%.3f" height="%.3f" rx="5" fill="#ffffff" stroke="#d0d7de" stroke-width="0.75"/>}, $1, $2 - 1, $3 - 1)}e' "$svg"
-  touch "$svg"
+  pdftocairo -svg -f "$n" -l "$n" "$build/readme_gallery.pdf" "../Documentation/readme_$n.svg"
 done
+# the outputs of DiagramPlot (1 and 2) once more, in a narrower page: the website shows them on a phone
+typeset_gallery readme_narrow "\def\narrowpanels{}"
+for n in 1 2; do
+  pdftocairo -svg -f "$n" -l "$n" "$build/readme_narrow.pdf" "../Documentation/readme_${n}_narrow.svg"
+done
+python3 readme_pictures.py --theme ../Documentation/readme_[0-9]*.svg
 echo "Documentation/readme_1.svg ... readme_$pages.svg written"
-pdflatex -interaction=nonstopmode -halt-on-error -output-directory "$build" -jobname social_panel \
-  "\def\figdir{$build/figures}\def\socialpreviewpanel{}\input{readme_gallery.tex}" > /dev/null ||
-  { tail -20 "$build/social_panel.log"; exit 1; }
+typeset_gallery social_panel "\def\socialpreviewpanel{}"
 pdflatex -interaction=nonstopmode -halt-on-error -output-directory "$build" -jobname social_preview \
   "\def\panelpdf{$build/social_panel.pdf}\input{social_preview.tex}" > /dev/null ||
   { tail -20 "$build/social_preview.log"; exit 1; }

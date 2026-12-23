@@ -29,15 +29,15 @@ python3 make_notebook.py ../Examples.wl ../Examples.nb
 The logo (`../Logo/`) is drawn by `python3 make_logo.py ../Logo` (it needs `cairosvg` or `rsvg-convert` for the PDF files).
 
 The pictures of `../README.md`, `../Documentation/readme_1.svg`, `readme_2.svg`, ... (`readme_gallery.tex`, one panel per
-page, all of the same width, on white cards so that they read on light and dark pages), and the social preview of the
+page; the outputs of `DiagramPlot` have a second version for narrow windows, `readme_N_narrow.svg`), and the social preview of the
 repository, `../Logo/social_preview.png` (`social_preview.tex`, with a panel that `readme_gallery.tex` gives when
 `\socialpreviewpanel` is defined), are drawn from the figures and formulas of the showcase
 by `./make_readme_figure.sh` (after `Showcase/make_figures.wl`, `Showcase/assemble.py` and `make_logo.py`; it needs
-pdflatex, perl and pdftocairo).
+pdflatex, perl and pdftocairo). Their ink follows the light and the dark theme (`readme_pictures.py --theme`).
 The README uses plain `<img>` elements, one file per picture: the GitHub mobile apps do not show `<picture>`.
-`wolfram -script check_readme.wl` runs the first example of the README in a fresh kernel and checks that every
-`DiagramPlot` of a block gives the panel after it: the same orders as its bands and, in each, the same weights and TikZ
-code as the figures of the showcase that the band shows.
+`wolfram -script check_readme.wl` runs the code of the README, the opening and the first example, in a fresh kernel and checks
+that it gives what is shown after it: every `DiagramPlot` the same orders as the rows of its panel and, in each, the same weights
+and TikZ code as the figures of the showcase that the row shows; the formula and the number of the evaluated examples.
 
 `wolfram -script check_showcase.wl` (about two minutes, after `Showcase/make_figures.wl`) does the same for the whole
 showcase: it runs every code block of `../Showcase/FunctionalDiagrams_Showcase.tex` in order, in one fresh kernel, one
@@ -64,8 +64,7 @@ showcase (`assemble.py`).
 
 `python3 check_consistency.py` checks, without Mathematica, that `../FunctionalDiagrams.wl` is the concatenation of the
 sources, that `../Examples.nb` is generated from `../Examples.wl`, that every public function has a usage message
-and an entry in the manual, that the version is the same everywhere, that the badge of the README matches the last run
-of the tests, that the map of the functions is drawn from the current public names and version, that every version
+and an entry in the manual, that the version is the same everywhere, that the README states the tests of the last run, that the map of the functions is drawn from the current public names and version, that every version
 x.y.z written in the README, `../index.html`, the manual, the showcase (its title: x.y) and the guided tour is that
 version (numbers of that form that are not versions of the package go in its list `not_versions`), that the pages of
 the wiki state that version, use only names of the package that exist and link pages, images and files that exist,

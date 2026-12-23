@@ -1,0 +1,178 @@
+/* family.css -- the common stylesheet of the websites of the packages and of the hub.
+
+   A page reads as a Mathematica notebook on paper: one typeface for the text (the Palatino of the manuals and of the formulas)
+   and one for the code, everything on one left edge, the labels In[n]:= and Out[n]= hanging in the margin and the brackets of
+   the cells on the right. The page has one colour, that of the package: its links, its functions in the code, the lines of its
+   pictures. There are no boxes, bands or shadows: space and thin rules separate things.
+
+   The neutral colours are written here. The colour of a package comes from palette.json: the script that builds a page
+   writes it in the two marked places, once for light pages and once for dark ones. The page inlines this file after
+   fonts.css and loads nothing from elsewhere. All lengths are multiples of 4 px. */
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff; --ink: #1b1c1f; --ink-2: #505259; --ink-3: #6b6d75;
+  --rule: #dfe0e4; --rule-strong: #b4b6be; --code-bg: #f6f6f8; --card: #ffffff;
+  --text: "Family Text", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --code: "Family Code", ui-monospace, Menlo, Consolas, "Liberation Mono", monospace;
+  --margin: 104px;              /* where the labels of the cells hang, on the left of the text */
+  /*ACCENT-LIGHT*/
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #17181b; --ink: #e9e9ec; --ink-2: #b3b5bc; --ink-3: #92949c;
+  --rule: #303238; --rule-strong: #555861; --code-bg: #1f2125; --card: #e9e9ec;
+  /*ACCENT-DARK*/
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { /*DARK-COPY*/ }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/28px var(--text); font-feature-settings: "kern", "liga"; }
+img, video, svg { max-width: 100%; }
+p { margin: 0 0 16px; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+code { font: 0.84em var(--code); }
+sup, sub { font-size: 0.7em; line-height: 0; }
+.keep { white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 1; padding: 8px 16px; background: var(--paper); color: var(--accent); }
+.skip:focus { left: 16px; }
+
+/* the page: the text on one left edge, the margin on its left */
+.page { max-width: 1112px; margin: 0 auto; padding: 0 40px 0 calc(40px + var(--margin)); }
+
+/* the top of the page: its sections, on the edge of the text, the other places, the button of the theme */
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding-top: 24px; font-size: 16px; line-height: 24px; }
+.top a { color: var(--ink-2); text-decoration: none; }
+.top a:hover { color: var(--accent); text-decoration: underline; }
+.top nav { margin-right: auto; }
+.top ul { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; padding: 0; list-style: none; }
+.theme { align-self: center; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin: -4px -8px -4px 0; padding: 0;
+         border: 0; background: none; color: var(--ink-2); cursor: pointer; }
+.theme:hover { color: var(--accent); }
+.theme svg { width: 18px; height: 18px; }
+.theme .sun { display: none; }
+:root[data-theme="dark"] .theme .sun { display: block; }
+:root[data-theme="dark"] .theme .moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme .sun { display: block; }
+  :root:not([data-theme="light"]) .theme .moon { display: none; }
+}
+
+/* the opening: what the package is, in words and in one of its results; the mark hangs in the margin, beside the name */
+.opening { padding: 72px 0 0; }
+h1 { position: relative; margin: 0; font-size: 64px; line-height: 68px; font-weight: 400; letter-spacing: -0.015em; }
+.mark { position: absolute; right: calc(100% + 20px); top: 0; width: 72px; height: 72px; color: var(--accent); }
+.mark .tint { color: color-mix(in srgb, var(--accent) 45%, var(--paper)); }
+.tagline { margin: 8px 0 0; font-size: 28px; line-height: 36px; text-wrap: balance; }
+.about { margin: 12px 0 0; color: var(--ink-2); text-wrap: pretty; }
+.opening .cells { margin-top: 44px; }
+.note { max-width: 672px; margin: 16px 0 0; color: var(--ink-2); font-size: 16px; line-height: 24px; }
+.get { margin-top: 40px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 20px 0 0; padding: 0; list-style: none; }
+.facts { margin: 4px 0 0; color: var(--ink-2); font-size: 16px; line-height: 24px; }
+.facts a { color: inherit; }
+
+/* the cells of a notebook: the label in the margin, the code or its result, on the right the bracket of the input, that of the
+   output and, around both, that of the group */
+.cells { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.cell { position: relative; padding-right: 28px; }
+.in, .out { position: relative; }
+.in::after, .out::after, .evaluated::after { content: ""; position: absolute; top: 0; bottom: 0; right: -20px; width: 6px;
+  border: 1px solid var(--rule-strong); border-left: 0; pointer-events: none; }
+.evaluated::after { right: 0; }
+.in + .out { margin-top: 12px; }
+.label { position: absolute; right: calc(100% + 16px); top: 0; color: var(--ink-3); font: 12px/24px var(--code); white-space: nowrap; }
+.out > .label { top: var(--axis, 12px); transform: translateY(-50%); }
+.cell pre { margin: 0; overflow-x: auto; font: 15px/24px var(--code); }
+.cell pre code { font: inherit; }
+.result { min-height: 24px; overflow-x: auto; overflow-y: hidden; }
+.result > svg { display: block; max-width: none; margin-right: 0 !important; }
+.fn { color: var(--accent); }
+.comment { color: var(--ink-3); }
+.string { color: var(--ink-2); }
+
+/* drawings: the lines that matter in the colour of the package; a drawing may have a version for narrow windows */
+.contraction { stroke: var(--accent); stroke-width: 0.6; }
+.accent-stroke { stroke: var(--accent); }
+.accent-fill { fill: var(--accent); }
+.paper-stroke { stroke: var(--paper); }
+.paper-fill { fill: var(--paper); }
+.card { background: var(--card); }                 /* a drawing with colours of its own, made for a white page */
+.card-fill { fill: var(--card); }
+.result pre { white-space: pre; }
+.narrow { display: none; }
+
+/* code to copy */
+.copyable { display: flex; align-items: flex-start; gap: 16px; padding: 12px 12px 12px 16px; background: var(--code-bg); }
+.copyable pre { flex: 1; min-width: 0; margin: 0; padding: 4px 0; font: 15px/24px var(--code); overflow-x: auto; }
+.copyable .address { white-space: pre-wrap; overflow-wrap: anywhere; }
+.copyable pre code { font: inherit; }
+.copy { flex: none; min-width: 72px; height: 32px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--paper);
+        color: var(--ink); font: 15px/20px var(--text); cursor: pointer; }
+.copy:hover, .copy.done { border-color: var(--accent); color: var(--accent); }
+
+/* the demo video */
+.film { margin: 72px 0 0; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--rule); background: #ffffff; }
+figcaption { max-width: 672px; margin-top: 12px; color: var(--ink-2); font-size: 16px; line-height: 24px; }
+
+/* sections */
+section { padding-top: 88px; }
+h2 { margin: 0 0 20px; font-size: 34px; line-height: 40px; font-weight: 400; letter-spacing: -0.005em; }
+.text, .flow > p, .flow > ul { max-width: 672px; }
+.flow > p:last-child { margin-bottom: 0; }
+.flow > .cell, .flow > .copyable, .flow > figure { margin: 20px 0 32px; }
+.flow > p + .cell { margin-top: 4px; }
+.flow > ul { margin: 0 0 16px; padding-left: 20px; }
+.plate { margin: 4px 0 44px; }                     /* a picture under the paragraph that says what it shows */
+.plate:last-child { margin-bottom: 0; }
+figure { margin: 0; }
+.drawing { overflow-x: auto; }
+
+/* rows: a name on the left, what it is on the right */
+.rows { margin: 28px 0 0; padding: 0; list-style: none; }
+.rows > li { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 4px 32px; padding: 16px 0; border-top: 1px solid var(--rule); }
+.rows > li:last-child { border-bottom: 1px solid var(--rule); }
+.rows .what { max-width: 640px; color: var(--ink-2); }
+.rows .kind { color: var(--ink-3); font-size: 16px; }
+.rows.documents > li { grid-template-columns: 224px minmax(0, 1fr) 140px; }
+.after { margin-top: 24px; }
+
+/* the foot of the page */
+.foot { margin-top: 96px; padding: 24px 0 64px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 16px; line-height: 24px; }
+.foot p { max-width: 672px; margin: 0 0 8px; }
+
+/* narrow windows: the labels go over the cells, the names of the rows over their text */
+@media (max-width: 1000px) {
+  .page { padding: 0 24px; }
+  .mark { position: static; display: block; margin: 0 0 12px -4px; }
+  .label, .out > .label { position: static; display: block; transform: none; line-height: 20px; }
+  .cell pre, .result { padding-bottom: 8px; margin-bottom: -8px; }      /* room for the bar of a long line */
+}
+@media (max-width: 720px) {
+  body { font-size: 17px; line-height: 26px; }
+  .page { padding: 0 16px; }
+  .top { padding-top: 16px; gap: 8px 20px; }
+  .top ul { gap: 4px 20px; }
+  .opening { padding-top: 40px; }
+  .mark { width: 56px; height: 56px; }
+  h1 { font-size: min(44px, 10.2vw); line-height: 48px; }
+  .tagline { font-size: 22px; line-height: 28px; }
+  .opening .cells, .get { margin-top: 32px; }
+  .film { margin-top: 48px; }
+  .cell { padding-right: 0; }
+  .in::after, .out::after, .evaluated::after { display: none; }
+  .wide { display: none; }
+  .narrow { display: block; }
+  section { padding-top: 64px; }
+  h2 { font-size: 28px; line-height: 32px; margin-bottom: 16px; }
+  .cell pre, .copyable pre { font-size: 13px; line-height: 20px; }
+  .rows > li, .rows.documents > li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .foot { margin-top: 72px; }
+}
