@@ -65,7 +65,7 @@ versions = {
     'README.md (release of PacletInstall)': stated('README.md', r'PacletInstall\["https://\S+/releases/download/v([^/"]+)/'),
     'README.md (paclet of PacletInstall)': stated('README.md', r'PacletInstall\["https://\S+/FunctionalDiagrams-([^"]+)\.paclet"\]'),
     'the title of the manual': stated(os.path.join('Documentation', 'FunctionalDiagrams_Manual.tex'),
-                                      r'SISSA \\textperiodcentered\{\} version (\S+) \\textperiodcentered'),
+                                      r'SISSA\. Version (\S+) \\textperiodcentered'),
     'Tests/RunTests.wl': stated(os.path.join('Tests', 'RunTests.wl'),
                                 r'check\["package loaded again", \$FunctionalDiagramsVersion, "([^"]+)"\]'),
 }
@@ -95,7 +95,7 @@ for name in ('README.md', 'index.html', 'Examples.wl', 'Documentation/Functional
                             'not_versions of check_consistency.py)' % (name, v, version))
 # the title of the showcase states the major and minor version
 minor = stated(os.path.join('Showcase', 'FunctionalDiagrams_Showcase.tex'),
-               r'SISSA \\textperiodcentered\{\} version (\S+) \\textperiodcentered')
+               r'SISSA\. Version (\S+) \\textperiodcentered')
 if minor != '.'.join(version.split('.')[:2]):
     problems.append('the title of the showcase states the version %s, not %s' % (minor, '.'.join(version.split('.')[:2])))
 

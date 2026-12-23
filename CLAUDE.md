@@ -51,7 +51,7 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
   `"Display" -> f` renames symbols or indices for the display only), a value (the `\outval` after the block, one to one
   and in order, by the keys of `assemble.py`; a `\val` is never an output); a block after the line `% not run` is
   skipped, and part of an output shown (some orders) is listed, the text saying so.
-- `Logo/` — the logo (SVG and PDF: the badge, which reads on light and dark pages; a white version for the dark title
+- `Logo/` — the logo (SVG and PDF: the badge, which reads on light and dark pages; a white version, set on the accent in the title
   pages of the manual and the showcase; `_small.svg` for 16–32 px), drawn by `Development/make_logo.py`; the social preview
   `social_preview.png` is built by `Development/make_readme_figure.sh`.
 - `Media/` — the demo video `demo.mp4` (1920×1080, 60 fps, H.264, under a minute), its looping preview `demo_preview.webp`

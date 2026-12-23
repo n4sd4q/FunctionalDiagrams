@@ -7,8 +7,7 @@
 % ---------------------------------------------------------------------------
 \usepackage[T1]{fontenc}
 \usepackage[sc]{mathpazo}
-\usepackage[scaled=0.88]{helvet}
-\renewcommand{\ttdefault}{txtt}
+\usepackage[scale=0.86]{sourcecodepro}
 \usepackage{amsmath,amssymb}
 \usepackage{slashed}
 \allowdisplaybreaks[2]
@@ -26,7 +25,7 @@
 \usepackage{fancyhdr}
 \usepackage{needspace}
 \usepackage{etoolbox}
-\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
 \hypersetup{pdftitle={FunctionalDiagrams: reference manual},pdfauthor={Nazzareno Africani}}
 
 % the colours of the family of packages ("Ocean"): the solid accent, the gradient of the title band (from
@@ -41,12 +40,13 @@
 \definecolor{codeframe}{HTML}{C5D5DF}
 \definecolor{keyword}{HTML}{18587E}
 \definecolor{comment}{HTML}{687B86}
+\definecolor{soft}{HTML}{505259}\definecolor{cellrule}{HTML}{B4B6BE}
 \definecolor{checkgreen}{HTML}{2E7D32}
 
-\titleformat{\section}{\sffamily\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
-\titleformat{\subsection}{\sffamily\large\bfseries\color{accent}}{\thesubsection}{0.7em}{}
-\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{accent}}{\thesubsubsection}{0.6em}{}
-\titleformat{\paragraph}[runin]{\sffamily\bfseries\color{accent}}{}{0pt}{}[.]
+\titleformat{\section}{\normalfont\LARGE}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\large\itshape}{\normalfont\large\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries}{}{0pt}{}[.]
 \titlespacing*{\section}{0pt}{2.6ex plus 1ex minus 0.4ex}{1.2ex}
 \titlespacing*{\subsection}{0pt}{2.2ex plus 0.6ex minus 0.3ex}{0.8ex}
 \titlespacing*{\subsubsection}{0pt}{1.8ex plus 0.5ex minus 0.3ex}{0.6ex}
@@ -60,18 +60,17 @@
 \setcounter{secnumdepth}{3}
 \setcounter{tocdepth}{2}
 \setlist{itemsep=1pt, topsep=3pt}
-\setlength{\emergencystretch}{1.5em}
+\setlength{\emergencystretch}{4em}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt plus 1.5pt minus 1pt}
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\sffamily\small\color{accent}FunctionalDiagrams \textperiodcentered{} reference manual}
-\fancyhead[R]{\sffamily\small\color{comment}\nouppercase{\rightmark}}
-\fancyfoot[C]{\sffamily\small\thepage}
+\fancyhead[L]{\small\color{soft}FunctionalDiagrams \textperiodcentered{} reference manual}
+\fancyhead[R]{\small\color{soft}\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
 \renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{\thesection\enspace #1}}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{codeframe}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\headrulewidth}{0pt}
 
 \lstdefinelanguage{WL}{
   morekeywords={IntegralOver,DeltaFunction,GrassmannProduct,DummyVariable,DeclareSource,DeclareGrassmannSource,
@@ -98,11 +97,17 @@
   morecomment=[n]{(*}{*)},
   morestring=[b]",
 }
-\lstset{language=WL, basicstyle=\ttfamily\small, keywordstyle=\color{keyword}\bfseries, commentstyle=\color{comment}\itshape,
-  stringstyle=\color{BrickRed}, columns=fullflexible, keepspaces=true, breaklines=true, breakatwhitespace=true,
+\lstset{language=WL, basicstyle=\ttfamily\small, keywordstyle=\color{keyword}, commentstyle=\color{comment},
+  stringstyle=\color{soft}, columns=fullflexible, keepspaces=true, breaklines=true, breakatwhitespace=true,
   breakindent=2em, showstringspaces=false, upquote=true}
-\newtcblisting{code}{listing only, colback=codebg, colframe=codeframe, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt,
-  top=3pt, bottom=3pt, listing options={language=WL}}
+% the cells of a notebook on paper, as on the website: no frames; the label hangs in the margin, the bracket is on the right
+\newcommand{\celllabel}[2]{\node[anchor=north east, font=\scriptsize\ttfamily\color{soft}] at ([xshift=-3pt, yshift=#2]frame.north west) {#1};}
+\newcommand{\cellbracket}{\draw[cellrule, line width=0.5pt] ([xshift=-3.5pt]frame.north east) -- (frame.north east) -- (frame.south east)
+  -- ([xshift=-3.5pt]frame.south east);}
+\tcbset{cell/.style={enhanced, frame hidden, colback=white, colframe=white, boxrule=0.5pt, arc=0pt, overlay={\cellbracket}},
+  input cell/.style={cell, left=0pt, right=12pt, top=3pt, bottom=3pt, overlay unbroken and first={\celllabel{In}{-10.5pt}\cellbracket}},
+  output cell/.style={cell, left=0pt, right=30pt, overlay unbroken and first={\celllabel{Out}{-4.5pt}\cellbracket}}}
+\newtcblisting{code}{listing only, input cell, listing options={language=WL}}
 \lstdefinestyle{plainoutput}{language={}, basicstyle=\ttfamily\small, breaklines=true, breakatwhitespace=false,
   columns=fullflexible, keepspaces=true}
 \newcommand{\pkg}[1]{\texttt{#1}}
@@ -123,12 +128,11 @@
 \makeatother
 % a sentence that introduces a code box stays on its page (\par\nobreak when the box follows text), and is never left as
 % one line at the top of a page (the widow penalty, in a group, acts on that paragraph only)
-\newcommand{\excode}[1]{\ifhmode{\widowpenalty=10000\par}\nobreak\fi\IfFileExists{examples/#1.wl}{\tcbinputlisting{listing only, colback=codebg, colframe=codeframe,
-  boxrule=0.5pt, arc=2pt, left=6pt, right=6pt, top=3pt, bottom=3pt, before skip=4pt, after=\excodeafter, listing file={examples/#1.wl},
+\newcommand{\excode}[1]{\ifhmode{\widowpenalty=10000\par}\nobreak\fi\IfFileExists{examples/#1.wl}{\tcbinputlisting{listing only, input cell, before skip=4pt, after=\excodeafter, listing file={examples/#1.wl},
   listing options={language=WL}}}{\exmissing{#1}}}
 % its output: a formula, the diagrams, or text
-\newtcolorbox{exoutput}{colback=white, colframe=codeframe, boxrule=0.5pt, arc=2pt, left=24pt, right=6pt, top=2pt, bottom=2pt,
-  before skip=2pt, after skip=8pt, breakable, lines before break=10, overlay unbroken and first={\node[anchor=north west, font=\scriptsize\sffamily\color{comment}] at ([xshift=4pt, yshift=-5pt]frame.north west) {out};}}
+\newtcolorbox{exoutput}{output cell, top=2pt, bottom=2pt,
+  before skip=2pt, after skip=8pt, breakable, lines before break=10}
 \newcommand{\exformulainput}[1]{\IfFileExists{examples/#1.tex}{\input{examples/#1.tex}}{\text{\exmissing{#1}}}}
 % a formula on one line, or on several (examples/NAME_lines.tex, written by make_index.py when it is long), not broken
 % across pages
@@ -140,14 +144,13 @@
   \baselineskip=0pt \lineskiplimit=7pt \lineskip=7pt \noindent$\displaystyle\input{examples/#1_pictures.tex}$\par}}{\exmissing{#1}}}
 \newcommand{\expictures}[1]{\begin{exoutput}\expicturesinput{#1}\end{exoutput}}
 \newcommand{\exboth}[1]{\begin{exoutput}\vspace{-6pt}\exformuladisplay{#1}\vspace{-2pt}\expicturesinput{#1}\end{exoutput}}
-\newcommand{\extext}[1]{\IfFileExists{examples/#1.txt}{\tcbinputlisting{listing only, colback=white, colframe=codeframe,
-  boxrule=0.5pt, arc=2pt, left=24pt, right=6pt, top=2pt, bottom=2pt, before skip=2pt, after skip=8pt, listing file={examples/#1.txt},
-  listing options={style=plainoutput}, breakable, lines before break=10, overlay unbroken and first={\node[anchor=north west, font=\scriptsize\sffamily\color{comment}] at ([xshift=4pt, yshift=-5pt]frame.north west) {out};}}}{\exmissing{#1}}}
+\newcommand{\extext}[1]{\IfFileExists{examples/#1.txt}{\tcbinputlisting{listing only, output cell, top=2pt, bottom=2pt, before skip=2pt, after skip=8pt, listing file={examples/#1.txt},
+  listing options={style=plainoutput}, breakable, lines before break=10}}{\exmissing{#1}}}
 
 % ---------------------------------------------------------------- reference entries
 % \begin{function}{Name} syntax lines \end{function}: the head of the entry of a function, with a label for the index
-\newtcolorbox{fnbox}{colback=accentpale, colframe=accentpale, arc=2pt, left=6pt, right=6pt, top=3pt, bottom=3pt,
-  before skip=2pt, after skip=3pt, fontupper=\small\raggedright}
+\newtcolorbox{fnbox}{blank, left=0pt, right=0pt, top=3pt, bottom=3pt,
+  before skip=2pt, after skip=3pt, coltext=accent, fontupper=\small\raggedright}
 % (directly after a heading the entry stays with it; elsewhere it goes to the next page if less than four lines are left)
 \makeatletter
 \newenvironment{function}[1]{\par\if@nobreak\else\medskip\needspace{4\baselineskip}\fi\noindent\phantomsection\label{fn:#1}%
@@ -162,20 +165,17 @@
 % ------------------------------------------------------------------ title
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture, overlay]
-  \shade[left color=accentstart, right color=accentend] (current page.north west) rectangle ([yshift=-6.0cm]current page.north east);
-  \node[anchor=north west, text=white, font=\sffamily\bfseries\fontsize{34}{38}\selectfont] at ([xshift=2.2cm, yshift=-1.45cm]current page.north west) {FunctionalDiagrams};
-  \node[anchor=north west, text=white, font=\sffamily\Large, text width=12.2cm] at ([xshift=2.2cm, yshift=-2.9cm]current page.north west)
-    {Reference manual\\[2pt]\large functional derivatives and Feynman diagrams in Mathematica};
-  \node[anchor=north west, text=accenttint, font=\sffamily\normalsize] at ([xshift=2.2cm, yshift=-4.7cm]current page.north west)
-    {Nazzareno Africani \textperiodcentered{} SISSA \textperiodcentered{} version 2.6.1 \textperiodcentered{} November 2026};
-  \IfFileExists{../Logo/FunctionalDiagrams_logo_white.pdf}{\node[anchor=north east] at ([xshift=-2.0cm, yshift=-1.2cm]current page.north east)
-    {\includegraphics[height=3.6cm]{../Logo/FunctionalDiagrams_logo_white.pdf}};}{}
-\end{tikzpicture}
-\vspace*{3.6cm}
+  \node[anchor=north east, fill=accent, rounded corners=6.7pt, inner sep=0pt] at ([xshift=-2.2cm, yshift=-2.4cm]current page.north east)
+    {\includegraphics[height=1.9cm]{../Logo/FunctionalDiagrams_logo_white.pdf}};
+\end{tikzpicture}%
+{\fontsize{32}{36}\selectfont FunctionalDiagrams\par}\vspace{8pt}
+{\Large Reference manual\par}\vspace{4pt}
+{\color{soft}Functional derivatives and Feynman diagrams in Mathematica\par}\vspace{8pt}
+{\small\color{soft}Nazzareno Africani, SISSA. Version 2.6.1 \textperiodcentered{} November 2026.\par}\vspace{14pt}
 
 \noindent This manual describes every function, option and convention of the package \textbf{FunctionalDiagrams}.
-The examples were computed by the package itself (\pkg{Documentation/make\_examples.wl}): the code shown in a grey box
-was evaluated, and the box marked \textsf{\scriptsize out} after it shows what the code gives, as the package writes it:
+The examples were computed by the package itself (\pkg{Documentation/make\_examples.wl}): the code marked
+\texttt{\scriptsize In} was evaluated, and what follows, marked \texttt{\scriptsize Out}, is what it gives, as the package writes it:
 a sum of diagrams as \fnref{DiagramPlot} draws it, with the free labels of the output as the external labels, at the size
 of this page (\fnref{DiagramToTikZ} with \pkg{"Scale" -> 0.6}, \pkg{"LineWidth" -> 0.55} and \pkg{"LabelFont" ->
 "\textbackslash\textbackslash scriptsize"}, which only set the size and are left out of the code); a formula as
@@ -185,7 +185,7 @@ build on those before it, in one session. A guided tour of the package is \pkg{E
 electron gas worked out to third order at every step, is \pkg{Showcase/FunctionalDiagrams\_Showcase.pdf}.
 
 \medskip
-{\small\setlength{\parskip}{1pt}\tableofcontents}
+{\small\setlength{\parskip}{1pt}\hypersetup{linkcolor=black}\makeatletter\patchcmd{\l@section}{\bfseries}{}{}{}\makeatother\tableofcontents}
 
 \clearpage
 % ------------------------------------------------------------------ 1
@@ -442,7 +442,7 @@ other symbol.
 
 In the output, \pkg{IntegralOver}, \pkg{DeltaFunction}, \pkg{GrassmannProduct} and \pkg{DummyVariable} are displayed in a
 compact notation that remains valid input (\pkg{Interpretation}); \fnref{DeclareDisplayName} does the same for functions of
-your own. \fnref{ExpressionToLaTeX} writes any expression as \LaTeX{}, as in the boxes of this manual.
+your own. \fnref{ExpressionToLaTeX} writes any expression as \LaTeX{}, as in the outputs of this manual.
 
 % ------------------------------------------------------------------ 3
 \section{Declarations}\label{sec:declarations}
@@ -3407,8 +3407,7 @@ A problem (a wrong result, a picture badly drawn, a message not understood) is b
 
 \paragraph{Compatibility} The package runs in Mathematica~12.1 or later (for the paclet manager that loads it). The
 test suite is \pkg{Tests/RunTests.wl}:
-\begin{tcblisting}{listing only, colback=codebg, colframe=codeframe, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt,
-  top=3pt, bottom=3pt, listing options={style=plainoutput}}
+\begin{tcblisting}{listing only, input cell, listing options={style=plainoutput}}
 wolframscript -file Tests/RunTests.wl
 wolfram -script Tests/RunTests.wl         # the same, without wolframscript
 \end{tcblisting}

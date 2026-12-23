@@ -8,8 +8,7 @@
 % ---------------------------------------------------------------------------
 \usepackage[T1]{fontenc}
 \usepackage[sc]{mathpazo}
-\usepackage[scaled=0.88]{helvet}
-\renewcommand{\ttdefault}{txtt}
+\usepackage[scale=0.86]{sourcecodepro}
 \usepackage{amsmath,amssymb}
 \usepackage{slashed}
 \allowdisplaybreaks[2]
@@ -26,7 +25,7 @@
 \usepackage{enumitem}
 \usepackage{fancyhdr}
 \usepackage{needspace}
-\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent]{hyperref}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
 \hypersetup{pdftitle={FunctionalDiagrams: functional derivatives and Feynman diagrams}, pdfauthor={Nazzareno Africani}}
 
 % the colours of the family of packages ("Ocean"): the solid accent, the gradient of the title band (from
@@ -41,12 +40,13 @@
 \definecolor{codeframe}{HTML}{C5D5DF}
 \definecolor{keyword}{HTML}{18587E}
 \definecolor{comment}{HTML}{687B86}
+\definecolor{soft}{HTML}{505259}\definecolor{cellrule}{HTML}{B4B6BE}
 \definecolor{checkgreen}{HTML}{2E7D32}
 \definecolor{highlight}{HTML}{C0504D}
 
-\titleformat{\section}{\sffamily\Large\bfseries\color{accent}}{\thesection}{0.8em}{}
-\titleformat{\subsection}{\sffamily\large\bfseries\color{accent}}{\thesubsection}{0.7em}{}
-\titleformat{\paragraph}[runin]{\sffamily\bfseries\color{accent}}{}{0pt}{}[.]
+\titleformat{\section}{\normalfont\LARGE}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\large\itshape}{\normalfont\large\thesubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries}{}{0pt}{}[.]
 \titlespacing*{\section}{0pt}{2.4ex plus 1ex minus 0.4ex}{1.2ex}
 \titlespacing*{\subsection}{0pt}{2.0ex plus 0.6ex minus 0.3ex}{0.8ex}
 \titlespacing*{\paragraph}{0pt}{1.2ex plus 0.4ex}{0.6em}
@@ -57,12 +57,11 @@
 
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\sffamily\small\color{accent}FunctionalDiagrams}
-\fancyhead[R]{\sffamily\small\color{comment}\nouppercase{\rightmark}}
-\fancyfoot[C]{\sffamily\small\thepage}
+\fancyhead[L]{\small\color{soft}FunctionalDiagrams}
+\fancyhead[R]{\small\color{soft}\nouppercase{\rightmark}}
+\fancyfoot[C]{\small\thepage}
 \renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{\thesection\enspace #1}}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{codeframe}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\headrulewidth}{0pt}
 
 \lstdefinelanguage{WL}{
   morekeywords={IntegralOver,DeltaFunction,GrassmannProduct,DummyVariable,DeclareSource,DeclareGrassmannSource,
@@ -91,33 +90,34 @@
   morecomment=[n]{(*}{*)},
   morestring=[b]",
 }
-\lstset{language=WL, basicstyle=\ttfamily\small, keywordstyle=\color{keyword}\bfseries, commentstyle=\color{comment}\itshape,
-  stringstyle=\color{BrickRed}, columns=fullflexible, keepspaces=true, breaklines=true, breakatwhitespace=true,
+\lstset{language=WL, basicstyle=\ttfamily\small, keywordstyle=\color{keyword}, commentstyle=\color{comment},
+  stringstyle=\color{soft}, columns=fullflexible, keepspaces=true, breaklines=true, breakatwhitespace=true,
   breakindent=2em, showstringspaces=false, upquote=true}
-\newtcblisting{code}{listing only, colback=codebg, colframe=codeframe, boxrule=0.5pt, arc=2pt, left=6pt, right=6pt,
-  top=3pt, bottom=3pt, listing options={language=WL}}
+% the cells of a notebook on paper, as on the website: no frames; the label hangs in the margin, the bracket is on the right
+\newcommand{\celllabel}[2]{\node[anchor=north east, font=\scriptsize\ttfamily\color{soft}] at ([xshift=-3pt, yshift=#2]frame.north west) {#1};}
+\newcommand{\cellbracket}{\draw[cellrule, line width=0.5pt] ([xshift=-3.5pt]frame.north east) -- (frame.north east) -- (frame.south east)
+  -- ([xshift=-3.5pt]frame.south east);}
+\tcbset{cell/.style={enhanced, frame hidden, colback=white, colframe=white, boxrule=0.5pt, arc=0pt, overlay={\cellbracket}},
+  input cell/.style={cell, left=0pt, right=12pt, top=3pt, bottom=3pt, overlay unbroken and first={\celllabel{In}{-10.5pt}\cellbracket}},
+  output cell/.style={cell, left=0pt, right=30pt, overlay unbroken and first={\celllabel{Out}{-4.5pt}\cellbracket}}}
+\newtcblisting{code}{listing only, input cell, listing options={language=WL}}
 \lstdefinestyle{tikzoutput}{language=[LaTeX]TeX, basicstyle=\ttfamily\scriptsize, keywordstyle=\color{keyword},
   breaklines=true, breakatwhitespace=false, postbreak=\mbox{\textcolor{comment}{$\hookrightarrow$}\space}}
-\newcommand{\tikzlisting}[1]{\IfFileExists{#1}{\tcbinputlisting{listing only, colback=codebg, colframe=codeframe, boxrule=0.5pt,
-  arc=2pt, left=6pt, right=6pt, top=3pt, bottom=3pt, listing file={#1}, listing options={style=tikzoutput}}}%
+\newcommand{\tikzlisting}[1]{\IfFileExists{#1}{\tcbinputlisting{listing only, input cell, listing file={#1}, listing options={style=tikzoutput}}}%
   {\textcolor{red}{[missing: \detokenize{#1}]}}}
 \newtcolorbox{result}{colback=white, colframe=checkgreen, boxrule=0.6pt, arc=2pt, left=6pt, right=6pt, top=2pt, bottom=2pt,
   fontupper=\small}
 % the output of the package, typeset by ExpressionToLaTeX (figures/formula_NAME.tex), with a small "out" tag
-\newtcolorbox{outputbox}{colback=white, colframe=codeframe, boxrule=0.5pt, arc=2pt, left=24pt, right=6pt, top=1pt, bottom=1pt,
-  before skip=2pt, after skip=6pt, overlay={\node[anchor=north west, font=\scriptsize\sffamily\color{comment}] at ([xshift=4pt, yshift=-5pt]frame.north west) {out};}}
+\newtcolorbox{outputbox}{output cell, top=1pt, bottom=1pt,
+  before skip=2pt, after skip=6pt}
 \newcommand{\formula}[1]{\IfFileExists{figures/formula_#1.tex}{\input{figures/formula_#1.tex}}{\text{\textcolor{red}{[missing: \detokenize{#1}]}}}}
 \newcommand{\formulasplit}[1]{\IfFileExists{figures/formula_#1_split.tex}{\input{figures/formula_#1_split.tex}}{\formula{#1}}}
 \newcommand{\formulalines}[1]{\IfFileExists{figures/formula_#1_lines.tex}{\input{figures/formula_#1_lines.tex}}{\formulasplit{#1}}}
-\newtcolorbox{keypoint}{colback=accentpale, colframe=accentpale, arc=2pt, left=8pt, right=8pt, top=4pt, bottom=4pt,
+\newtcolorbox{keypoint}{blank, left=0pt, right=0pt, top=4pt, bottom=4pt,
   fontupper=\small}
 % how the package computes: a box that may break across pages, #1 its title
-\newtcolorbox{methodbox}[1]{breakable, colback=accentpale, colframe=accentpale, arc=2pt, left=8pt, right=8pt, top=4pt,
-  bottom=4pt, fontupper=\small, before upper={{\sffamily\bfseries\color{accent}#1.}\enspace}}
-% a highlight tile of the first page: #1 the big figure, #2 the title, #3 the text
-\newcommand{\tile}[3]{\begin{tcolorbox}[colback=accentpale, colframe=accentpale, arc=3pt, left=7pt, right=7pt, top=5pt,
-  bottom=5pt, equal height group=tiles, valign=top]
-  \raggedright{\sffamily\bfseries\Large\color{accent}#1}\\[1pt]{\sffamily\bfseries\small #2}\\[2pt]{\small #3\par}\end{tcolorbox}}
+\newtcolorbox{methodbox}[1]{breakable, blank, left=0pt, right=0pt, top=4pt,
+  bottom=4pt, fontupper=\small, before upper={{\bfseries #1.}\enspace}}
 \newcommand{\pkg}[1]{\texttt{#1}}
 \newcommand{\ok}{\textcolor{checkgreen}{\ensuremath{\checkmark}}}
 \newcommand{\phbar}{\overline{\mathrm{ph}}}
@@ -168,24 +168,20 @@
   \end{tcolorbox}}
 % the parts of the document: a banner before their first section
 \newcommand{\partheading}[2]{\par\Needspace{6\baselineskip}\bigskip\noindent
-  {\sffamily\color{accent}\small\bfseries PART #1\quad\normalsize #2}\par\nobreak\vspace{2pt}
-  {\color{accentlight}\hrule height 1.2pt}\nobreak\vspace{-4pt}\pdfbookmark[0]{Part #1: #2}{part#1}}
+  {\Large Part #1. #2}\par\nobreak\vspace{2pt}\pdfbookmark[0]{Part #1: #2}{part#1}}
 
 \begin{document}
 
 % ------------------------------------------------------------------ title
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture, overlay]
-  \shade[left color=accentstart, right color=accentend] (current page.north west) rectangle ([yshift=-6.0cm]current page.north east);
-  \node[anchor=north west, text=white, font=\sffamily\bfseries\fontsize{34}{38}\selectfont] at ([xshift=2.2cm, yshift=-1.45cm]current page.north west) {FunctionalDiagrams};
-  \node[anchor=north west, text=white, font=\sffamily\Large, text width=12.2cm] at ([xshift=2.2cm, yshift=-2.9cm]current page.north west)
-    {Functional derivatives and Feynman diagrams\\[2pt]\large a Mathematica package for diagrammatic many-body theory};
-  \node[anchor=north west, text=accenttint, font=\sffamily\normalsize] at ([xshift=2.2cm, yshift=-4.7cm]current page.north west)
-    {Nazzareno Africani \textperiodcentered{} SISSA \textperiodcentered{} version 2.6 \textperiodcentered{} November 2026};
-  \IfFileExists{../Logo/FunctionalDiagrams_logo_white.pdf}{\node[anchor=north east] at ([xshift=-2.0cm, yshift=-1.2cm]current page.north east)
-    {\includegraphics[height=3.6cm]{../Logo/FunctionalDiagrams_logo_white.pdf}};}{}
-\end{tikzpicture}
-\vspace*{3.75cm}
+  \node[anchor=north east, fill=accent, rounded corners=6.7pt, inner sep=0pt] at ([xshift=-2.2cm, yshift=-2.4cm]current page.north east)
+    {\includegraphics[height=1.9cm]{../Logo/FunctionalDiagrams_logo_white.pdf}};
+\end{tikzpicture}%
+{\fontsize{32}{36}\selectfont FunctionalDiagrams\par}\vspace{8pt}
+{\Large Functional derivatives and Feynman diagrams\par}\vspace{4pt}
+{\color{soft}A Mathematica package for diagrammatic many-body theory\par}\vspace{8pt}
+{\small\color{soft}Nazzareno Africani, SISSA. Version 2.6 \textperiodcentered{} November 2026.\par}\vspace{14pt}
 
 \noindent\textbf{FunctionalDiagrams} is built on an engine for functional derivatives. Its expressions are sums of
 integrals, over labels standing for space, time and spin, of products of commuting or Grassmann-odd functions; the engine
@@ -197,17 +193,6 @@ formula, picture and number in this document was produced by the package, and ev
 a sum of diagrams as \pkg{DiagramPlot} draws it, its orders in coloured bands, at the size of this page (the options
 \pkg{"Scale"}, \pkg{"LineWidth"} and \pkg{"LabelFont"}, which only set the size, are left out of the code), and a
 formula as \pkg{ExpressionToLaTeX} writes it, with the usual names of the functions.
-
-\medskip
-\noindent
-\begin{minipage}[t]{0.235\textwidth}\tile{$\boldsymbol{\delta/\delta J}$}{functional calculus}{Bosonic and Grassmann
-sources, chain rule, implicit dependence, canonical form.}\end{minipage}\hfill
-\begin{minipage}[t]{0.235\textwidth}\tile{exact}{signs and weights}{Fermion signs from the Grassmann algebra, symmetry
-factors from the derivatives.}\end{minipage}\hfill
-\begin{minipage}[t]{0.235\textwidth}\tile{0}{residuals}{Dyson, Ward, Bethe--Salpeter and parquet equations, checked order
-by order.}\end{minipage}\hfill
-\begin{minipage}[t]{0.235\textwidth}\tile{TikZ}{for papers}{Diagrams in a standard style and formulas, exported as
-\LaTeX{} code.}\end{minipage}
 
 \smallskip
 \noindent\textbf{How it works.} Section~\ref{sec:engine} shows the engine alone. A theory is then given by its free
@@ -223,19 +208,19 @@ and of quantum field theory~\cite{ItzyksonZuber,PeskinSchroeder,ZinnJustin2002,W
 Feynman, Dyson and Schwinger~\cite{Feynman1949,Dyson1949a,Dyson1949b,Schwinger1951}.
 
 \smallskip
-\begin{tcolorbox}[colback=accentlight, colframe=accentlight, arc=2pt, left=8pt, right=8pt, top=4pt, bottom=4pt]
-\small\sffamily\renewcommand{\arraystretch}{0.9}%
+\begin{tcolorbox}[blank, left=0pt, right=0pt, top=4pt, bottom=4pt]
+\small\renewcommand{\arraystretch}{0.9}%
 \begin{tabularx}{\linewidth}{@{}r@{\hspace{0.6em}}>{\raggedright\arraybackslash}X@{\hspace{0.5em}}r@{\hspace{2.2em}}r@{\hspace{0.6em}}>{\raggedright\arraybackslash}X@{\hspace{0.5em}}r@{}}
-\multicolumn{3}{@{}l@{\hspace{2.2em}}}{\textbf{\color{accent}Part I}\enspace Many-body theory} & \ref{sec:hedin} & Hedin's equations and $GW$ & \pageref{sec:hedin}\\
+\multicolumn{3}{@{}l@{\hspace{2.2em}}}{\textit{Part I}\enspace Many-body theory} & \ref{sec:hedin} & Hedin's equations and $GW$ & \pageref{sec:hedin}\\
 \ref{sec:engine} & The engine: functional derivatives & \pageref{sec:engine} & \ref{sec:hs} & Hubbard--Stratonovich: $G$ and $W$ & \pageref{sec:hs}\\
 \ref{sec:wick} & Generating functionals, Wick & \pageref{sec:wick} & \ref{sec:beyond} & Without the series & \pageref{sec:beyond}\\
 \ref{sec:bubbles} & Vacuum bubbles, linked clusters & \pageref{sec:bubbles} & \ref{sec:phonons} & Electrons and phonons & \pageref{sec:phonons}\\
 \ref{sec:cumulants} & Moments and cumulants: $W=\log Z$ & \pageref{sec:cumulants} & \ref{sec:disorder} & Disorder & \pageref{sec:disorder}\\
-\ref{sec:dyson} & Self-energy and Dyson equation & \pageref{sec:dyson} & \multicolumn{3}{l@{}}{\textbf{\color{accent}Part II}\enspace Quantum field theory}\\
+\ref{sec:dyson} & Self-energy and Dyson equation & \pageref{sec:dyson} & \multicolumn{3}{l@{}}{\textit{Part II}\enspace Quantum field theory}\\
 \ref{sec:response} & Linear response & \pageref{sec:response} & \ref{sec:dimreg} & $\phi^4$ in dimensional regularization & \pageref{sec:dimreg}\\
 \ref{sec:matsubara} & Matsubara sums, optical theorem & \pageref{sec:matsubara} & \ref{sec:qed} & QED at one loop & \pageref{sec:qed}\\
 \ref{sec:onepi} & 1PI effective action $\Gamma[\bar\phi]$ & \pageref{sec:onepi} & \ref{sec:qcd} & Gauge theories: QCD & \pageref{sec:qcd}\\
-\ref{sec:twopi} & 2PI effective action $\Gamma[\bar\phi,G]$ & \pageref{sec:twopi} & \multicolumn{3}{l@{}}{\textbf{\color{accent}Part III}\enspace Tools}\\
+\ref{sec:twopi} & 2PI effective action $\Gamma[\bar\phi,G]$ & \pageref{sec:twopi} & \multicolumn{3}{l@{}}{\textit{Part III}\enspace Tools}\\
 \ref{sec:twoparticle} & Two particles: Bethe--Salpeter & \pageref{sec:twoparticle} & \ref{sec:pictures} & Pictures and formulas for papers & \pageref{sec:pictures}\\
 \ref{sec:vertices} & Vertices and response functions & \pageref{sec:vertices} & \ref{sec:hood} & Under the hood & \pageref{sec:hood}\\
 \ref{sec:parquet} & The parquet equations & \pageref{sec:parquet} & \ref{sec:index} & Function index, references & \pageref{sec:index}\\
@@ -4324,7 +4309,7 @@ with its options and conventions, and \pkg{?Name} shows the same text in Mathema
 \small
 \noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\ttfamily\small}p{0.47\textwidth} >{\raggedright\arraybackslash}X@{}}
 \toprule
-\multicolumn{2}{@{}l}{\sffamily\bfseries\color{accent} Notation and declarations}\\
+\multicolumn{2}{@{}l}{\itshape Notation and declarations}\\
 IntegralOver, DeltaFunction, GrassmannProduct, DummyVariable & integrals, delta functions, ordered Grassmann products,
   canonical integration variables\\
 DeclareSource, DeclareGrassmannSource, DeclareField & sources and the fields they generate\\
@@ -4337,18 +4322,18 @@ DeclareLineStyle, DeclareDirectedPropagator, DeclareInteractionLine, DeclareLoca
 DeclareCoupling & couplings: in the pictures each vertex stands for minus its coupling\\
 DeclareDisplayName, ResetDeclarations & compact output; removing all declarations\\
 \midrule
-\multicolumn{2}{@{}l}{\sffamily\bfseries\color{accent} Calculus and Wick's theorem}\\
+\multicolumn{2}{@{}l}{\itshape Calculus and Wick's theorem}\\
 FunctionalDerivative & left derivatives with respect to bosonic and Grassmann sources\\
 SimplifyDiagrams, DiagramTerms, SetSourcesToZero & canonical form; list of terms with their weights; zero sources\\
 FieldDerivative, FieldExpectationValue & derivatives by fields; expectation values in any generating functional\\
 GaussianExpectationValue & Wick's theorem (sum over pairings, or differentiation)\\
 \midrule
-\multicolumn{2}{@{}l}{\sffamily\bfseries\color{accent} Perturbation theory}\\
+\multicolumn{2}{@{}l}{\itshape Perturbation theory}\\
 PerturbativeCorrelationFunction & correlation functions without vacuum bubbles\\
 ConnectedCorrelationFunction, ConnectedVacuumDiagrams & cumulants; $\log(Z/Z_0)$\\
 OrderPart & the terms of a given order\\
 \midrule
-\multicolumn{2}{@{}l}{\sffamily\bfseries\color{accent} Classes of diagrams}\\
+\multicolumn{2}{@{}l}{\itshape Classes of diagrams}\\
 ConnectedDiagrams, DropVacuumBubbles & connectivity\\
 ParticleIrreducibleQ, ParticleIrreducibleDiagrams, SkeletonDiagrams & $n$-particle-irreducible diagrams; skeletons\\
 AmputateExternalLegs & vertex functions from correlation functions\\
@@ -4359,7 +4344,7 @@ ClosedLoopCount, DropClosedLoops & closed fermion loops\\
 
 \noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\ttfamily\small}p{0.47\textwidth} >{\raggedright\arraybackslash}X@{}}
 \toprule
-\multicolumn{2}{@{}l}{\sffamily\bfseries\color{accent} Many-body functionals and vertices}\\
+\multicolumn{2}{@{}l}{\itshape Many-body functionals and vertices}\\
 LuttingerWardFunctional, SelfEnergy, IrreducibleVertex & $\Phi[G]$, $\Sigma=\delta\Phi/\delta G$, $\Gamma^0=\delta^2\Phi/\delta G\,\delta G$\\
 DysonSeries & chains of self-energy insertions\\
 PerturbativeFullVertex & the full four-point vertex $F$\\
@@ -4370,7 +4355,7 @@ PerturbativeDensityVertex & the vertex $\Lambda$ of the density\\
 ExactEquation, CheckEquation, LabelFunction & exact equations, drawn or checked order by order\\
 HubbardStratonovich, IntegrateOutField & auxiliary fields: introduced, integrated out\\
 \midrule
-\multicolumn{2}{@{}l}{\sffamily\bfseries\color{accent} Effective actions and operator traces}\\
+\multicolumn{2}{@{}l}{\itshape Effective actions and operator traces}\\
 EffectiveAction2PI, EffectiveAction1PI & $\Gamma[G]$ and $\Gamma[\bar\phi,G]$; $\Gamma[\bar\phi]$\\
 SuperfieldComponents & a superfield expression in the components $\psi$, $\bar\psi$ (Nambu--Gor'kov)\\
 LegendreTransform, LegendrePropagator, SelfEnergyFunctional & Potthoff's $\mathcal F[\Sigma]$, $G[\Sigma]$ and $\Omega[\Sigma]$\\
@@ -4381,7 +4366,7 @@ ZeroDimensionalValue & the value of diagrams in zero dimensions\\
 
 \noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\ttfamily\small}p{0.47\textwidth} >{\raggedright\arraybackslash}X@{}}
 \toprule
-\multicolumn{2}{@{}l}{\sffamily\bfseries\color{accent} Momentum and Matsubara frequency}\\
+\multicolumn{2}{@{}l}{\itshape Momentum and Matsubara frequency}\\
 EvaluateMatsubara, DiagramIntegrand & diagrams in momentum and frequency, the frequencies summed; the integrand\\
 MatsubaraSum, DeclareMatsubaraFrequency & frequency sums by residues; frequencies and their statistics\\
 AnalyticContinuation, RetardedImaginaryPart, ZeroTemperatureLimit & real frequency, imaginary part, $T\to0$\\
@@ -4389,7 +4374,7 @@ CuttingRuleImaginaryPart, CheckCuttingRules & the cutting rules at finite temper
 FermiFunction, BoseFunction, EnergyDelta, MomentumSum, LoopMomentum, LoopFrequency, Temperature & $n_F$, $n_B$, $\delta$,
   $\sum_p$, $p_i$, $\omega_i$, $T$\\
 \midrule
-\multicolumn{2}{@{}l}{\sffamily\bfseries\color{accent} Dimensional regularization}\\
+\multicolumn{2}{@{}l}{\itshape Dimensional regularization}\\
 DiagramLoopIntegral, LoopIntegral, ScalarPropagator, MomentumSquared, RenormalizationScale & diagrams as loop integrals
   in $d=4-2\varepsilon$; the lines $1/(q^2+m^2)$, $q^2$, the scale $\mu$\\
 IntegrateLoops, TadpoleIntegral, GFunction, BubbleIntegral & the loops one after the other; the one-loop integrals\\
@@ -4398,7 +4383,7 @@ EpsilonExpand, PolePart, FeynmanParameterIntegral, FeynmanParameter & Laurent ex
 InfraredRearrangedIntegral, MassInsertion & counterterms by infrared rearrangement; $-\partial/\partial m^2$\\
 BetaFunctionFromZ, AnomalousDimensionFromZ & $\beta$ and anomalous dimensions from the $Z$ factors\\
 \midrule
-\multicolumn{2}{@{}l}{\sffamily\bfseries\color{accent} QED at one loop}\\
+\multicolumn{2}{@{}l}{\itshape QED at one loop}\\
 GammaMatrix, SlashedMomentum, DiracProduct, DiracTrace, SpinorChain & $\gamma^\mu$, $\slashed{p}$, products, traces,
   $\bar u(p_2)\cdots u(p_1)$\\
 LorentzMetric, FourVector, ScalarProduct, SpacetimeDimension & $g^{\mu\nu}$, $p^\mu$, $p\cdot q$, $d$\\
@@ -4410,7 +4395,7 @@ ReduceParameterIntegrals, CombineParameterIntegrals, ExpandParameterIntegrals, D
   $\partial/\partial p^2$, $\partial/\partial\xi$)\\
 VertexFormFactors & the form factors $F_1$, $F_2$, $F_3$\\
 \midrule
-\multicolumn{2}{@{}l}{\sffamily\bfseries\color{accent} Pictures and formulas}\\
+\multicolumn{2}{@{}l}{\itshape Pictures and formulas}\\
 DiagramPlot, DrawDiagram & Mathematica graphics\\
 DiagramToTikZ & TikZ code for \LaTeX{} documents\\
 ExpressionToLaTeX & formulas for \LaTeX{} documents\\
