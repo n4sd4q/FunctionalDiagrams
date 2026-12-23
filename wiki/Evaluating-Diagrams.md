@@ -56,6 +56,48 @@ function ([Conventions](Conventions#matsubara-frequencies)). `AnalyticContinuati
 imaginary part with the cutting rules at finite temperature. The manual, section *Evaluation: Matsubara sums*, has the
 second-order self-energy, phonons, and the grand potential of the 2PI effective action.
 
+### The random-phase approximation
+
+At first order the correlation of the densities has six diagrams. One of them falls apart when its interaction line is
+cut, two bubbles joined by `V`; `IrreducibleDiagrams` keeps the other five:
+
+```mathematica
+first = ConnectedCorrelationFunction[Z0, {psibar[a], psi[a], psibar[b], psi[b]},
+   interaction, {1}];
+chain = SimplifyDiagrams[first - IrreducibleDiagrams[first, {{a}, {b}}, 1, {V}]];
+DiagramPlot[chain, {a, b}]
+```
+
+![Two bubbles between the points a and b, joined by an interaction line](images/evaluating_rpa.svg)
+
+Evaluated, it is the product of two bubbles and of −v(q):
+
+```mathematica
+EvaluateMatsubara[chain, {b -> {q, I nu}, a -> {-q, -I nu}}, rules,
+  "SpinDegeneracy" -> 2, "LoopMomenta" -> {p, k}]
+```
+
+```text
+               (-FermiFunction[xi[k]] + FermiFunction[xi[k - q]]) (FermiFunction[xi[p]] - FermiFunction[xi[p + q]])
+-4 MomentumSum[----------------------------------------------------------------------------------------------------, {p, k}] v[q]
+                                      (I nu - xi[k] + xi[k - q]) (I nu + xi[p] - xi[p + q])
+```
+
+Write now χ₀ for the bubble with the sign that it has here, positive at ν = 0. The chains of all orders are the geometric
+series of the random-phase approximation, $\chi=\chi_0/(1+v_q\chi_0)$, and $\varepsilon=1+v_q\chi_0$ is the dielectric
+function. In three dimensions at zero temperature, with the momenta in units of $k_F$, the energies in units of the Fermi
+energy and χ₀ in units of the density of states, what is left of the sum over p is an integral over its component along q:
+
+```mathematica
+primitive[s_] = Integrate[(1 - s^2) (1/(z - q^2 - 2 q s) - 1/(z + q^2 - 2 q s)), s];
+lindhard[q_, z_] = -(primitive[1] - primitive[-1])/2;
+loss[q_, omega_, rs_] := -Im[1/(1 + 4 rs/(Pi (9 Pi/4)^(1/3))/q^2 lindhard[q, omega + 0.03 I])];
+```
+
+The loss function −Im 1/ε, here for $r_s=3$, shows the particle–hole continuum and, above it, the plasmon:
+
+![Loss function in the plane of momentum and energy: a bright line, the plasmon, above the particle-hole continuum, which it meets near the Fermi momentum](images/plasmon.svg)
+
 ## Dimensional regularization
 
 φ⁴ theory with a mass m, and its self-energy at first order, the tadpole:

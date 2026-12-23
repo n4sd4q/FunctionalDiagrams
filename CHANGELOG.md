@@ -14,6 +14,8 @@ Changes to the documents alone need no release; they are listed under the next v
 ### Documents
 
 - The presentation and the manual have the look of the website: a page as a notebook on paper, without bands and boxes.
+- The guide on evaluation has the random-phase approximation: the chain of bubbles from the diagrams, the Lindhard function, the
+  plasmon of the electron gas.
 - The website has a page of the functions, with a field to find one: what each does, as `?` prints it. The names in the code of
   the examples link to it.
 - The demo video is the first example of the README, as a notebook that writes itself; the mark printed when the package is loaded
