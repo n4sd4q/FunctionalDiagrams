@@ -552,10 +552,11 @@ def picture(root, chunk):
     narrow = path.replace(".svg", "_narrow.svg")
     if not os.path.exists(narrow):
         return whole
+    size = lambda svg: float(need(r'viewBox="[\d.]+ [\d.]+ ([\d.]+) ', svg, "the size of " + src).group(1))
     with open(narrow, encoding="utf-8") as fh:
-        svg = fh.read()
-    size = float(need(r'viewBox="[\d.]+ [\d.]+ ([\d.]+) ', svg, "the size of " + os.path.basename(narrow)).group(1))      # in points
-    return '<div class="wide">%s</div><div class="narrow" aria-hidden="true">%s</div>' % (whole, drawing(svg, src + "-narrow", alt, 1.4 * size))
+        slim = fh.read()
+    return '<div class="wide">%s</div><div class="narrow" aria-hidden="true">%s</div>' % (       # at the same scale, if there is room
+        whole, drawing(slim, src + "-narrow", alt, width * size(slim) / size(svg)))
 
 
 def first_line(root, chunk):

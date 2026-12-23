@@ -135,6 +135,16 @@ h2 { margin: 0 0 20px; font-size: 34px; line-height: 40px; font-weight: 400; let
 figure { margin: 0; }
 .drawing { overflow-x: auto; }
 
+/* the page that gathers the packages: each one in its own colour, with its mark in the margin and one of its results */
+.hub h1 { font-size: 52px; line-height: 60px; }
+.hub .about { max-width: 672px; }
+.package h2 { position: relative; margin: 0; font-size: 44px; line-height: 48px; }
+.package h2 a { color: inherit; text-decoration: none; }
+.package h2 a:hover { color: var(--accent); }
+.package .mark { width: 52px; height: 52px; top: -2px; }
+.package .tagline { font-size: 22px; line-height: 32px; margin-top: 4px; }
+.package .plate { margin: 28px 0 24px; }
+
 /* rows: a name on the left, what it is on the right */
 .rows { margin: 28px 0 0; padding: 0; list-style: none; }
 .rows > li { display: grid; grid-template-columns: 224px minmax(0, 1fr); gap: 4px 32px; padding: 16px 0; border-top: 1px solid var(--rule); }
@@ -166,6 +176,7 @@ figure { margin: 0; }
   .tagline { font-size: 22px; line-height: 28px; }
   .opening .cells, .get { margin-top: 32px; }
   .film { margin-top: 48px; }
+  .hub h1, .package h2 { font-size: 36px; line-height: 42px; }
   .cell { padding-right: 0; }
   .in::after, .out::after, .evaluated::after { display: none; }
   .wide { display: none; }
