@@ -83,7 +83,7 @@ class Part:
         """The part on the frame at the time t; the rows of the page from `camera` on are in view."""
         if self.start is None or t < self.start:
             return
-        a, b = max(self.top, camera + TOP - at(4)), min(self.bottom, camera + H - FOOT)
+        a, b = max(self.top, camera + TOP), min(self.bottom, camera + H - FOOT)
         if a >= b:
             return
         rows, view, passed = page[a:b], frame[a - camera:b - camera], t - self.start
