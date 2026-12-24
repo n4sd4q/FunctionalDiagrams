@@ -37,9 +37,9 @@ phonon, with the weight −1 of its closed fermion loop.
 |---|---|
 | `DeclareSource[J]`, `DeclareGrassmannSource[eta, etabar]` | `J[x]` is a commuting source, `eta[x]` an anticommuting one: `FunctionalDerivative` differentiates them |
 | `DeclareField[phi, J]`, `DeclareField[psibar, eta, -1]` | `phi[x]` is δ/δJ(x), `psibar[x]` is −δ/δη(x) |
-| `DeclareSymmetric[D0]`, `DeclareAntisymmetric[A]` | `D0[x, y] = D0[y, x]`; `A[y, x] = -A[x, y]` (a superfield propagator) |
+| `DeclareSymmetric[D0]`, `DeclareAntisymmetric[A]` | `D0[x, y] = D0[y, x]`; `A[y, x] = -A[x, y]` (such as the Nambu propagator) |
 | `DeclareDirectedPropagator[G0]` | `G0[x, y]` is an arrow from `y` to `x` |
-| `DeclareLineStyle[h, style]` | how a two-label factor is drawn: `"Arrow"`, `"Double"`, `"Wavy"`, `"Curly"`, `"Dashed"`, `"Zigzag"`, ... (`?DeclareLineStyle` lists them all); the line stands for itself |
+| `DeclareLineStyle[h, style]` | how a two-label factor is drawn: `"Arrow"`, `"DoubleArrow"`, `"DottedArrow"`, `"Double"`, `"Wavy"`, `"Curly"`, `"Dashed"`, `"Zigzag"`, ... (`?DeclareLineStyle` lists them all); the line stands for itself |
 | `DeclareInteractionLine[V]` | `V[x, y]` is an interaction line, wavy (or the style given), standing for −V in the weights |
 | `DeclareCoupling[g]` | the coupling is absorbed into the vertices of the pictures, each standing for −g |
 | `DeclareLocalVertex[h]` | `h[x, y, z]` is one point with several indices (the quark–gluon vertex), drawn as a vertex, standing for −h |
@@ -61,6 +61,9 @@ The manual, section *Declarations*, has every option; the showcase declares phon
   symmetry acts only on what is evaluated after it.
 - **Several propagators.** A theory may have any number of fields; each propagator is a factor of `Z0`, and the
   functions that need the lines take them as a list, `{G0, D0}`.
+  Two kinds of fermions, or the two spins, have a field and a propagator each; arrows of different styles tell them apart in the
+  pictures: `DeclareDirectedPropagator[G1, G2]; DeclareLineStyle[G2, "DottedArrow"]`. See the Hubbard model in
+  [Other theories](Other-Theories).
 - **Interaction or propagator.** A boson that is part of the theory (a phonon, a photon, a Hubbard–Stratonovich field)
   is a propagator: declare it with `DeclareLineStyle`. An interaction kernel that stands for exp(−S_int) (the Coulomb
   V) is an interaction line: `DeclareInteractionLine`. The weights differ by the sign, see

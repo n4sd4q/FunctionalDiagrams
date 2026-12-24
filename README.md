@@ -42,7 +42,7 @@ The package needs Mathematica 12.1 or later. Install the paclet of the latest
 [release](https://github.com/n4sd4q/FunctionalDiagrams/releases) once:
 
 ```mathematica
-PacletInstall["https://github.com/n4sd4q/FunctionalDiagrams/releases/download/v2.7.0/FunctionalDiagrams-2.7.0.paclet"]
+PacletInstall["https://github.com/n4sd4q/FunctionalDiagrams/releases/download/v2.7.1/FunctionalDiagrams-2.7.1.paclet"]
 ```
 
 then load it in every session:
@@ -59,7 +59,7 @@ NotebookOpen[PacletObject["FunctionalDiagrams"]["AssetLocation", "Examples"]]
 
 In a notebook the package looks for a newer release on GitHub once a day; `$FunctionalDiagramsUpdateCheck = False`
 before `Needs` turns this off ([`SECURITY.md`](SECURITY.md) says more). Other ways to install, updating and the usual
-problems: the guide on [Installation](https://github.com/n4sd4q/FunctionalDiagrams/wiki/Installation).
+problems: the guide on [Installation](https://n4sd4q.github.io/FunctionalDiagrams/guides/installation.html).
 
 ## Documentation
 
@@ -101,8 +101,8 @@ DiagramPlot[Gamma0, {x1, x2, x3, x4}]
 its derivative Sigma, the self-energy, and the derivative of Sigma, the irreducible vertex Gamma0: two diagrams per order for Phi
 and Sigma, two and six for Gamma0">
 
-*G* is the dressed propagator, and Γ⁰ is irreducible in the particle–hole channel: it is the kernel of the Bethe–Salpeter equation. The pictures are those of `DiagramPlot`, one row per
-order. A wavy line [stands for −*V*](https://github.com/n4sd4q/FunctionalDiagrams/wiki/Reading-the-Weights), so that the number in front of a picture times the values of its lines is the term.
+*G* is the dressed propagator, and Γ⁰ is irreducible in the particle–hole channel: it is the kernel of the Bethe–Salpeter equation (often written Γ_ph; the superscript does not mean bare). The pictures are those of `DiagramPlot`, one row per
+order. A wavy line [stands for −*V*](https://n4sd4q.github.io/FunctionalDiagrams/guides/reading-the-weights.html), so that the number in front of a picture times the values of its lines is the term.
 
 **The Green function.** To second order there are 1, 2 and 10 diagrams, Hartree insertions included; the vacuum diagrams cancel against the normalisation:
 
@@ -258,9 +258,12 @@ exponents, QED at one loop, and the diagrams of QCD.
 
 **Scope.** The package computes exact symbolic sums of diagrams; it is not a program for the numerical evaluation of
 Feynman integrals. It does the frequency sums at finite temperature (the momentum integrals stay symbolic), the loop
-integrals that reduce to nested one-loop ones in dimensional regularization, and one-loop QED. The number of diagrams
+integrals that reduce to nested one-loop ones in dimensional regularization, and one-loop QED. The sums over the frequencies
+are for normal propagators and for vertices that do not depend on the momenta: diagrams with anomalous lines are derived and
+drawn but not evaluated, and a current vertex, or a coupling that depends on the momentum of the electron, is put into the
+integrand by hand. The number of diagrams
 grows factorially with the order: for fermions with a two-body interaction the Green function has 706 at fourth order and
-8162 at fifth ([how far to go](https://github.com/n4sd4q/FunctionalDiagrams/wiki/FAQ#how-high-an-order-can-i-compute)). The pictures
+8162 at fifth ([how far to go](https://n4sd4q.github.io/FunctionalDiagrams/guides/faq.html#how-high-an-order-can-i-compute)). The pictures
 follow rules made for many-body diagrams and trees of vertex functions; other diagrams get a general layout, readable
 but not always as in a textbook.
 
@@ -280,8 +283,8 @@ its usage message and to see what it uses and what uses it.
 <details>
 <summary>Conventions in brief</summary>
 
-All of them, with the effective actions and the units, are on the wiki's
-[Conventions](https://github.com/n4sd4q/FunctionalDiagrams/wiki/Conventions) page.
+All of them, with the effective actions and the units, are in the guide
+[Conventions](https://n4sd4q.github.io/FunctionalDiagrams/guides/conventions.html).
 
 * `IntegralOver[f, {x, y, ...}]` is the integral (or sum) over the labels `x, y, ...`, which stand for position, time,
   spin and any other index; `DeltaFunction[x, y]` is the delta function. Labels are symbols.
@@ -298,7 +301,7 @@ All of them, with the effective actions and the units, are on the wiki's
 ## Checks
 
 The same object is computed in independent ways, and the two results are subtracted order by order: the irreducible vertex, for
-example, as the second derivative of Φ[*G*] and as the part of the full vertex that does not fall apart when two lines are cut. The
+example, as the second derivative of Φ[*G*] and as the part of the full vertex that is irreducible in the particle–hole channel. The
 Dyson, Bethe–Salpeter, parquet, Schwinger–Dyson and Hedin equations, the linked-cluster theorem and the Ward identity are verified to
 third order in the interaction, for fermions with a two-body interaction and for φ⁴ theory; the showcase gives the details. The Matsubara
 sums are compared with a direct summation over the frequencies and with the cutting rules, the loop integrals with a numerical
@@ -312,7 +315,8 @@ and factors. For the Matsubara sums of diagrams of high order there is algorithm
 ([AMI](https://arxiv.org/abs/1808.05188)), and for numbers the *GW*, DMFT, parquet and diagrammatic Monte Carlo codes.
 [DoFun](https://github.com/markusqh/DoFun) and [QMeS-Derivation](https://github.com/QMeS-toolbox/QMeS-Derivation) derive
 Dyson–Schwinger and functional renormalisation group equations, the first from an action, the second from a master equation, also by
-functional derivatives. For the processes of particle physics [FeynArts](https://feynarts.de) and QGRAF
+functional derivatives. Those are equations between full vertices; here the functional is expanded in diagrams, which can be
+differentiated again, from Φ to Σ to Γ⁰, and subtracted from one another, so that an equation is tested order by order. For the processes of particle physics [FeynArts](https://feynarts.de) and QGRAF
 ([Nogueira 1993](https://doi.org/10.1006/jcph.1993.1074)) generate the diagrams, and [FeynCalc](https://feyncalc.github.io) does their
 Dirac and colour algebra and reduces the loop integrals: this package does not go beyond one loop in QED, and leaves the colour
 factors and the integrals of QCD symbolic. Its evaluation tools
@@ -320,7 +324,7 @@ are much more limited than FeynCalc's, and for real loop calculations the two ar
 
 ## Questions and problems
 
-Start with the wiki's [FAQ](https://github.com/n4sd4q/FunctionalDiagrams/wiki/FAQ). Problems, questions and suggestions
+Start with the [FAQ](https://n4sd4q.github.io/FunctionalDiagrams/guides/faq.html). Problems, questions and suggestions
 are welcome as [issues](https://github.com/n4sd4q/FunctionalDiagrams/issues/new/choose);
 [`CONTRIBUTING.md`](CONTRIBUTING.md) says what helps.
 

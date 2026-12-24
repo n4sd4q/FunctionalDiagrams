@@ -21,7 +21,7 @@ before.
 
 Below the condensation temperature the field ψ of the atoms has a mean, the condensate wave function Ψ = ⟨ψ⟩. An atom
 then has two self-energies: the normal one, Σ₁₁, and the anomalous one, Σ₁₂, in which two atoms leave the condensate.
-[Beliaev (1958, reprinted)](https://doi.org/10.4324/9780429494116-15) introduced them at zero temperature. Both are
+Beliaev (Sov. Phys. JETP 7, 289 (1958); [reprint](https://doi.org/10.4324/9780429494116-15)) introduced them at zero temperature. Both are
 second derivatives of one functional, the part Γ_int[Ψ̄, Ψ] of the 1PI effective action that comes from the interaction:
 
 $$\Sigma_{11}(a,b)=\frac{\delta^2\Gamma_{\rm int}}{\delta\bar\Psi(a)\delta\Psi(b)},\qquad \Sigma_{12}(a,b)=\frac{\delta^2\Gamma_{\rm int}}{\delta\bar\Psi(a)\delta\bar\Psi(b)}.$$

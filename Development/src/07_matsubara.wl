@@ -341,7 +341,7 @@ checkExternalFrequencies[externals_List] := With[{bad = Select[Union[Cases[Table
 (* each external point is label -> {momentum, frequency}, the frequency I times an integer combination of declared
    Matsubara frequencies (or 0) *)
 EvaluateMatsubara::external = "`1` is not an external point label -> {momentum, I w}, with w a Matsubara frequency declared by DeclareMatsubaraFrequency (or an integer combination of them, or 0).";
-EvaluateMatsubara::loopnames = "\"LoopMomenta\" -> `1` is neither Automatic nor a list of names.";
+EvaluateMatsubara::loopnames = "\"LoopMomenta\" -> `1` is neither Automatic nor a list of names without a value.";
 EvaluateMatsubara::loops = "\"LoopMomenta\" -> `1` gives fewer names than the `2` loops of a diagram.";
 matsubaraCombinationQ[f_] := With[{x = Expand[f], ws = Union[Cases[{f}, s_Symbol /; Context[s] =!= "System`", Infinity]]},
    Expand[x /. Table[s -> 0, {s, ws}]] === 0 && AllTrue[ws, IntegerQ[Coefficient[x, #]/I] &]];
@@ -349,7 +349,7 @@ checkExternals[externals_List] := With[{bad = Select[externals, ! MatchQ[#, (Rul
    Scan[Message[EvaluateMatsubara::external, #] &, bad];
    bad === {} && checkExternalFrequencies[externals] &&
     With[{wrong = Select[externals, ! matsubaraCombinationQ[#[[2, 2]]] &]}, Scan[Message[EvaluateMatsubara::external, #] &, wrong]; wrong === {}]];
-checkLoopNames[names_] := If[names === Automatic || ListQ[names], True, Message[EvaluateMatsubara::loopnames, names]; False];
+checkLoopNames[names_] := If[names === Automatic || (ListQ[names] && NoneTrue[names, NumericQ]), True, Message[EvaluateMatsubara::loopnames, names]; False];
 
 (* the sign of the first term, in canonical order, of a momentum or a frequency *)
 firstTermSign[e_] := With[{x = Expand[e]}, Which[x === 0, 0, Head[x] === Plus, signOfTerm[First[x]], True, signOfTerm[x]]];

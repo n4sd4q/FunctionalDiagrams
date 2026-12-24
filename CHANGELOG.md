@@ -9,17 +9,19 @@ The versions are MAJOR.MINOR.PATCH (semantic versioning), read for this package 
 
 Changes to the documents alone need no release; they are listed under the next version.
 
-## Unreleased
+## 2.7.1 (2026-12-24)
 
 ### Fixed
 
 - `OrderPart`, `ParticleIrreducibleDiagrams`, `SkeletonDiagrams` and `AmputateExternalLegs` gave 0 on a list of expressions, and `FunctionalDerivative` a meaningless result. These functions,
   the other selections of diagrams, `SimplifyDiagrams`, `DiagramTerms`, `EvaluateMatsubara`, `DiagramIntegrand`, `ExpressionToLaTeX`, `DiagramPlot` and `DiagramToTikZ` now act on every element of a list.
+- `EvaluateMatsubara` with a name in `"LoopMomenta"` that already has a value (`p = 3`) put the value in the result: now it gives a message.
 
 ### Documents
 
 - Two new guides: *Disorder* (the averaged Green function, the scattering rate, the self-consistent Born approximation, diffuson and Cooperon, strong impurities) and *Other theories* (the
   condensed Bose gas, magnons, anharmonic phonons, flow equations).
+- The README, the guides and the website state the limits of the evaluation (normal propagators, vertices that do not depend on the momenta) and what is different from DoFun and QMeS-Derivation.
 
 ## 2.7.0 (2026-12-24)
 
@@ -37,29 +39,7 @@ Changes to the documents alone need no release; they are listed under the next v
 
 ### Documents
 
-- **The README is written for condensed-matter theorists**: its examples are the Green function, the second-order self-energy, the Bethe–Salpeter
-  equation tested, electrons and phonons with Migdal's self-energy evaluated; its gallery has disorder in place of field theory.
-
-- The presentation and the manual have the look of the website: a page as a notebook on paper, without bands and boxes.
-- In the showcase the irreducible vertex Γ⁰ comes right after Φ[G] and Σ, before the derivatives with respect to the means.
-- The guide on evaluation has the random-phase approximation: the chain of bubbles from the diagrams, the Lindhard function, the
-  plasmon of the electron gas.
-- The website has a page of the functions, with a field to find one: what each does, as `?` prints it. The names in the code of
-  the examples link to it.
-- The demo video is the first example of the README, as a notebook that writes itself; the mark printed when the package is loaded
-  is flat, as the logo.
-- **The README and the website open with a result.** The functional Φ[G], its derivative Σ and the derivative of Σ, Γ⁰: the
-  code and the diagrams it draws. The first example goes on with the same session: the Green function, the second-order
-  self-energy for a local repulsion with its frequency sums done, and Schwinger's α/2π from the one-loop vertex of QED, in
-  place of the propagator of φ⁴ theory. `Development/check_readme.wl` runs all of it.
-- **The page reads as a notebook on paper**, as those of the other packages: one typeface for the text and one for the code,
-  the diagrams in the ink of the page, on light and dark pages, without cards and bands. It is written by the module common to
-  the packages (`Development/family_site.py`), from the README. The logo keeps its drawing on a flat ground.
-- **The demo video loops without a seam.** Its title card is its end card, with the address of the repository, and the
-  wavy line of the logo goes on from the last frame to the first. On the end card the logo draws itself in.
-- **The wiki is published by content.** The workflow that mirrors `wiki/` into the GitHub wiki compares the pages by
-  content (`rsync --checksum`): a page changed without changing its size (the version number in the installation line
-  and in the footer) could be skipped, and the wiki would keep the old text.
+- The README, the showcase and the website are revised. New: a page of the functions with a search, and the random-phase approximation in the guide on evaluation.
 
 ## 2.6.1 (2026-11-10)
 

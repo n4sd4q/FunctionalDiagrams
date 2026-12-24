@@ -1098,11 +1098,12 @@ check["a boson line that tends to a constant: a message of EvaluateMatsubara", W
 check["EvaluateMatsubara, invalid input: messages and $Failed", {
    Quiet[EvaluateMatsubara[selfEnergy2, twoPoint, gasRules, "LoopMomenta" -> {p}], EvaluateMatsubara::loops],
    Quiet[EvaluateMatsubara[selfEnergy2, twoPoint, gasRules, "LoopMomenta" -> p], EvaluateMatsubara::loopnames],
+   Quiet[EvaluateMatsubara[selfEnergy2, twoPoint, gasRules, "LoopMomenta" -> {3, q}], EvaluateMatsubara::loopnames],
    Quiet[EvaluateMatsubara[selfEnergy2, {y -> k, x -> -k}, gasRules], EvaluateMatsubara::external],
    Quiet[EvaluateMatsubara[selfEnergy2, {y -> {k, w}, x -> {-k, -w}}, gasRules], EvaluateMatsubara::external],
    messageGivenQ[EvaluateMatsubara[OrderPart[selfEnergy, InteractionPotential, 1], twoPoint, gasRules, "Spin" -> 2], FunctionalDiagrams::optx],
    messageGivenQ[DiagramIntegrand[OrderPart[selfEnergy, InteractionPotential, 1], twoPoint, gasRules, "Spin" -> 2], FunctionalDiagrams::optx]},
-  {$Failed, $Failed, $Failed, $Failed, True, True}];
+  {$Failed, $Failed, $Failed, $Failed, $Failed, True, True}];
 check["a term that fails: $Failed for the whole sum", {
    Quiet[EvaluateMatsubara[BareGreenFunction[x, y] + f[x, y], twoPoint, gasRules], EvaluateMatsubara::factor],
    Quiet[EvaluateMatsubara[selfEnergy2, twoPoint, {DressedGreenFunction -> {"Fermion", xi}}], EvaluateMatsubara::factor],
@@ -2152,7 +2153,7 @@ check["SetOptions[DeclareBlob, \"Fill\" -> \"White\"]: the fill of the blobs dec
 (* ------------------------------------------------------------------------- *)
 section["loading twice"];
 Get[FileNameJoin[{testDirectory, "..", "FunctionalDiagrams.wl"}]];
-check["package loaded again", $FunctionalDiagramsVersion, "2.7.0"];
+check["package loaded again", $FunctionalDiagramsVersion, "2.7.1"];
 (* the banner printed when the package is loaded in a notebook (never by a script): built here without printing it *)
 With[{banner = FunctionalDiagrams`Private`loadBanner[]},
   check["load banner: logo, the attribution of term (b) of NOTICE, version, license and links",

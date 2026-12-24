@@ -5,7 +5,7 @@ ones use.
 
 The objects of a calculation are derivatives of a few generating functionals (Z, log Z, the Luttinger–Ward functional
 Φ, the effective actions), and the package computes them as such; the functions named after the objects are shortcuts
-that give the same results. For the electron gas of the README (`Z0`, `interaction`, the propagator `G0` made full as
+that give the same results. For the fermions with a two-body interaction of the README (`Z0`, `interaction`, the propagator `G0` made full as
 `G`):
 
 | object | what it is | function |

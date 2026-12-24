@@ -33,7 +33,7 @@ EvaluateMatsubara[sigma, {y -> {k, I w}, x -> {-k, -I w}}, rules,
 -MomentumSum[FermiFunction[xi[p]] v[k - p], {p}] + 2 MomentumSum[FermiFunction[xi[p]], {p}] v[0]
 ```
 
-The Fock term, and the Hartree term with the factor 2 of the spin of its closed loop: the frequency sums are done (by
+The names in `"LoopMomenta"` must be symbols without a value. The result is the Fock term, and the Hartree term with the factor 2 of the spin of its closed loop: the frequency sums are done (by
 residues), the momentum integrals stay as `MomentumSum[f, {p}]`, the integral $\int d^dp/(2\pi)^d$ of $f$ (on a lattice, its average over the Brillouin zone). The density correlation function at zero order is the bubble:
 
 ```mathematica

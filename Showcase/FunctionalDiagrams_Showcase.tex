@@ -235,7 +235,7 @@ the code of this document are listed on page~\pageref{sec:codenames}, with the d
 % not run: it installs the paclet and opens a notebook
 \begin{code}
 PacletInstall["https://github.com/n4sd4q/FunctionalDiagrams/" <>
-  "releases/download/v2.7.0/FunctionalDiagrams-2.7.0.paclet"]
+  "releases/download/v2.7.1/FunctionalDiagrams-2.7.1.paclet"]
 Needs["FunctionalDiagrams`"]
 NotebookOpen[PacletObject["FunctionalDiagrams"]["AssetLocation", "Examples"]]
 \end{code}
@@ -318,8 +318,8 @@ interaction $V$).
   variable gives the gap equation of BCS theory and the kernels of all three channels.
 \item With the screened interaction $W$, the vertex gives \textbf{Hedin's equations}. A Hubbard--Stratonovich field makes $W$
   a propagator: the 2PI functional of $G$ and $W$ starts with the $GW$ approximation.
-\item \textbf{Potthoff's functional}: one more Legendre transform, from $G$ to $\Sigma$, gives Potthoff's functional; where the
-  irreducible vertex diverges, the functional becomes multivalued and the skeleton series can converge to the wrong
+\item \textbf{Potthoff's functional} is one more Legendre transform, from $G$ to $\Sigma$; where the
+  irreducible vertex diverges, it becomes multivalued and the skeleton series can converge to the wrong
   branch. For
   \textbf{phonons and disorder}, functionals of two propagators, or of the averaged one, give the self-energies as derivatives.
 \end{itemize}
@@ -3025,7 +3025,7 @@ its self-energy is the polarization $P$: the boson line of section~\ref{sec:hedi
 right.
 
 \paragraph{The 2PI functional of $G$ and $W$} A Legendre transform with respect to two-point sources of both fields makes $G$ and $W$
-independent variables, and the functional $\Phi[G,W]$ is minus the sum of the vacuum diagrams that are two-particle irreducible
+independent variables, and the functional $\Phi[G,W]$ (often written $\Psi[G,W]$) is minus the sum of the vacuum diagrams that are two-particle irreducible
 in both kinds of lines~\cite{AlmbladhVonBarthVanLeeuwen1999,Berges2004}: \pkg{LuttingerWardFunctional} with two
 replacement rules. Its derivatives are the self-energy $\Sigma=\delta\Phi/\delta G$ and the polarization $P=-2\,\delta\Phi/\delta W$, both
 functionals of $G$ and $W$. In $\Phi$ and its derivatives every line is a full one, as in any skeleton expansion: the
@@ -3050,7 +3050,7 @@ $\Phi[G,W]$ has \val{CountsPhiGW1}, \val{CountsPhiGW2} and \val{CountsPhiGW3} di
 \orderrow{W^2}{phi_gw_2}
 \orderrow{W^3}{phi_gw_3}
 \end{ordersum}
-and $\Sigma$ has \val{CountsSigmaGW2} diagrams at $W^2$ and $P$ \val{CountsPGW2} at $W$ (drawn to these orders):
+and $\Sigma$ and $P$ have one diagram at each of the orders drawn here:
 \begin{ordersum}{\Sigma[G,W]}
 \orderrow{W}{sigma_gw_1}
 \orderrow{W^2}{sigma_gw_2}
@@ -4221,7 +4221,7 @@ The three-gluon vertex at one loop: three diagrams with a four-gluon vertex, the
 quark triangles, each with both orientations of its loop:
 \figuresum{\Gamma_{AAA}(x_1,x_2,x_3)}{qcd_three_gluon_vertex}
 At two loops the quark self-energy has \val{CountsQCD5} diagrams: the rainbow, the crossed diagram, the non-abelian vertex
-correction and the four insertions of the gluon self-energy (the two-loop gluon self-energy takes a few seconds):
+correction and the four insertions of the gluon self-energy:
 \figuresum{\Sigma_q^{(2)}(x,y)}{qcd_quark_self_energy_two_loops}
 \begin{result}
 symmetry of the gluon self-energy, $\Pi(x,y)-\Pi(y,x)$: \val{CheckQCDGluonSelfEnergySymmetric}

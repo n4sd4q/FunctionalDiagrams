@@ -26,7 +26,7 @@ Open an [issue](https://github.com/n4sd4q/FunctionalDiagrams/issues) with:
 | `Media/`, `Logo/` | the demo video and its preview; the logo, the exchange (Fock) vacuum diagram |
 | `Development/` | the sources of the package, one file per part, and the scripts that assemble it, build the paclet and draw the pictures of the README |
 | `PacletInfo.wl` | the paclet: the repository can be loaded as it is |
-| `index.html` | the [website](https://n4sd4q.github.io/FunctionalDiagrams/), written by `Development/make_site.py` |
+| `index.html`, `guides/`, `404.html` | the [website](https://n4sd4q.github.io/FunctionalDiagrams/), written by `Development/make_site.py` |
 
 The repository has a few generated files: edit their sources, never the files themselves.
 
@@ -36,6 +36,7 @@ The repository has a few generated files: edit their sources, never the files th
 | `Examples.nb` | `Examples.wl` | `python3 Development/make_notebook.py Examples.wl Examples.nb` |
 | `Documentation/FunctionalDiagrams_Manual.pdf` | `Documentation/FunctionalDiagrams_Manual.tex` | `cd Documentation && wolfram -script make_examples.wl && ./build_manual.sh` |
 | `Showcase/FunctionalDiagrams_Showcase.pdf` | `Showcase/FunctionalDiagrams_Showcase.tex`, `Showcase/make_figures.wl` | `cd Showcase && wolfram -script make_figures.wl && ./build_pdf.sh` |
+| `index.html`, `guides/`, `404.html` | `wiki/*.md` for the guides, the repository [n4sd4q.github.io](https://github.com/n4sd4q/n4sd4q.github.io) for the front page | `python3 Development/make_site.py`, with that repository in a folder next to this one |
 
 `Development/README.md` describes the sources and every script.
 
@@ -55,8 +56,8 @@ Conventions to keep:
 - The package needs Mathematica 12.1 or later: a function introduced in a later version needs that requirement raised
   (`PacletInfo.wl`, the README and the manual).
 - Every public function has a usage message (`Development/src/00_header.wl`) and an entry in the manual, kept in sync.
-- New results are shown as functional derivatives first, before any shortcut function; φ⁴ theory and the electron gas
-  are the running examples.
+- New results are shown as functional derivatives first, before any shortcut function; fermions with a
+  two-body interaction are the running example.
 - Names of propagators and fields in examples and tests must not be built-in symbols (`Gamma`, `C`, `D`, `E`, `I`, `K`,
   `N`, `O`, ...).
 - Code, comments and documentation in English.

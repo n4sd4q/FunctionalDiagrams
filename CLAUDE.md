@@ -55,11 +55,11 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
   pages of the manual and the showcase; `_small.svg` for 16–32 px), drawn by `Development/make_logo.py`; the social preview
   `social_preview.png` is built by `Development/make_readme_figure.sh`.
 - `Media/` — the demo video `demo.mp4` (1920×1080, 60 fps, H.264, under a minute), its looping preview `demo_preview.webp`
-  (960×540, at the top of the README, linking the video) and its poster `demo_poster.png`, made by
+  (960×540) and its poster `demo_poster.png`, made by
   `python3 Development/make_demo_video.py`: the session of the README, whose code, outputs and pictures it reads, as a
   notebook that writes itself. The scenes are listed in the script; how they are filmed is in `Development/family_video.py`,
   a copy of the hub's. Run it again when the examples of the README change, and look at the frames (`--frames` writes the end
-  of each scene to `build/video`). The website shows the video under its hero.
+  of each scene to `build/video`).
 - Map of the functions (linked by the README and the website): `Development/make_function_map.wl` (Mathematica) reads the group (block of
   `00_header.wl`), kind (function or inert data head), usage message and dependencies of every public name (from its
   held definitions, through the private helpers, stopping at public names) into `Documentation/function_map.json`;
@@ -85,7 +85,7 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
 - `Development/benchmark.wl` — timings of about fifty representative calculations (`--list`; a case or group by name,
   `--runs 3` for the minimum of three runs), each output compared with its reference in `build/optim/reference/`
   (`--save`, from the code before a change), so that a faster package is checked to give exactly the same results.
-- `index.html` and `guides/`: the website (GitHub Pages serves main: https://n4sd4q.github.io/FunctionalDiagrams/), **generated** by
+- `index.html`, `404.html` and `guides/`: the website (GitHub Pages serves main: https://n4sd4q.github.io/FunctionalDiagrams/), **generated** by
   `python3 Development/make_site.py`, which calls the repository of the common site (github.com/n4sd4q/n4sd4q.github.io,
   `design/layouts/publish.py`), a folder next to this one; never edit them. The words and the examples of the front page are there,
   `design/layouts/content/functionaldiagrams/content.toml`; `guides/` has the pages of `wiki/`, and `functions.html`: the usage messages of

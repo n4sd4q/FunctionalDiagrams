@@ -1,5 +1,5 @@
-Every result of the package is a sum of terms in canonical form: one term per diagram, with its coefficient. The
-electron gas of the README:
+Every result of the package is a sum of terms in canonical form: one term per diagram, with its coefficient. Fermions with
+a two-body interaction *V*, as in the README:
 
 ```mathematica
 Needs["FunctionalDiagrams`"]

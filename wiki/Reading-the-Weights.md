@@ -11,7 +11,7 @@ fermion loops, and does not depend on the order.
 
 ## The electron gas at first order
 
-The electron gas of the README, and its self-energy at first order as the derivative of the Luttinger–Ward functional,
+Fermions with a two-body interaction *V*, as in the README (the electron gas, for short), and their self-energy at first order as the derivative of the Luttinger–Ward functional,
 Σ(x, y) = δΦ/δG(y, x):
 
 ```mathematica

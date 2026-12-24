@@ -21,14 +21,14 @@
 (* load FunctionalDiagrams.wl from the folder of this notebook (or script); when it is
    not there (the notebook opened on its own), Needs["FunctionalDiagrams`"] loads the
    installed paclet, installed once with
-   PacletInstall["https://github.com/n4sd4q/FunctionalDiagrams/releases/download/v2.7.0/FunctionalDiagrams-2.7.0.paclet"] *)
+   PacletInstall["https://github.com/n4sd4q/FunctionalDiagrams/releases/download/v2.7.1/FunctionalDiagrams-2.7.1.paclet"] *)
 With[{folder = Quiet[If[$InputFileName =!= "", DirectoryName[$InputFileName], NotebookDirectory[]]]},
   If[StringQ[folder] && FileExistsQ[FileNameJoin[{folder, "FunctionalDiagrams.wl"}]],
     Get[FileNameJoin[{folder, "FunctionalDiagrams.wl"}]],
     Needs["FunctionalDiagrams`"]]];
 
 $FunctionalDiagramsVersion
-(* the version of the package, e.g. "2.7.0" *)
+(* the version of the package, e.g. "2.7.1" *)
 
 (* ::Subsection:: *)
 (*The road map*)
@@ -189,7 +189,7 @@ SimplifyDiagrams[fermionSixPoint
 (*3. Perturbation theory and vacuum bubbles*)
 
 (* ::Text:: *)
-(*φ^4 theory has the interaction S_int = λ/4! ∫ φ(z)^4, so that Z = exp(−λ/4! ∫ (δ/δJ(z))^4) Z0[J]. The package applies this operator literally, one order at a time; here to second order (the third takes about a second and a half more, while the functions used from the next subsection on go to third order in a fraction of a second). At J = 0 the series is Z/Z0 = ⟨exp(−S_int)⟩0, the sum of all the vacuum diagrams, disconnected ones included, each with its symmetry factor. In the pictures each vertex stands for −λ (DeclareCoupling[lambda]) and an interaction line for minus its kernel: the minus sign comes from expanding exp(−S_int). The number written in front of a picture, times the values of its elements, is the term.*)
+(*φ^4 theory has the interaction S_int = λ/4! ∫ φ(z)^4, so that Z = exp(−λ/4! ∫ (δ/δJ(z))^4) Z0[J]. The package applies this operator literally, one order at a time; here to second order. At J = 0 the series is Z/Z0 = ⟨exp(−S_int)⟩0, the sum of all the vacuum diagrams, disconnected ones included, each with its symmetry factor. In the pictures each vertex stands for −λ (DeclareCoupling[lambda]) and an interaction line for minus its kernel: the minus sign comes from expanding exp(−S_int). The number written in front of a picture, times the values of its elements, is the term.*)
 
 DeclareCoupling[lambda];
 applyInteraction[F_] := SimplifyDiagrams[
@@ -1087,7 +1087,7 @@ FunctionalDerivative[PropagatorOfJ[x, y], J[u], J[v]]
 (*The map of the functions, every public name by its role in a calculation, interactive: https://n4sd4q.github.io/FunctionalDiagrams/Documentation/function_map.html*)
 
 (* ::Item:: *)
-(*The wiki, practical guides and a FAQ: https://github.com/n4sd4q/FunctionalDiagrams/wiki*)
+(*The guides, with a FAQ and the list of the functions: https://n4sd4q.github.io/FunctionalDiagrams/guides/*)
 
 (* ::Item:: *)
 (*The repository, with the releases and the changelog: https://github.com/n4sd4q/FunctionalDiagrams. Report a problem or ask a question in an issue: https://github.com/n4sd4q/FunctionalDiagrams/issues*)

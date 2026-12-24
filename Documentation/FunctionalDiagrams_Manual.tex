@@ -171,7 +171,7 @@
 {\fontsize{32}{36}\selectfont FunctionalDiagrams\par}\vspace{8pt}
 {\Large Reference manual\par}\vspace{4pt}
 {\color{soft}Functional derivatives and Feynman diagrams in Mathematica\par}\vspace{8pt}
-{\small\color{soft}Nazzareno Africani, SISSA. Version 2.7.0 \textperiodcentered{} December 2026.\par}\vspace{14pt}
+{\small\color{soft}Nazzareno Africani, SISSA. Version 2.7.1 \textperiodcentered{} December 2026.\par}\vspace{14pt}
 
 \noindent This manual describes every function, option and convention of the package \textbf{FunctionalDiagrams}.
 The examples were computed by the package itself (\pkg{Documentation/make\_examples.wl}): the code marked
@@ -247,20 +247,20 @@ The recommended installation is the paclet of the latest release, which also con
 guided tour:
 \begin{code}
 PacletInstall["https://github.com/n4sd4q/FunctionalDiagrams/" <>
-  "releases/download/v2.7.0/FunctionalDiagrams-2.7.0.paclet"]   (* once *)
+  "releases/download/v2.7.1/FunctionalDiagrams-2.7.1.paclet"]   (* once *)
 Needs["FunctionalDiagrams`"]   (* in every session *)
 NotebookOpen[PacletObject["FunctionalDiagrams"]["AssetLocation", "Examples"]]
 \end{code}
 The last line opens the guided tour, a notebook to run cell by cell; \pkg{SystemOpen} with \pkg{"Manual"} or
 \pkg{"Showcase"} in place of \pkg{"Examples"} opens a PDF. Without a connection from Mathematica (a proxy, a cluster
 node), download the paclet from the page of the release with a browser and give \pkg{PacletInstall} its path in place
-of the address. This manual describes version~2.7.0, the latest release. A clone of the repository is a paclet too, loaded by \pkg{PacletDirectoryLoad} of its folder and then \pkg{Needs}. Without the paclet
+of the address. This manual describes version~2.7.1, the latest release. A clone of the repository is a paclet too, loaded by \pkg{PacletDirectoryLoad} of its folder and then \pkg{Needs}. Without the paclet
 manager, load the file with
 \begin{code}
 Get["/path/to/FunctionalDiagrams/FunctionalDiagrams.wl"]
 \end{code}
 The functions are in the context \pkg{FunctionalDiagrams`}; \pkg{?FunctionalDiagrams`*} lists them and \pkg{?Name}
-shows their usage. \pkg{\$FunctionalDiagramsVersion} is the version, \pkg{"2.7.0"}. Loading the
+shows their usage. \pkg{\$FunctionalDiagramsVersion} is the version, \pkg{"2.7.1"}. Loading the
 package again in the same session starts afresh: the definitions of the package and its record of declarations are
 cleared (attributes that the declarations gave to your own symbols, such as \pkg{Orderless} for a symmetric function,
 remain).
@@ -334,9 +334,8 @@ evaluated step by step.
   fastest around a Gaussian free generating functional (any number of bosonic and fermionic fields), by Wick's theorem;
   around any other $Z_0$ it works by differentiation, more slowly. The interaction is polynomial in the
   fields, with any number of vertices of any kind and coupling constants as symbols.
-\item The number of diagrams grows factorially with the order. With Mathematica the electron gas to third order --- 87
-  diagrams of the Green function, 94 of the full vertex --- takes a few seconds (in the showcase, \pkg{values.txt}: about 0.1~s for $G$ and a second for $F$); higher orders are limited by time
-  and memory only.
+\item The number of diagrams grows factorially with the order. To third order the electron gas has 87 diagrams of
+  the Green function and 94 of the full vertex; higher orders are limited by time and memory only.
 \item The canonical form is exact: two terms get the same canonical form if and only if they are the same diagram (up to
   the renaming of integration variables, the declared symmetries and the reordering of Grassmann factors). The algorithm
   can be exponential for very symmetric terms, but it is fast for diagrams.
@@ -352,7 +351,7 @@ attribution to the author must be kept, and modified versions must say that they
 file \pkg{NOTICE}, with the copyright and the terms; the text of the license is in \pkg{LICENSE}). If you use the package
 in published work, please cite it, for instance as
 \begin{quote}
-N.~Africani, \emph{FunctionalDiagrams: functional derivatives and Feynman diagrams in Mathematica}, version 2.7.0 (2026),
+N.~Africani, \emph{FunctionalDiagrams: functional derivatives and Feynman diagrams in Mathematica}, version 2.7.1 (2026),
 \url{https://github.com/n4sd4q/FunctionalDiagrams}.
 \end{quote}
 The file \pkg{CITATION.cff} in the repository has the same information in a machine-readable form.
@@ -837,9 +836,9 @@ The derivatives of $\log Z$ at zero source are the connected functions (the cumu
 \exformula{cumulants}
 For an interacting theory, $W=\log Z$ is best expanded in the coupling before it is differentiated: every derivative of
 \pkg{Log[Z]} brings a power of $1/Z$ with all its orders, so that the four-point function of $\phi^4$ theory from $Z$ to
-$\lambda^2$ takes about 13~s this way. With $Z=Z_0(1+z)$, where \pkg{z = SimplifyDiagrams[(Z - Z0)/Z0]} is a polynomial
+$\lambda^2$ is slow this way. With $Z=Z_0(1+z)$, where \pkg{z = SimplifyDiagrams[(Z - Z0)/Z0]} is a polynomial
 in the source (the division cancels the Gaussian factor),
-\pkg{W = Log[Z0] + Normal[Series[Log[1 + z], \{lambda, 0, n\}]]} is differentiated in a fraction of a second (the guided
+\pkg{W = Log[Z0] + Normal[Series[Log[1 + z], \{lambda, 0, n\}]]} is differentiated much faster (the guided
 tour, section~4); \fnref{ConnectedCorrelationFunction} gives the same functions directly.
 
 \subsection{Gaussian functionals}
@@ -3393,14 +3392,8 @@ the leading terms of the integrand in the distance from it, integrated exactly (
 the face). \pkg{N} maps the simplex to the unit cube, takes $\Delta-i0$ for the bases that change sign, and splits a
 one-dimensional interval at their real roots.
 
-\paragraph{Performance} The showcase --- the electron gas and $\phi^4$ theory to third order ($G$: 87
-diagrams, $\Sigma$, $\log Z$, $\Phi$, $\Sigma[G]$, $\Gamma^0$: 58, the full vertex $F$: 94, the parquet checks), the exact
-equations, Hubbard--Stratonovich, the Matsubara sums, $\phi^4$ theory to two loops in dimensional regularization, QCD and
-the trees of vertex functions up to six points, with several hundred pictures --- runs in a little over two minutes.
-The QED computation of section~\ref{sec:qed-results} (\pkg{Tests/QEDOneLoop.wl}) takes about ten seconds. At fourth
-order the Luttinger--Ward functional of the superfield takes about half a second, \fnref{EffectiveAction2PI} with its
-mean about 2~s (1~s for the fermionic $\Gamma[\bar\Psi,\Psi,G]$), and \fnref{SuperfieldComponents} of that action
-about 30~s; the Green function of the electron gas at fifth order, 8162 diagrams, about 20~s.
+\paragraph{Performance} The number of diagrams sets the limit: to third order the electron gas has 87 diagrams of $G$, 58 of
+$\Gamma^0$ and 94 of the full vertex $F$; the Green function has 8162 at fifth order.
 
 % ------------------------------------------------------------------ 20
 \section{Compatibility, tests and troubleshooting}\label{sec:troubleshooting}
