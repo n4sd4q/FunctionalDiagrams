@@ -220,7 +220,7 @@ Feynman, Dyson and Schwinger~\cite{Feynman1949,Dyson1949a,Dyson1949b,Schwinger19
 \ref{sec:response} & Linear response & \pageref{sec:response} & \ref{sec:dimreg} & $\phi^4$ in dimensional regularization & \pageref{sec:dimreg}\\
 \ref{sec:matsubara} & Matsubara sums, optical theorem & \pageref{sec:matsubara} & \ref{sec:qed} & QED at one loop & \pageref{sec:qed}\\
 \ref{sec:onepi} & 1PI effective action $\Gamma[\bar\phi]$ & \pageref{sec:onepi} & \ref{sec:qcd} & Gauge theories: QCD & \pageref{sec:qcd}\\
-\ref{sec:twopi} & 2PI effective action $\Gamma[\bar\phi,G]$ & \pageref{sec:twopi} & \multicolumn{3}{l@{}}{\textit{Part III}\enspace Tools}\\
+\ref{sec:twopi} & 2PI effective action: $\Phi[G]$, $\Sigma$, $\Gamma^0$ & \pageref{sec:twopi} & \multicolumn{3}{l@{}}{\textit{Part III}\enspace Tools}\\
 \ref{sec:twoparticle} & Two particles: Bethe--Salpeter & \pageref{sec:twoparticle} & \ref{sec:pictures} & Pictures and formulas for papers & \pageref{sec:pictures}\\
 \ref{sec:vertices} & Vertices and response functions & \pageref{sec:vertices} & \ref{sec:hood} & How the package works & \pageref{sec:hood}\\
 \ref{sec:parquet} & The parquet equations & \pageref{sec:parquet} & \ref{sec:index} & Function index, references & \pageref{sec:index}\\
@@ -230,7 +230,8 @@ Feynman, Dyson and Schwinger~\cite{Feynman1949,Dyson1949a,Dyson1949b,Schwinger19
 
 \begin{keypoint}
 \raggedright\textbf{Getting started.} With Mathematica 12.1 or later: install the paclet of the latest release once,
-load the package in every session, and open the guided tour, a notebook to run cell by cell.
+load the package in every session, and open the guided tour, a notebook to run cell by cell. The names used in
+the code of this document are listed on page~\pageref{sec:codenames}, with the definitions needed to begin from section~\ref{sec:twopi}.
 % not run: it installs the paclet and opens a notebook
 \begin{code}
 PacletInstall["https://github.com/n4sd4q/FunctionalDiagrams/" <>
@@ -370,6 +371,23 @@ Hubbard--Stratonovich field & auxiliary field\\
 $\mathcal F[\Sigma]$, Potthoff's functional & universal functional; $\Omega[\Sigma]$, the self-energy functional\\
 Migdal's self-energy & Migdal--Eliashberg approximation; for disorder, the SCBA (self-consistent Born approximation)
 \end{xltabular}\par}
+
+\bigskip
+\figuresum[\diagramgap\inputfigure{luttinger_ward_2}]{\Phi[G]}{luttinger_ward_1}
+\figuresum[\diagramgap\inputfigure{self_energy_2}]{\Sigma[G](x,y)}{self_energy_1}
+\figuresum[\diagramgap\inputfigure{irreducible_vertex_2}]{\Gamma^0}{irreducible_vertex_1}
+{\small The Luttinger--Ward functional $\Phi[G]$ of the electron gas, the self-energy $\Sigma=\delta\Phi/\delta G$ and the
+irreducible vertex $\Gamma^0=\delta\Sigma/\delta G$, to second order; the lines with an arrow are the full propagator $G$, the
+wavy ones stand for $-V$, minus the interaction. They are obtained in section~\ref{sec:twopi} (\ref{sec:lw} and~\ref{sec:vertex}), to third
+order, by three lines:\par}
+% not run: the lines of section 9
+\begin{code}
+luttingerWard = LuttingerWardFunctional[FreeFermionGeneratingFunctional,
+    CoulombVertex, 3, BareGreenFunction -> DressedGreenFunction]
+selfEnergy = FunctionalDerivative[luttingerWard, DressedGreenFunction[y, x]]
+irreducibleVertex = FunctionalDerivative[luttingerWard,
+    DressedGreenFunction[x4, x3], DressedGreenFunction[x2, x1]]
+\end{code}
 
 \clearpage
 \partheading{I}{Many-body theory}
@@ -1260,7 +1278,9 @@ Laurent coefficients computed by differentiation. After each sum the statistical
 still to be summed by periodicity, $n_F(E+i\nu_m)=n_F(E)$ and $n_F(E+i\omega_n)=-n_B(E)$, so that the next summand is
 again rational. When no line fixes the convergence factor the symmetric sum is taken, with a message; the momentum sums
 are left as they are. Rules say what the lines are: $G_0$ for the fermion lines and $v_q$ for the instantaneous
-interaction (section~\ref{sec:wick}). For
+interaction (section~\ref{sec:wick}). A real boson, such as a phonon, is \pkg{"Boson"} (section~\ref{sec:phonons}), a
+directed one, such as a magnon or a pair, \pkg{"ComplexBoson"}, and the correlator of a static disorder, whose line carries
+a momentum and no frequency, \pkg{"Static"} (section~\ref{sec:disorder}). For
 electrons of spin $\frac12$ the option \pkg{"SpinDegeneracy" -> 2} gives each closed fermion loop the factor 2 of the sum
 over spin.
 \begin{code}
@@ -2005,31 +2025,8 @@ is not declared as a source --- and through the traces, $\delta\,{\rm Tr}\ln A={
 The derivative is $\Sigma[G]+G^{-1}-G_0^{-1}$, which vanishes on the Dyson equation: the self-energy is
 $\Sigma(x,y)=\delta\Phi/\delta G(y,x)$ for fermions and $\Sigma=-2\,\delta\Gamma_2/\delta G$ for real bosons, a functional of the
 full propagator made of skeleton diagrams only. Differentiating with respect to $G$, which the package treats as a source,
-opens one line of a diagram in all possible ways (section~\ref{sec:engine}). At the solution $\Gamma$ is $-\log Z$, the grand
-potential over $T$. Written out at the perturbative $G=(G_0^{-1}-\Sigma)^{-1}$, the logarithm is a series of rings and the trace
-term a series of self-energy insertions, which cancel the reducible vacuum diagrams of $\Phi$:
-\figuresum{-{\rm Tr}\ln\bigl(-(G_0^{-1}-\Sigma)\bigr)+{\rm Tr}\ln(-G_0^{-1})}{ea_rings}
-\figuresum{-{\rm Tr}\bigl(G_0^{-1}(G_0^{-1}-\Sigma)^{-1}-1\bigr)}{ea_trace_series}
-\figuresum{\tfrac12{\rm Tr}\ln(D_0^{-1}-\Sigma)-\tfrac12{\rm Tr}\ln D_0^{-1}}{ea_rings_phi4}
-\figuresum{\tfrac12{\rm Tr}\bigl(D_0^{-1}(D_0^{-1}-\Sigma)^{-1}-1\bigr)}{ea_trace_series_phi4}
-For $\phi^4$ theory, $\Gamma_2[G]$ and its self-energy to third order, $\Sigma=-2\,\delta\Gamma_2/\delta G$; \pkg{SelfEnergy}
-is a shortcut for this derivative:
-\begin{code}
-gamma2 = LuttingerWardFunctional[FreeBosonGeneratingFunctional, Phi4Vertex, 3,
-    FreePropagator -> DressedPropagator]
--2 FunctionalDerivative[gamma2, DressedPropagator[a, b]]
-(* the same: SelfEnergy[gamma2, DressedPropagator, {a, b}, "Statistics" -> "Boson"] *)
-\end{code}
-\begin{ordersum}{\Gamma_2[G]}
-\orderrow{\lambda}{phi4_gamma2_1}
-\orderrow{\lambda^2}{phi4_gamma2_2}
-\orderrow{\lambda^3}{phi4_gamma2_3}
-\end{ordersum}
-\begin{ordersum}{\Sigma[G](a,b)}
-\orderrow{\lambda}{phi4_self_energy_g_1}
-\orderrow{\lambda^2}{phi4_self_energy_g_2}
-\orderrow{\lambda^3}{phi4_self_energy_g_3}
-\end{ordersum}
+opens one line of a diagram in all possible ways (section~\ref{sec:engine}).
+
 For the electron gas, $\Phi[G]$ and $\Sigma(x,y)=\delta\Phi/\delta G(y,x)$; every line in these pictures, and in those of
 the vertices below, is a dressed propagator:
 \begin{code}
@@ -2049,40 +2046,12 @@ selfEnergy = FunctionalDerivative[luttingerWard, DressedGreenFunction[y, x]]
 \end{ordersum}
 \begin{result}
 \begin{tabular}{@{}l@{\quad}l@{}}
-$\delta\Gamma/\delta G=\Sigma[G]+G^{-1}-G_0^{-1}$ (to $V^3$; for $\phi^4$ $-\frac12$ of it, to $\lambda^3$) & \val{CheckEAStationarity}\\
-$\Gamma[G]$ at the perturbative $G$: $-\log Z_0-{}$(connected vacuum diagrams) & \val{CheckEAValue}\\
-\pkg{SelfEnergy} minus the derivatives of $\Phi[G]$, $\Gamma_2[G]$, $\Gamma_2[G,D_\sigma]$ (\S\ref{sec:hs}) & \val{CheckEADPhiDG}\\
-$\int V\,\delta\Phi^{(m)}/\delta V=m\,\Phi^{(m)}$ and $\int G\,\delta\Phi^{(m)}/\delta G=2m\,\Phi^{(m)}$, $m=1,2,3$ & \val{CheckEAHomogeneity}\\
-$\Sigma[G]$ minus the skeletons of the perturbative $\Sigma$ (section~\ref{sec:dyson}), $D_0\to G$ & \val{CheckPhi4SigmaSkeletonPart}\\
-the same for the electron gas, $G_0\to G$ & \val{CheckSigmaSkeletonPartOfThePerturbativeSigma}\\
+$\delta\Gamma/\delta G=\Sigma[G]+G^{-1}-G_0^{-1}$, to $V^3$ & \val{CheckEAStationarity1}\\
+\pkg{SelfEnergy} minus the derivative of $\Phi[G]$ & \val{CheckEADPhiDG1}\\
+$\Sigma[G]$ minus the skeletons of the perturbative $\Sigma$ (section~\ref{sec:dyson}), $G_0\to G$ & \val{CheckSigmaSkeletonPartOfThePerturbativeSigma}\\
 $\int_{x,y}\Sigma^{(m)}(x,y)\,G(y,x)=2m\,\Phi^{(m)}$, $m=1,2,3$ ($\Phi^{(m)}$ has $2m$ lines) & \val{CheckTrSigmaG2mPhi}
 \end{tabular}
 \end{result}
-The derivative with respect to the interaction opens an interaction line: $\delta\Phi/\delta V(x,y)$ is $-\frac12$ times the
-skeleton density correlation $\langle\rho(x)\rho(y)\rangle_c$ without its reducible part, the two ends of the line becoming
-density points:
-\begin{ordersum}{\frac{\delta\Phi}{\delta V(x,y)}}
-\orderrow{V^0}{ea_dphi_dv_0}
-\orderrow{V}{ea_dphi_dv_1}
-\end{ordersum}
-
-\paragraph{The grand potential}\label{sec:grandpotential} At its stationary point $\Gamma$ is $-\log Z$, and per unit of $\beta$
-times the volume $\mathcal V$ it is the grand potential $\Omega/\mathcal V$. \pkg{EvaluateMatsubara} (section~\ref{sec:matsubara}) evaluates its
-traces too, with the dressed line given an energy like a free one (\pkg{DressedGreenFunction -> \{"Fermion", xi\}} added to the
-rules). The logarithms are summed with the ordering of the operators at equal times (paragraph \emph{Three orderings}): for the free electron gas, with $e^{i\omega_n0^+}$ (normal order), $e^{-i\omega_n0^+}$ (marked $(-)$) and the
-symmetric sum (marked sym),
-\begin{gather*}
-\frac{\Omega_0}{\mathcal V}=\formula{ea_omega_free_1},\\
-\frac{\Omega_0^{(-)}}{\mathcal V}=\formula{ea_omega_free_2},\qquad \frac{\Omega_0^{\rm sym}}{\mathcal V}=\formula{ea_omega_free_3},
-\end{gather*}
-and $-T\ln(1-n_F(\xi))=T\ln(1+e^{-\xi/T})$; for free bosons, $\langle\phi\phi\rangle_0=1/(\omega_k^2+\nu_n^2)$, with the
-zero-point energy and every ordering, $\Omega_0/\mathcal V=\formula{ea_omega_free_bosons}$. The Hartree--Fock approximation (the first
-order of $\Phi$, at $G(k,i\omega)=1/(i\omega-\epsilon_k)$) and the Hartree approximation of $\phi^4$ theory
-($G(k,i\nu)=1/(M_k^2+\nu^2)$):
-\begin{gather*}
-\frac{\Omega_{\rm HF}}{\mathcal V}=\formulasplit{ea_omega_hf}\\
-\frac{\Omega_{\rm H}}{\mathcal V}=\formulasplit{ea_omega_hartree}
-\end{gather*}
 
 \subsection{The irreducible vertex and the Ward identity}\label{sec:vertex}
 
@@ -2149,7 +2118,32 @@ invariance of $\Phi$ under translations in space and time, makes every $\Phi$-de
 $\Gamma^0$ obtained from a truncated $\Phi$, in field theory a truncation of the 2PI effective action --- conserving~\cite{BaymKadanoff1961,Baym1962,KadanoffBaym}, and the identity is the
 Ward--Takahashi identity of these approximations~\cite{Ward1950,Takahashi1957}.
 
-\paragraph{Bosons} For real bosons $\Gamma^0_{ab;cd}=-2\,\delta\Sigma_{ab}/\delta G_{cd}$ is irreducible in the channel
+\paragraph{Bosons} For $\phi^4$ theory, $\Gamma_2[G]$ and its self-energy to third order, $\Sigma=-2\,\delta\Gamma_2/\delta G$; \pkg{SelfEnergy}
+is a shortcut for this derivative:
+\begin{code}
+gamma2 = LuttingerWardFunctional[FreeBosonGeneratingFunctional, Phi4Vertex, 3,
+    FreePropagator -> DressedPropagator]
+-2 FunctionalDerivative[gamma2, DressedPropagator[a, b]]
+(* the same: SelfEnergy[gamma2, DressedPropagator, {a, b}, "Statistics" -> "Boson"] *)
+\end{code}
+\begin{ordersum}{\Gamma_2[G]}
+\orderrow{\lambda}{phi4_gamma2_1}
+\orderrow{\lambda^2}{phi4_gamma2_2}
+\orderrow{\lambda^3}{phi4_gamma2_3}
+\end{ordersum}
+\begin{ordersum}{\Sigma[G](a,b)}
+\orderrow{\lambda}{phi4_self_energy_g_1}
+\orderrow{\lambda^2}{phi4_self_energy_g_2}
+\orderrow{\lambda^3}{phi4_self_energy_g_3}
+\end{ordersum}
+\begin{result}
+\begin{tabular}{@{}l@{\quad}l@{}}
+$\delta\Gamma/\delta G=-\frac12\bigl(\Sigma[G]+G^{-1}-D_0^{-1}\bigr)$, to $\lambda^3$ & \val{CheckEAStationarity2}\\
+\pkg{SelfEnergy} minus the derivatives of $\Gamma_2[G]$ and of $\Gamma_2[G,D_\sigma]$ (\S\ref{sec:hs}) & \val{CheckEADPhiDG2}, \val{CheckEADPhiDG3}\\
+$\Sigma[G]$ minus the skeletons of the perturbative $\Sigma$ (section~\ref{sec:dyson}), $D_0\to G$ & \val{CheckPhi4SigmaSkeletonPart}
+\end{tabular}
+\end{result}
+For real bosons $\Gamma^0_{ab;cd}=-2\,\delta\Sigma_{ab}/\delta G_{cd}$ is irreducible in the channel
 $s$ $(ab|cd)$. In $\phi^4$ theory, to third order, the bubbles of the channels $t$ and $u$ and their corrections:
 \begin{code}
 4 FunctionalDerivative[gamma2, DressedPropagator[a, b], DressedPropagator[c, d]]
@@ -2166,6 +2160,46 @@ symmetries $\Gamma^0_{ab;cd}=\Gamma^0_{ba;cd}=\Gamma^0_{cd;ab}$, homogeneity $\i
 \Sigma^{(m)}_{ab}$, $m=1,2,3$, $\Gamma^{(4)}-R_s-\Gamma^0$ (section~\ref{sec:parquet}) and the Bethe--Salpeter
 equation of the channel $s$ (section~\ref{sec:twoparticle}): \val{CheckPhi4Gamma0}
 \end{result}
+
+\paragraph{The value at the solution} At the solution $\Gamma$ is $-\log Z$, the grand
+potential over $T$. Written out at the perturbative $G=(G_0^{-1}-\Sigma)^{-1}$, the logarithm is a series of rings and the trace
+term a series of self-energy insertions, which cancel the reducible vacuum diagrams of $\Phi$:
+\figuresum{-{\rm Tr}\ln\bigl(-(G_0^{-1}-\Sigma)\bigr)+{\rm Tr}\ln(-G_0^{-1})}{ea_rings}
+\figuresum{-{\rm Tr}\bigl(G_0^{-1}(G_0^{-1}-\Sigma)^{-1}-1\bigr)}{ea_trace_series}
+\figuresum{\tfrac12{\rm Tr}\ln(D_0^{-1}-\Sigma)-\tfrac12{\rm Tr}\ln D_0^{-1}}{ea_rings_phi4}
+\figuresum{\tfrac12{\rm Tr}\bigl(D_0^{-1}(D_0^{-1}-\Sigma)^{-1}-1\bigr)}{ea_trace_series_phi4}
+\begin{result}
+$\Gamma[G]$ at the perturbative $G$ gives $-\log Z_0-{}$(connected vacuum diagrams): \val{CheckEAValue}
+\end{result}
+
+\paragraph{The derivative with respect to the interaction} It opens an interaction line: $\delta\Phi/\delta V(x,y)$ is $-\frac12$ times the
+skeleton density correlation $\langle\rho(x)\rho(y)\rangle_c$ without its reducible part, the two ends of the line becoming
+density points:
+\begin{ordersum}{\frac{\delta\Phi}{\delta V(x,y)}}
+\orderrow{V^0}{ea_dphi_dv_0}
+\orderrow{V}{ea_dphi_dv_1}
+\end{ordersum}
+\begin{result}
+$\int V\,\delta\Phi^{(m)}/\delta V=m\,\Phi^{(m)}$ and $\int G\,\delta\Phi^{(m)}/\delta G=2m\,\Phi^{(m)}$, $m=1,2,3$: \val{CheckEAHomogeneity}
+\end{result}
+
+\paragraph{The grand potential}\label{sec:grandpotential} Per unit of $\beta$ times the volume
+$\mathcal V$, the value of $\Gamma$ at its stationary point is the grand potential $\Omega/\mathcal V$. \pkg{EvaluateMatsubara} (section~\ref{sec:matsubara}) evaluates its
+traces too, with the dressed line given an energy like a free one (\pkg{DressedGreenFunction -> \{"Fermion", xi\}} added to the
+rules). The logarithms are summed with the ordering of the operators at equal times (paragraph \emph{Three orderings}): for the free electron gas, with $e^{i\omega_n0^+}$ (normal order), $e^{-i\omega_n0^+}$ (marked $(-)$) and the
+symmetric sum (marked sym),
+\begin{gather*}
+\frac{\Omega_0}{\mathcal V}=\formula{ea_omega_free_1},\\
+\frac{\Omega_0^{(-)}}{\mathcal V}=\formula{ea_omega_free_2},\qquad \frac{\Omega_0^{\rm sym}}{\mathcal V}=\formula{ea_omega_free_3},
+\end{gather*}
+and $-T\ln(1-n_F(\xi))=T\ln(1+e^{-\xi/T})$; for free bosons, $\langle\phi\phi\rangle_0=1/(\omega_k^2+\nu_n^2)$, with the
+zero-point energy and every ordering, $\Omega_0/\mathcal V=\formula{ea_omega_free_bosons}$. The Hartree--Fock approximation (the first
+order of $\Phi$, at $G(k,i\omega)=1/(i\omega-\epsilon_k)$) and the Hartree approximation of $\phi^4$ theory
+($G(k,i\nu)=1/(M_k^2+\nu^2)$):
+\begin{gather*}
+\frac{\Omega_{\rm HF}}{\mathcal V}=\formulasplit{ea_omega_hf}\\
+\frac{\Omega_{\rm H}}{\mathcal V}=\formulasplit{ea_omega_hartree}
+\end{gather*}
 
 \subsection{The derivatives with respect to the means}\label{sec:meanderivatives}
 
@@ -3294,8 +3328,21 @@ is of order $\sqrt{m/M}$ (electron and ion masses). The first diagram alone, a $
 accurate even at strong coupling --- the Migdal--Eliashberg theory of metals and conventional
 superconductors~\cite{Migdal1958,Eliashberg1960,Mahan}.
 
+The irreducible vertex at fixed phonon line, $\Gamma^0=\delta\Sigma/\delta G|_D$, is one derivative more:
+\begin{code}
+DiagramPlot[FunctionalDerivative[phiGD, DressedGreenFunction[x4, x3],
+    DressedGreenFunction[x2, x1]], {x1, x2, x3, x4}, "Couplings" -> {g}]
+\end{code}
+\begin{ordersum}{\Gamma^0[G,D]}
+\orderrow{g^2}{gamma0_gd_2}
+\orderrow{g^4}{gamma0_gd_4}
+\end{ordersum}
+It is the kernel of the ladder: a phonon exchanged between the particle and the hole, and at order $g^4$ two crossed ones
+and the corrections to the two vertices. It leaves out the response of the mean field $\langle\varphi\rangle$, whose single
+phonon line builds the chains of bubbles, and that of $D$, in which two phonons are exchanged.
+
 \paragraph{The Migdal self-energy} The perturbative self-energy, the part of $G$ that stays connected when any one electron
-line is cut, amputated, is at order $g^2$ the first derivative above with bare lines, and the tadpole, the phonon at zero
+line is cut, amputated, is at order $g^2$ the self-energy $\delta\Phi/\delta G$ above, with bare lines, and the tadpole, the phonon at zero
 momentum attached to the density: the mean field $\langle\varphi\rangle$, which is one-particle reducible in the phonon line
 and not part of $\Phi$, like the Hartree term in section~\ref{sec:hs}. The
 frequency sums of section~\ref{sec:matsubara} evaluate it, with each boson line given as a rational function of
@@ -3370,7 +3417,25 @@ disorderGreen = DropClosedLoops[-PerturbativeCorrelationFunction[
 The self-energy $\Sigma_{\rm dis}$ contains the Born diagram and, at order $\Delta_{\rm imp}^2$, the rainbow and the crossed diagram. The Born
 diagram, $\Sigma^{(1)}_{\rm dis}(x,y)=\Delta_{\rm imp}(x,y)\,G_0(x,y)$, gives the electrons a finite lifetime: at the Fermi level
 $\operatorname{Im}\Sigma^R=-1/2\tau$, with the elastic scattering rate of Fermi's golden rule, $1/\tau=2\pi\nu\,n_iu_0^2$
-($\nu$ the density of states per spin), and $\ell=v_F\tau$ is the mean free path.
+($\nu$ the density of states per spin), and $\ell=v_F\tau$ is the mean free path. \pkg{EvaluateMatsubara} takes the impurity
+line as \pkg{\{"Static", w\}}, with $w_q$ the Fourier transform of the correlator, here the constant $n_iu_0^2$:
+\begin{code}
+disorderRules = {BareGreenFunction -> {"Fermion", xi},
+    DisorderCorrelator -> {"Static", ni u0^2 &}};
+born = EvaluateMatsubara[AmputateExternalLegs[OrderPart[disorderGreen,
+    DisorderCorrelator, 1], {x, y}, {BareGreenFunction}], twoPoint, disorderRules,
+    "LoopMomenta" -> {p}]
+RetardedImaginaryPart[AnalyticContinuation[born, w -> omega], omega]
+\end{code}
+\begin{outputbox}
+\vspace{-6pt}
+\begin{gather*}
+\Sigma^{(1)}_{\rm dis}(k,i\omega_n)=\formula{disorder_born},\qquad
+\operatorname{Im}\Sigma^{(1)R}_{\rm dis}(k,\omega)=\formula{disorder_born_imaginary}
+\end{gather*}
+\end{outputbox}
+There is no frequency sum, since the scattering is elastic, and the sum over $p$ of the delta function is the density of
+states $\nu$: $\operatorname{Im}\Sigma^R=-\pi\nu\,n_iu_0^2=-1/2\tau$.
 
 \paragraph{The functional of the averaged propagator} As for the interaction, self-consistent approximations come from a
 functional of the averaged propagator $\overline G$: $\Phi[\overline G]$, minus the vacuum diagrams two-particle irreducible
@@ -3382,8 +3447,8 @@ DeclareSymmetric[FullDisorderCorrelator];
 phiDisorder = LuttingerWardFunctional[FreeDisorderGeneratingFunctional, ImpurityVertex,
     4, {BareGreenFunction -> DressedGreenFunction, DisorderCorrelator ->
     FullDisorderCorrelator}] /. FullDisorderCorrelator -> DisorderCorrelator
-DropClosedLoops[FunctionalDerivative[phiDisorder, DressedGreenFunction[y, x]],
-    {DressedGreenFunction}]
+sigmaDisorder = DropClosedLoops[FunctionalDerivative[phiDisorder,
+    DressedGreenFunction[y, x]], {DressedGreenFunction}]
 \end{code}
 \begin{ordersum}{\Phi[\overline G]}
 \orderrow{\Delta_{\rm imp}}{disorder_phi_1}
@@ -3395,12 +3460,27 @@ DropClosedLoops[FunctionalDerivative[phiDisorder, DressedGreenFunction[y, x]],
 \end{ordersum}
 The first diagram of $\Phi$ gives the self-consistent Born approximation (SCBA), the Born diagram with the averaged
 propagator, which keeps all the rainbows (the non-crossing diagrams): a $\Phi$-derivable, hence conserving,
-approximation. The second adds the crossed diagram, smaller by a factor $1/k_F\ell$ (the Fermi wavelength over the mean
+approximation. The second adds the crossed diagram, smaller than the first by a factor $1/k_F\ell$ (the Fermi wavelength over the mean
 free path, small in a weakly disordered metal)~\cite{AbrikosovGorkovDzyaloshinski,AltlandSimons}. In the conductivity, a
 two-particle function, the sum of the maximally crossed diagrams, the Cooperon, is instead singular at small total
 momentum: the interference of an electron path with its time reverse lowers the conductivity (weak
 localization)~\cite{AltlandSimons,BruusFlensberg}; the same generating functional gives them.
 
+The irreducible vertex is the derivative of $\Sigma$ at fixed impurity line, $\Gamma^0=\delta\Sigma/\delta\overline G$:
+\begin{code}
+DiagramPlot[FunctionalDerivative[sigmaDisorder /. {x -> x1, y -> x2},
+    DressedGreenFunction[x4, x3]], {x1, x2, x3, x4}]
+\end{code}
+\begin{ordersum}{\Gamma^0[\overline G]}
+\orderrow{\Delta_{\rm imp}}{disorder_gamma0_1}
+\orderrow{\Delta_{\rm imp}^2}{disorder_gamma0_2}
+\end{ordersum}
+It is the kernel of the ladder for the average of the product of two Green functions of the same sample; the ladder of its first
+diagram is the diffuson~\cite{AltlandSimons}. The closed loops are dropped from $\Sigma$, before the derivative: from
+$\Delta_{\rm imp}^3$ on $\Phi$ has diagrams with two fermion loops, and a second derivative that opens both leaves no closed
+loop to be recognized, although these diagrams come from $Z[u]$.
+
+\Needspace{5cm}
 \paragraph{The check} The perturbative self-energy, cut out of the diagrams of $\overline G$ above, is
 \begin{ordersum}{\Sigma_{\rm dis}(x,y)}
 \orderrow{\Delta_{\rm imp}}{disorder_self_energy_1}
@@ -4177,6 +4257,7 @@ kernel declared with \pkg{DeclareLocalVertex} is drawn as one point, a vertex of
 \inputfigure{line_styles}
 \end{center}
 
+\Needspace{7cm}
 \paragraph{Options} \pkg{DiagramPlot}, \pkg{DrawDiagram} and \pkg{DiagramToTikZ} take the same options:
 \begin{center}
 \small
@@ -4380,7 +4461,11 @@ EpsilonExpand, PolePart, FeynmanParameterIntegral, FeynmanParameter & Laurent ex
   Feynman parameters\\
 InfraredRearrangedIntegral, MassInsertion & counterterms by infrared rearrangement; $-\partial/\partial m^2$\\
 BetaFunctionFromZ, AnomalousDimensionFromZ & $\beta$ and anomalous dimensions from the $Z$ factors\\
-\midrule
+\bottomrule
+\end{tabularx}
+
+\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\ttfamily\small}p{0.47\textwidth} >{\raggedright\arraybackslash}X@{}}
+\toprule
 \multicolumn{2}{@{}l}{\itshape QED at one loop}\\
 GammaMatrix, SlashedMomentum, DiracProduct, DiracTrace, SpinorChain & $\gamma^\mu$, $\slashed{p}$, products, traces,
   $\bar u(p_2)\cdots u(p_1)$\\
@@ -4399,6 +4484,38 @@ DiagramToTikZ & TikZ code for \LaTeX{} documents\\
 ExpressionToLaTeX & formulas for \LaTeX{} documents\\
 \bottomrule
 \end{tabularx}
+
+\paragraph{The names used in the code}\phantomsection\label{sec:codenames} The code of this document is one session. To begin from
+section~\ref{sec:twopi}, run the declarations and the definitions of the names marked with a dot, in the sections given; the sections after it use the other
+names too.
+
+\medskip
+\noindent{\footnotesize\begin{tabularx}{\textwidth}{@{}c@{\hspace{0.5em}}>{\raggedright\arraybackslash\ttfamily}p{0.44\textwidth} >{\raggedright\arraybackslash}X l l@{}}
+\toprule
+& \normalfont\itshape name & \itshape what it is & \itshape in the text & \itshape section\\
+\midrule
+\textbullet & J, phi & source and field of $\phi^4$ theory & $J$, $\phi$ & \ref{sec:engine}\\
+\textbullet & eta, etabar, psi, psibar & sources and fields of the electrons & $\eta$, $\bar\eta$, $\psi$, $\bar\psi$ & \ref{sec:wick}\\
+\textbullet & FreeBosonGeneratingFunctional & free functional of $\phi^4$ theory & $Z_0[J]$ & \ref{sec:wick}\\
+\textbullet & FreeFermionGeneratingFunctional & free functional of the electrons & $Z_0[\eta,\bar\eta]$ & \ref{sec:wick}\\
+\textbullet & FreePropagator, BareGreenFunction & bare propagators & $D_0$, $G_0$ & \ref{sec:wick}\\
+\textbullet & Phi4Vertex, lambda & interaction of $\phi^4$ theory, its coupling & $S_{\rm int}$, $\lambda$ & \ref{sec:bubbles}\\
+\textbullet & CoulombVertex, InteractionPotential & interaction of the electron gas, its line & $S_{\rm int}$, $V$ & \ref{sec:bubbles}\\
+\textbullet & DressedPropagator, DressedGreenFunction & full propagators & $G$ & \ref{sec:fourpoint}\\
+\midrule
+& phi4Propagator, greenFunction & propagators to third order & $G$ & \ref{sec:bubbles}\\
+& phi4SelfEnergy, selfEnergyPerturbative & self-energies, with bare lines & $\Sigma$ & \ref{sec:dyson}\\
+& gasRules, xi, v & rules for the lines of the electron gas & $\xi_k$, $v_q$ & \ref{sec:matsubara}\\
+& twoPoint, w, nu & external momentum and frequencies & $k$, $\omega_n$, $\nu_m$ & \ref{sec:matsubara}\\
+& phiMean, MeanPsi, MeanPsibar & mean fields & $\bar\phi$, $\Psi$, $\bar\Psi$ & \ref{sec:onepi}\\
+& vertexPhi4, fullVertex & full four-point vertices & $\Gamma^{(4)}$, $F$ & \ref{sec:fourpoint}\\
+& gamma2, luttingerWard & Luttinger--Ward functionals & $\Gamma_2[G]$, $\Phi[G]$ & \ref{sec:vertex}, \ref{sec:lw}\\
+& selfEnergy, irreducibleVertex & their derivatives, for the electron gas & $\Sigma[G]$, $\Gamma^0$ & \ref{sec:lw}, \ref{sec:vertex}\\
+& PhononPropagator, DressedPhononPropagator & bare and full phonon lines & $D_0$, $D$ & \ref{sec:phonons}\\
+& phononRules, Om & rules with the phonon line & $\Omega_q$ & \ref{sec:phonons}\\
+& DisorderCorrelator, disorderRules & impurity line, rules with it & $\Delta_{\rm imp}$ & \ref{sec:disorder}\\
+\bottomrule
+\end{tabularx}\par}
 
 \normalsize
 

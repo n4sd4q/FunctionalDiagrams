@@ -640,6 +640,9 @@ phiGD = timed["Phi[G,D]", LuttingerWardFunctional[FreeElectronPhononGeneratingFu
 sigmaGD = SimplifyDiagrams[FunctionalDerivative[phiGD, DressedGreenFunction[y, x]]];
 writeOrders["phi_gd", phiGD, {}, g, {2, 4}, "Couplings" -> {g}];
 writeOrders["sigma_gd", sigmaGD, {x, y}, g, {2, 4}, "Couplings" -> {g}];
+(* the irreducible vertex at fixed phonon line, Gamma0 = dSigma/dG = d^2 Phi/dG(x4, x3) dG(x2, x1) *)
+writeOrders["gamma0_gd", SimplifyDiagrams[FunctionalDerivative[phiGD, DressedGreenFunction[x4, x3], DressedGreenFunction[x2, x1]]],
+  {x1, x2, x3, x4}, g, {2, 4}, "Couplings" -> {g}];
 writeValue["check Migdal from Phi", SimplifyDiagrams[phononSelfEnergy - (OrderPart[sigmaGD, g, 2] /. {DressedGreenFunction -> BareGreenFunction,
       DressedPhononPropagator -> PhononPropagator}) + g^2 DeltaFunction[x, y] IntegralOver[PhononPropagator[x, u] BareGreenFunction[u, u], {u}]]];
 phononRules = {BareGreenFunction -> {"Fermion", xi}, PhononPropagator -> {"Boson", Function[{q, z}, 2 Om[q]/(Om[q]^2 - z^2)]}};
@@ -660,6 +663,14 @@ FreeDisorderGeneratingFunctional = FreeFermionGeneratingFunctional Exp[1/2 Integ
 ImpurityVertex = IntegralOver[impurityPotential[z] psibar[z] ** psi[z], {z}];
 disorderGreen = DropClosedLoops[-PerturbativeCorrelationFunction[FreeDisorderGeneratingFunctional, {psi[x], psibar[y]}, ImpurityVertex, 4], {BareGreenFunction}];
 writeOrders["disorder_green", disorderGreen, {x, y}, DisorderCorrelator, {0, 1, 2}];
+(* the Born diagram: the impurity line of short-range impurities carries a momentum, no frequency and the constant ni u0^2 *)
+disorderRules = {BareGreenFunction -> {"Fermion", xi}, DisorderCorrelator -> {"Static", ni u0^2 &}};
+disorderBorn = EvaluateMatsubara[AmputateExternalLegs[OrderPart[disorderGreen, DisorderCorrelator, 1], {x, y}, {BareGreenFunction}], twoPoint,
+   disorderRules, "LoopMomenta" -> {p}];
+disorderNames = {w -> "\\omega_n", ni -> "n_i", u0 -> "u_0"};
+writeFormula["disorder_born", disorderBorn, "Names" -> disorderNames, "Subscripts" -> {xi}];
+writeFormula["disorder_born_imaginary", RetardedImaginaryPart[AnalyticContinuation[disorderBorn, w -> omega], omega], "Names" -> disorderNames,
+  "Subscripts" -> {xi}];
 disorderSelfEnergy = AmputateExternalLegs[ParticleIrreducibleDiagrams[disorderGreen, 1, {x, y}, {BareGreenFunction}], {x, y}, {BareGreenFunction}];
 writeOrders["disorder_self_energy", disorderSelfEnergy, {x, y}, DisorderCorrelator, {1, 2}];
 (* the functional of the averaged propagator: 2PI in the fermion and in the impurity lines; the impurity line is not dressed
@@ -672,6 +683,10 @@ phiDisorder = timed["Phi disorder", LuttingerWardFunctional[FreeDisorderGenerati
 sigmaDisorder = DropClosedLoops[SimplifyDiagrams[FunctionalDerivative[phiDisorder, DressedGreenFunction[y, x]]], {DressedGreenFunction}];
 writeOrders["disorder_phi", phiDisorder, {}, DisorderCorrelator, {1, 2}];
 writeOrders["disorder_sigma_g", sigmaDisorder, {x, y}, DisorderCorrelator, {1, 2}];
+(* the irreducible vertex at fixed impurity line, the derivative of Sigma after its closed loops are dropped: at Delta^3 Phi has
+   diagrams with two loops, whose second derivative may open both and pass DropClosedLoops *)
+writeOrders["disorder_gamma0", SimplifyDiagrams[FunctionalDerivative[sigmaDisorder /. {x -> x1, y -> x2}, DressedGreenFunction[x4, x3]]],
+  {x1, x2, x3, x4}, DisorderCorrelator, {1, 2}];
 (* the check by cutting: Sigma[G] at G = G0 + G0 Sigma_Born G0 (the rainbow) gives Sigma_dis to Delta^2 *)
 disorderBornG[a_, b_] := BareGreenFunction[a, b] + IntegralOver[BareGreenFunction[a, u] DisorderCorrelator[u, v] BareGreenFunction[u, v] *
     BareGreenFunction[v, b], {u, v}];
