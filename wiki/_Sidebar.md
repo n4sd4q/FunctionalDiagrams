@@ -13,6 +13,8 @@
 - [Exact equations](Exact-Equations)
 - [Particle–particle diagrams](Particle-Particle-Diagrams)
 - [Evaluating diagrams](Evaluating-Diagrams)
+- [Disorder](Disorder)
+- [Other theories](Other-Theories)
 - [Pictures in LaTeX](Pictures-in-LaTeX)
 - [Working in scripts](Working-in-Scripts)
 

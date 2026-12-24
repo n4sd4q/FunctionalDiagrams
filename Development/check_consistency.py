@@ -170,7 +170,7 @@ if os.path.isdir(wiki):
     # the symbols of the package's code (outside its strings and comments) are the built-in ones it uses; these few
     # are used only on the pages (the last ones as names not to give to a propagator)
     known = set(public) | set(code_symbols(package)) | {
-        'Integrate', 'FunctionalDiagrams', 'Needs', 'Get', 'Put', 'Export', 'Print', 'ToString', 'AbsoluteTiming', 'SetOptions',
+        'Integrate', 'Moment', 'PoissonDistribution', 'FunctionalDiagrams', 'Needs', 'Get', 'Put', 'Export', 'Print', 'ToString', 'AbsoluteTiming', 'SetOptions',
         'Options', 'SystemOpen', 'NotebookOpen', 'FindFile', 'PacletInstall', 'PacletFind', 'PacletObject', 'PacletUninstall',
         'PacletDirectoryLoad', '$UserBaseDirectory', '$Version', 'Times', 'LightDarkSwitched', 'Remove',
         'C', 'D', 'E', 'I', 'K', 'N', 'O', 'Beta', 'Gamma', 'GreenFunction'}

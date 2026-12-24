@@ -18,6 +18,8 @@ function.
   - [Exact equations](Exact-Equations): drawing an equation with blobs and checking it order by order
   - [Particle–particle diagrams](Particle-Particle-Diagrams): channels, and the order of the external points
   - [Evaluating diagrams](Evaluating-Diagrams): Matsubara sums and dimensional regularization
+  - [Disorder](Disorder): electrons in a random potential: the averaged Green function, the scattering rate, diffuson and Cooperon, strong impurities
+  - [Other theories](Other-Theories): a table of problems with their fields and lines; the condensed Bose gas, magnons, anharmonic phonons, flow equations
   - [Pictures in LaTeX](Pictures-in-LaTeX): TikZ code for a paper, and formulas
   - [Working in scripts](Working-in-Scripts): running the package without a notebook
 - Reference

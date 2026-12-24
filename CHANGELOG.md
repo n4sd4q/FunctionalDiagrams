@@ -9,6 +9,13 @@ The versions are MAJOR.MINOR.PATCH (semantic versioning), read for this package 
 
 Changes to the documents alone need no release; they are listed under the next version.
 
+## Unreleased
+
+### Documents
+
+- Two new guides: *Disorder* (the averaged Green function, the scattering rate, the self-consistent Born approximation, diffuson and Cooperon, strong impurities) and *Other theories* (the
+  condensed Bose gas, magnons, anharmonic phonons, flow equations).
+
 ## 2.7.0 (2026-12-24)
 
 ### Fixed

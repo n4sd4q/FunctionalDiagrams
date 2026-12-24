@@ -66,7 +66,7 @@ problems: the guide on [Installation](https://github.com/n4sd4q/FunctionalDiagra
 | Document | Contents |
 |---|---|
 | [Guided tour](Examples.wl) | where to start: a notebook to run, in the paclet or [to download](https://n4sd4q.github.io/FunctionalDiagrams/Examples.nb) |
-| [Guides](https://n4sd4q.github.io/FunctionalDiagrams/guides/) | one subject each: declaring a theory, reading the weights, exact equations, evaluation, pictures, the conventions; a FAQ (also as a [wiki](https://github.com/n4sd4q/FunctionalDiagrams/wiki)) |
+| [Guides](https://n4sd4q.github.io/FunctionalDiagrams/guides/) | one subject each: declaring a theory, reading the weights, exact equations, evaluation, disorder, other theories (Bose gas, magnons, anharmonic phonons, flow equations), pictures, the conventions; a FAQ (also as a [wiki](https://github.com/n4sd4q/FunctionalDiagrams/wiki)) |
 | [Manual](https://n4sd4q.github.io/FunctionalDiagrams/Documentation/FunctionalDiagrams_Manual.pdf) (PDF) | every function, option and convention |
 | [Functions](https://n4sd4q.github.io/FunctionalDiagrams/guides/functions.html) | the list of the functions, by task, with a search; their [map](https://n4sd4q.github.io/FunctionalDiagrams/Documentation/function_map.html) by role in a calculation |
 | [Showcase](https://n4sd4q.github.io/FunctionalDiagrams/Showcase/FunctionalDiagrams_Showcase.pdf) (PDF) | many-body theory step by step, from Wick's theorem to the parquet and Hedin equations, with superconductivity, phonons and disorder; φ⁴ theory and QED in the second part |

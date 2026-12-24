@@ -34,7 +34,7 @@ EvaluateMatsubara[sigma, {y -> {k, I w}, x -> {-k, -I w}}, rules,
 ```
 
 The Fock term, and the Hartree term with the factor 2 of the spin of its closed loop: the frequency sums are done (by
-residues), the momentum integrals stay as `MomentumSum`. The density correlation function at zero order is the bubble:
+residues), the momentum integrals stay as `MomentumSum[f, {p}]`, the integral $\int d^dp/(2\pi)^d$ of $f$ (on a lattice, its average over the Brillouin zone). The density correlation function at zero order is the bubble:
 
 ```mathematica
 DeclareMatsubaraFrequency[nu, "Boson"];
