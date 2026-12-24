@@ -836,7 +836,7 @@ The derivatives of $\log Z$ at zero source are the connected functions (the cumu
 \exformula{cumulants}
 For an interacting theory, $W=\log Z$ is best expanded in the coupling before it is differentiated: every derivative of
 \pkg{Log[Z]} brings a power of $1/Z$ with all its orders, so that the four-point function of $\phi^4$ theory from $Z$ to
-$\lambda^2$ is slow this way. With $Z=Z_0(1+z)$, where \pkg{z = SimplifyDiagrams[(Z - Z0)/Z0]} is a polynomial
+$\lambda^2$ is slow to compute this way. With $Z=Z_0(1+z)$, where \pkg{z = SimplifyDiagrams[(Z - Z0)/Z0]} is a polynomial
 in the source (the division cancels the Gaussian factor),
 \pkg{W = Log[Z0] + Normal[Series[Log[1 + z], \{lambda, 0, n\}]]} is differentiated much faster (the guided
 tour, section~4); \fnref{ConnectedCorrelationFunction} gives the same functions directly.

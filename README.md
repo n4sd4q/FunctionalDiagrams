@@ -315,7 +315,7 @@ and factors. For the Matsubara sums of diagrams of high order there is algorithm
 ([AMI](https://arxiv.org/abs/1808.05188)), and for numbers the *GW*, DMFT, parquet and diagrammatic Monte Carlo codes.
 [DoFun](https://github.com/markusqh/DoFun) and [QMeS-Derivation](https://github.com/QMeS-toolbox/QMeS-Derivation) derive
 Dyson–Schwinger and functional renormalisation group equations, the first from an action, the second from a master equation, also by
-functional derivatives. Those are equations between full vertices; here the functional is expanded in diagrams, which can be
+functional derivatives. Those are equations for the full propagators and vertices; here the functional is expanded in diagrams, which can be
 differentiated again, from Φ to Σ to Γ⁰, and subtracted from one another, so that an equation is tested order by order. For the processes of particle physics [FeynArts](https://feynarts.de) and QGRAF
 ([Nogueira 1993](https://doi.org/10.1006/jcph.1993.1074)) generate the diagrams, and [FeynCalc](https://feyncalc.github.io) does their
 Dirac and colour algebra and reduces the loop integrals: this package does not go beyond one loop in QED, and leaves the colour

@@ -312,12 +312,12 @@ document.querySelectorAll('[data-copy]').forEach(function (button) {
   });
 });
 // the search: every section of the guides and every function is an entry of PAGES (search.js); an entry must have all the words.
-// A dash is a hyphen, and the British and the American spelling are the same
+// A dash is a hyphen, and the British and the American spelling of the words that occur here are the same
 (function () {
   var field = document.getElementById('query'), list = document.getElementById('results');
   if (!field || !window.PAGES) return;
   field.parentNode.hidden = false;
-  var fold = function (t) { return t.toLowerCase().replace(/[\u2010-\u2013]/g, '-').replace(/iz/g, 'is').replace(/colour/g, 'color'); };
+  var fold = function (t) { return t.toLowerCase().replace(/[\u2010-\u2013]/g, '-').replace(/\u2019/g, "'").replace(/iz/g, 'is').replace(/(col|neighb|behavi)our/g, '$1or'); };
   PAGES.forEach(function (e) { e.title = fold(e.t); e.words = fold(e.k); });
   function show() {
     var whole = fold(field.value.trim()), words = whole.split(/\s+/).filter(Boolean);
