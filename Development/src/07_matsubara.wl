@@ -311,7 +311,7 @@ matsubaraSum[f_, z_, statistics_, eta0_, caller_, name_, shown_List] := Block[{$
       (* a pole on the axis of the frequencies summed: i w_n (fermions), i nu_n (bosons); a pole at a frequency of the
          other statistics is an ordinary pole, n_F(i nu_m) = n_F(0) = 1/2, n_B(i w_n) = -n_F(0) = -1/2 *)
       Scan[With[{shift = matsubaraShift[#[[1]]]}, If[Expand[shift[[1]]] === 0 && shift[[2]] == If[statistics === "Fermion", 1, 0],
-          Message[MatsubaraSum::axis, If[caller === MatsubaraSum, z, I name], #[[1]] /. shown]]] &, poles];
+          If[TrueQ[$separateEnergies] && caller === EvaluateMatsubara, $poleOnAxis = True, Message[MatsubaraSum::axis, If[caller === MatsubaraSum, z, I name], #[[1]] /. shown]]]] &, poles];
       total += Total[laurentCoefficient[t, z, #, statisticalFunction[statistics][z], 1] & /@ poles];
       If[decay == -1, tail += Total[laurentCoefficient[t, z, #, 1, 1] & /@ poles]], {t, terms}];
      If[decay == -1 && eta === Automatic,
@@ -322,7 +322,8 @@ matsubaraSum[f_, z_, statistics_, eta0_, caller_, name_, shown_List] := Block[{$
 
 (* ---- routing of momenta and frequencies through a diagram ---- *)
 
-EvaluateMatsubara::rule = "`1` is not a line rule: use head -> {\"Fermion\", dispersion}, head -> {\"Instantaneous\", potential} or head -> {\"Boson\", Function[{q, z}, propagator]} (z = i nu).";
+EvaluateMatsubara::rule = "`1` is not a line rule: use head -> {\"Fermion\", dispersion}, head -> {\"Instantaneous\", potential}, head -> {\"Boson\", Function[{q, z}, propagator]} (z = i nu, a propagator even in z), head -> {\"ComplexBoson\", dispersion} or head -> {\"Static\", correlator}.";
+EvaluateMatsubara::even = "The propagator of the rule `1` is not even in z: a directed line, such as that of a complex boson or of a pair, has the rule {\"ComplexBoson\", dispersion} or {\"ComplexBoson\", Function[{q, z}, propagator]}.";
 EvaluateMatsubara::factor = "The factor `1` is neither a line of the rules, a delta function nor a constant.";
 EvaluateMatsubara::grassmann = "A term contains Grassmann-odd factors `1`: only diagrams with the sources set to zero are evaluated.";
 EvaluateMatsubara::conservation = "The external momenta and frequencies do not add up to zero on a connected part of a diagram (`1`).";
@@ -331,7 +332,9 @@ EvaluateMatsubara::frequency = "The external frequency `1` has no statistics: de
 lineRuleQ[r_, kinds_List] := MatchQ[r, (Rule | RuleDelayed)[_Symbol, {_String, _}]] && MemberQ[kinds, r[[2, 1]]];
 checkRuleKinds[rules_List, kinds_List, caller_Symbol] := With[{bad = Select[rules, ! lineRuleQ[#, kinds] &]},
    Scan[Message[MessageName[caller, "rule"], #] &, bad]; bad === {}];
-checkLineRules[rules_List] := checkRuleKinds[rules, {"Fermion", "Instantaneous", "Boson"}, EvaluateMatsubara];
+checkLineRules[rules_List] := checkRuleKinds[rules, {"Fermion", "Instantaneous", "Boson", "ComplexBoson", "Static"}, EvaluateMatsubara] &&
+   With[{bad = Select[rules, #[[2, 1]] === "Boson" && ! evenPropagatorQ[#[[2, 2]]] &]}, Scan[Message[EvaluateMatsubara::even, #] &, bad]; bad === {}];
+evenPropagatorQ[f_] := Module[{q, z}, With[{g = f[q, z]}, FreeQ[g, z] || thermalZeroQ[Together[g - (g /. z -> -z)]]]];
 checkExternalFrequencies[externals_List] := With[{bad = Select[Union[Cases[Table[e[[2, 2]], {e, externals}], _Symbol, {0, Infinity}]],
       Context[#] =!= "System`" && frequencyStatistics[#] === None &]},
    Scan[Message[EvaluateMatsubara::frequency, #] &, bad]; bad === {}];
@@ -351,15 +354,20 @@ checkLoopNames[names_] := If[names === Automatic || ListQ[names], True, Message[
 (* the sign of the first term, in canonical order, of a momentum or a frequency *)
 firstTermSign[e_] := With[{x = Expand[e]}, Which[x === 0, 0, Head[x] === Plus, signOfTerm[First[x]], True, signOfTerm[x]]];
 (* the value of a line with momentum p and frequency nu (i nu is its Matsubara frequency) flowing along it; an
-   instantaneous interaction and a boson propagator are even, and are written with the momentum of positive sign *)
+   instantaneous interaction, a boson propagator and the correlator of a static disorder are even, and are written with the
+   momentum of positive sign. A complex boson is directed, as a fermion: its value is given by the dispersion e, <a abar> = 1/(e - i nu),
+   or as a function of q and z = i nu (the propagator of a pair). A static line carries a momentum and no frequency *)
 flowSign[p_, nu_] := If[Expand[p] =!= 0, firstTermSign[p], If[firstTermSign[nu] < 0, -1, 1]];
 lineValue[{"Fermion", disp_}, {p_, nu_}] := 1/(I nu - disp[p]);
 lineValue[{"Instantaneous", v_}, {p_, nu_}] := v[Expand[flowSign[p, 0] p]];
 lineValue[{"Boson", f_}, {p_, nu_}] := With[{s = flowSign[p, nu]}, f[Expand[s p], Expand[I s nu]]];
+lineValue[{"ComplexBoson", f_}, {p_, nu_}] := If[ofTwoArgumentsQ[f], f[Expand[p], Expand[I nu]], -1/(I nu - f[p])];
+lineValue[{"Static", f_}, {p_, nu_}] := f[Expand[flowSign[p, 0] p]];
+ofTwoArgumentsQ[f_] := MatchQ[f, Verbatim[Function][{_, _}, ___]] || Head[f] === Function && ! FreeQ[f, Slot[2]];
 
 (* A term of the package as a graph: points (labels) joined by delta functions are one node; lines go from their second
-   to their first argument. Spanning tree (instantaneous and boson lines first), a loop momentum and frequency on each
-   chord, and the flows of the tree lines from conservation at the nodes, peeling the leaves of the tree.
+   to their first argument. Spanning tree (instantaneous and boson lines first, static lines last), a loop momentum and frequency
+   on each chord (no frequency on a static line), and the flows of the tree lines from conservation at the nodes, peeling the leaves of the tree.
    Result: rules with the data of the routed term. The messages are those of caller (EvaluateMatsubara by default):
    caller::grassmann, ::factor, ::loops and ::conservation. *)
 routeTerm[t : diagramTerm[c_, o_, d_], externals_List, rules_List, loopNames_, caller_Symbol: EvaluateMatsubara] := Catch[Module[
@@ -388,11 +396,11 @@ routeTerm[t : diagramTerm[c_, o_, d_], externals_List, rules_List, loopNames_, c
     comp = Range[nNodes];
     Do[With[{a = comp[[lineData[[j, 1]]]], b = comp[[lineData[[j, 2]]]]},
       If[a =!= b, AppendTo[tree, j]; comp = comp /. b -> a, AppendTo[chords, j]]],
-     {j, Join[Select[Range[Length[lines]], lineData[[#, 4, 1]] =!= "Fermion" &], Select[Range[Length[lines]], lineData[[#, 4, 1]] === "Fermion" &]]}];
+     {j, SortBy[Range[Length[lines]], {Switch[lineData[[#, 4, 1]], "Static", 3, "Fermion", 2, "ComplexBoson", 1, _, 0] &, Identity}]}];
     nLoops = Length[chords];
     If[ListQ[loopNames] && Length[loopNames] < nLoops, Message[MessageName[caller, "loops"], loopNames, nLoops]; Throw[$Failed, routeFailure]];
     loopMomenta = If[ListQ[loopNames], Take[loopNames, nLoops], Table[LoopMomentum[i], {i, nLoops}]];
-    loopFrequencies = Table[LoopFrequency[i, If[lineData[[chords[[i]], 4, 1]] === "Fermion", "Fermion", "Boson"]], {i, nLoops}];
+    loopFrequencies = Table[Switch[lineData[[chords[[i]], 4, 1]], "Static", 0, "Fermion", LoopFrequency[i, "Fermion"], _, LoopFrequency[i, "Boson"]], {i, nLoops}];
     flows = Table[None, {Length[lines]}];
     Do[flows[[chords[[i]]]] = {loopMomenta[[i]], loopFrequencies[[i]]}, {i, nLoops}];
     (* conservation on each connected part *)
@@ -411,10 +419,10 @@ routeTerm[t : diagramTerm[c_, o_, d_], externals_List, rules_List, loopNames_, c
     (* time vertices: nodes joined by instantaneous interactions are at equal times *)
     times = graphComponents[nNodes, Table[{l[[1]], l[[2]]}, {l, Select[lineData, #[[4, 1]] === "Instantaneous" &]}]];
     timeOf = Table[First[First[Position[times, n]]], {n, nNodes}];
-    equalTime = Select[Range[Length[lines]], lineData[[#, 4, 1]] === "Fermion" && timeOf[[lineData[[#, 1]]]] == timeOf[[lineData[[#, 2]]]] &];
+    equalTime = Select[Range[Length[lines]], MemberQ[{"Fermion", "ComplexBoson"}, lineData[[#, 4, 1]]] && timeOf[[lineData[[#, 1]]]] == timeOf[[lineData[[#, 2]]]] &];
     {"Coefficient" -> Times @@ constants, "ClosedLoops" -> closedLoopCountOfTerm[t, Select[heads, kindOf[#][[1]] === "Fermion" &]],
      "Integrand" -> Times @@ Table[lineValue[lineData[[j, 4]], flows[[j]]], {j, Length[lines]}],
-     "LoopMomenta" -> loopMomenta, "LoopFrequencies" -> loopFrequencies,
+     "LoopMomenta" -> loopMomenta, "LoopFrequencies" -> DeleteCases[loopFrequencies, 0],
      "EqualTimeFrequency" -> Expand[Total[Table[flows[[j, 2]], {j, equalTime}]]],
      (* each line: {its start node, its end node, head, kind, {momentum, frequency}, {start label, end label}} *)
      "Lines" -> Table[Join[lineData[[j]], {flows[[j]], Take[lines[[j]], 2]}], {j, Length[lines]}], "TimeOf" -> timeOf,
@@ -464,8 +472,35 @@ routedTerms[e_, externals_List, rules_List, loopNames_, eta_: 1] := If[! anomalo
 (* the weight of a routed term: its coefficient and the spin factor of its closed fermion loops *)
 weightOf[data_List, spin_] := routeData["Coefficient", data] spin^routeData["ClosedLoops", data];
 (* the integrand after the frequency sums *)
-summedIntegrand[data_List, eta_] := sumLoopFrequencies[routeData["Integrand", data], routeData["LoopFrequencies", data],
-   routeData["EqualTimeFrequency", data], eta];
+summedIntegrand[data_List, eta_] := withSeparateEnergies[data, Function[lines, sumLoopFrequencies[routeData["Integrand", lines],
+    routeData["LoopFrequencies", data], routeData["EqualTimeFrequency", data], eta]]];
+
+(* ---- lines with the same energy (a phonon of constant frequency, a flat band) ----
+   After the sum over one frequency the summand of the next one can have, term by term, a pole on a Matsubara frequency, where its value is not the one that
+   the statistical functions continue: T Sum_n 1/((i w_n - a) (i w_n + i nu - a)) is 0 for nu != 0 and n_F'(a) for nu = 0. Then the energies of
+   the lines with the same energy are separated, E_j -> E_j + r_j d with different numbers r_j, the sums are done, and d -> 0 is taken at the end: the sum over the frequencies is a
+   continuous function of the energies, the terms singular in d cancel, and derivatives of the statistical functions are left. *)
+withSeparateEnergies[data_List, sum_] := Module[{result, d},
+   result = Block[{$separateEnergies = True, $poleOnAxis = False}, With[{r = sum[data]}, If[$poleOnAxis, None, r]]];
+   If[result =!= None, result, With[{r = sum[separatedLines[data, d]]}, If[ListQ[r], coincidentLimit[#, d] & /@ r, coincidentLimit[r, d]]]]];
+energyOfLine[{kind_, f_}, {p_, _}] := {kind, If[kind === "Boson" || ofTwoArgumentsQ[f], f[Expand[flowSign[p, 0] p], $energyVariable], f[Expand[p]]]};
+separatedLines[data_List, d_] := Module[{lines = routeData["Lines", data], energies, repeated, k = 0},
+   energies = energyOfLine[#[[4]], #[[5]]] & /@ lines;
+   repeated = Table[MemberQ[Take[energies, j - 1], energies[[j]]], {j, Length[lines]}];
+   lines = Table[If[repeated[[j]], ReplacePart[lines[[j]], 4 -> separatedLine[lines[[j, 4]], 7^(k++) d]], lines[[j]]], {j, Length[lines]}];
+   data /. {("Lines" -> _) -> ("Lines" -> lines), ("Integrand" -> _) -> ("Integrand" -> Times @@ (lineValue[#[[4]], #[[5]]] & /@ lines))}];
+separatedLine[{kind : "Fermion" | "ComplexBoson", f_}, shift_] /; ! ofTwoArgumentsQ[f] := With[{g = f, s = shift}, {kind, Function[q, g[q] + s]}];
+separatedLine[{kind : "Boson" | "ComplexBoson", f_}, shift_] := With[{g = f, s = shift}, {kind, Function[{q, z}, g[q, z + s]]}];
+separatedLine[rule_, _] := rule;
+(* the term of order 0 in d. A statistical function whose argument vanishes with d is written with its expansion at 0 *)
+bernoulliSeries[x_] := Temperature/x - 1/2 + x/(12 Temperature) - x^3/(720 Temperature^3) + x^5/(30240 Temperature^5);
+fermiSeries[x_] := 1/2 - x/(4 Temperature) + x^3/(48 Temperature^3) - x^5/(480 Temperature^5);
+vanishingQ[a_, d_] := ! FreeQ[a, d] && Expand[a /. d -> 0] === 0;
+coincidentLimit[$Failed, _] := $Failed;
+coincidentLimit[e_, d_] := Module[{x}, With[{f = e /. {
+       Derivative[k_][BoseFunction][a_] /; vanishingQ[a, d] :> (D[bernoulliSeries[x], {x, k}] /. x -> a), Derivative[k_][FermiFunction][a_] /; vanishingQ[a, d] :> (D[fermiSeries[x], {x, k}] /. x -> a),
+       BoseFunction[a_] /; vanishingQ[a, d] :> bernoulliSeries[a], FermiFunction[a_] /; vanishingQ[a, d] :> fermiSeries[a]}},
+    simplifyStatisticalFactors[Total[Map[SeriesCoefficient[#, {d, 0, 0}] &, If[Head[#] === Plus, List @@ #, {#}] &[Expand[f]]]]]]];         (* term by term: the terms are many and short *)
 
 DiagramIntegrand[e_, externals_List, rules_List, opts___Rule] := Module[{spin, names, routed},
    {spin, names} = Take[matsubaraOptions[callOptions[DiagramIntegrand, {opts}]], 2];
@@ -500,7 +535,7 @@ externalParts[data_List, w_] := Module[{lines = routeData["Lines", data], fs = r
    loopsOf[l_] := Select[Range[Length[fs]], ! FreeQ[l[[5, 2]], fs[[#]]] &];
    valueOf[j_] := lineValue[lines[[j, 4]], lines[[j, 5]]];
    joining = If[w === None, {}, Select[Range[Length[lines]], loopsOf[lines[[#]]] === {} && ! FreeQ[Expand[lines[[#, 5, 2]]], w] &]];
-   If[joining === {}, {1, {{routeData["Integrand", data], fs}}},
+   If[joining === {} || staticLinesQ[data], {1, {{routeData["Integrand", data], fs}}},
     inner = Select[Range[Length[lines]], loopsOf[lines[[#]]] =!= {} &];
     constant = Complement[Range[Length[lines]], joining, inner];
     components = Sort[Sort /@ graphComponents[Length[fs], Flatten[Table[With[{ls = loopsOf[lines[[j]]]},
@@ -510,11 +545,13 @@ externalParts[data_List, w_] := Module[{lines = routeData["Lines", data], fs = r
     parts[[1, 1]] = parts[[1, 1]] Times @@ (valueOf /@ constant);
     {Times @@ (valueOf /@ joining), parts}]];
 
-(* a routed term after the sums, in partial fractions part by part; $Failed if a sum fails *)
+(* a routed term after the sums, in partial fractions part by part; $Failed if a sum fails. With static lines the propagators that carry the external
+   frequency have different momenta, which are summed: the term stays a product *)
+staticLinesQ[data_List] := MemberQ[routeData["Lines", data][[All, 4, 1]], "Static"];
 evaluatedTerm[data_List, spin_, w_, eta_] := Module[{parts = externalParts[data, w], sums},
-   sums = Table[sumLoopFrequencies[part[[1]], part[[2]], routeData["EqualTimeFrequency", data], eta], {part, parts[[2]]}];
+   sums = withSeparateEnergies[data, Function[lines, Table[sumLoopFrequencies[part[[1]], part[[2]], routeData["EqualTimeFrequency", data], eta], {part, externalParts[lines, w][[2]]}]]];
    If[MemberQ[sums, $Failed], $Failed,
-    weightOf[data, spin] parts[[1]] momentumSum[Times @@ Table[collectDenominators[externalPartialFractions[s, w], textbookStatistics],
+    weightOf[data, spin] parts[[1]] momentumSum[Times @@ Table[collectDenominators[externalPartialFractions[s, If[staticLinesQ[data], None, w]], textbookStatistics],
        {s, sums}], routeData["LoopMomenta", data]]]];
 
 (* ---- traces of operators (Tr ln A, Tr A) in a translation-invariant system ----
@@ -531,6 +568,8 @@ EvaluateMatsubara::limit = "\"Limit\" -> `1` is not one of None, \"Static\" (all
 kernelMomentumValue[{"Fermion", disp_}, k_, z_] := 1/(z - disp[k]);
 kernelMomentumValue[{"Instantaneous", v_}, k_, z_] := v[k];
 kernelMomentumValue[{"Boson", f_}, k_, z_] := f[k, z];
+kernelMomentumValue[{"ComplexBoson", f_}, k_, z_] := If[ofTwoArgumentsQ[f], f[k, z], -1/(z - f[k])];
+kernelMomentumValue[{"Static", f_}, k_, z_] := f[k];
 operatorSymbols[a_] := Union[Cases[a /. Dot -> List, s_Symbol /; Context[s] =!= "System`", {0, Infinity}]];
 operatorMomentumValue[a_, rules_List, k_, z_] := (a /. Dot -> Times) /. Table[r[[1]] -> kernelMomentumValue[r[[2]], k, z], {r, rules}];
 traceStatistics[a_, rules_List] := If[MemberQ[Table[If[MemberQ[operatorSymbols[a], r[[1]]], r[[2, 1]], None], {r, rules}], "Fermion"],

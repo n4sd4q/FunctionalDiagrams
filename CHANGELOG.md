@@ -11,7 +11,22 @@ Changes to the documents alone need no release; they are listed under the next v
 
 ## Unreleased
 
+### Fixed
+
+- `EvaluateMatsubara` with two or more lines of the same energy (a phonon of constant frequency, a flat band): from two loops on the result was wrong at
+  finite temperature, with the message `MatsubaraSum::axis`. The energies are now separated during the sums, and the limit is taken at the end.
+- A boson propagator that is not even in the frequency, given with the rule `"Boson"`, was read as if it were: now a message says which rule to use.
+
+### Added
+
+- Two more kinds of lines in `EvaluateMatsubara`: `{"ComplexBoson", e}`, a directed boson (magnons, the atoms of a Bose gas; with
+  `Function[{q, z}, ...]`, the propagator of a pair), and `{"Static", w}`, the correlator of a static disorder, which carries a momentum and
+  no frequency (the Born and the crossed diagram, the ladders of the diffuson and of the Cooperon).
+
 ### Documents
+
+- **The README is written for condensed-matter theorists**: its examples are the Green function, the second-order self-energy, the Bethe–Salpeter
+  equation tested, electrons and phonons with Migdal's self-energy evaluated; its gallery has disorder in place of field theory.
 
 - The presentation and the manual have the look of the website: a page as a notebook on paper, without bands and boxes.
 - In the showcase the irreducible vertex Γ⁰ comes right after Φ[G] and Σ, before the derivatives with respect to the means.

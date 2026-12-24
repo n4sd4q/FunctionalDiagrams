@@ -1135,6 +1135,39 @@ checkSmall["two-mode boson: brute force", Max[bruteForceErrors[phononSelfEnergy,
 check["T -> 0 of the derivative of n_F", ZeroTemperatureLimit[Derivative[1][FermiFunction][e]], -EnergyDelta[e]];
 
 (* ------------------------------------------------------------------------- *)
+section["Matsubara sums: lines with the same energy, complex bosons, static disorder"];
+(* an oscillator with u^4, a boson of constant frequency 1: the exact second-order term is -(12 Int D^4 + 36 D(0)^2 Int D^2) with D(tau) = cosh(1/2T - tau)/(2 sinh(1/2T)) *)
+DeclareSource[Jtest]; DeclareField[utest, Jtest]; DeclareSymmetric[Dtest];
+flatVacuum = EvaluateMatsubara[ConnectedVacuumDiagrams[Exp[1/2 IntegralOver[Jtest[x] Dtest[x, y] Jtest[y], {x, y}]], lambda IntegralOver[utest[z]^4, {z}], {2}], {},
+   {Dtest -> {"Boson", Function[{s, zz}, 1/(1 - zz^2)]}}];
+exactStatistics = {Derivative[n_][BoseFunction][a_] :> (D[1/(Exp[u/Temperature] - 1), {u, n}] /. u -> a), Derivative[n_][FermiFunction][a_] :> (D[1/(Exp[u/Temperature] + 1), {u, n}] /. u -> a),
+   BoseFunction[a_] :> 1/(Exp[a/Temperature] - 1), FermiFunction[a_] :> 1/(Exp[a/Temperature] + 1)};
+check["equal energies: second order of the anharmonic oscillator", Module[{line = Function[s, Cosh[1 - s]/(2 Sinh[1])]},
+   Simplify[(withoutMomentumSum[flatVacuum] /. exactStatistics /. {Temperature -> 1/2, lambda -> 1}) - Integrate[TrigToExp[12 line[s]^4 + 36 line[0]^2 line[s]^2], {s, 0, 2}]]], 0];
+(* the crossed self-energy with a phonon of constant frequency, against the same diagram with a dispersion that is switched off *)
+crossedPhonons = IntegralOver[BareGreenFunction[x, z1] BareGreenFunction[z1, z2] BareGreenFunction[z2, y] PhononPropagator[x, z2] PhononPropagator[z1, y], {z1, z2}];
+einsteinValues[phonon_] := N[withoutMomentumSum[EvaluateMatsubara[crossedPhonons, twoPoint, {BareGreenFunction -> {"Fermion", xi}, PhononPropagator -> {"Boson", phonon}}]] /. exactStatistics /.
+     {Temperature -> 1, w -> Pi, LoopMomentum[1] -> 1, LoopMomentum[2] -> 3, k -> 7} /. xi -> Function[s, 3/10 + s/10] /. Om -> Function[s, 1 + s/10^10], 30];
+checkSmall["equal energies: the crossed diagram with an Einstein phonon", Abs[einsteinValues[Function[{s, zz}, 2/(1 - zz^2)]] - einsteinValues[Function[{s, zz}, 2 Om[s]/(Om[s]^2 - zz^2)]]], 10^-7];
+check["a boson propagator that is not even: a message", messageGivenQ[EvaluateMatsubara[BareGreenFunction[x, y] PhononPropagator[x, y], twoPoint,
+   {BareGreenFunction -> {"Fermion", xi}, PhononPropagator -> {"Boson", Function[{s, zz}, 1/(zz - Bp[s])]}}], EvaluateMatsubara::even], True];
+(* complex bosons: Hartree and Fock with n_B; the self-energy of a fermion from a pair propagator; Dyson's interaction of two magnons vanishes at k = 0 *)
+DeclareSource[Jm, Jmbar]; DeclareField[am, Jmbar]; DeclareField[ambar, Jm]; DeclareDirectedPropagator[Gm]; DeclareSymmetric[Vm]; DeclareInteractionLine[Vm]; DeclareMatsubaraFrequency[num, "Boson"];
+magnonSelfEnergy[interaction_] := EvaluateMatsubara[AmputateExternalLegs[ParticleIrreducibleDiagrams[OrderPart[PerturbativeCorrelationFunction[
+      Exp[IntegralOver[Jmbar[x] Gm[x, y] Jm[y], {x, y}]], {am[x], ambar[y]}, interaction, 1], Vm, 1], 1, {x, y}, {Gm}], {x, y}, {Gm}],
+   {y -> {k, I num}, x -> {-k, -I num}}, {Gm -> {"ComplexBoson", em}, Vm -> {"Instantaneous", Jex}}, "LoopMomenta" -> {p}];
+check["complex bosons: Hartree and Fock", Expand[magnonSelfEnergy[1/2 IntegralOver[Vm[x, y] ambar[x] ambar[y] am[y] am[x], {x, y}]] +
+    Jex[0] MomentumSum[BoseFunction[em[p]], {p}] + MomentumSum[BoseFunction[em[p]] Jex[k - p], {p}]], 0];
+check["complex bosons: the interaction of two magnons vanishes at k = 0", Simplify[withoutMomentumSum[magnonSelfEnergy[-1/2 IntegralOver[Vm[x, y] (ambar[x] ambar[y] am[y] am[x] - ambar[x] ambar[y] am[y]^2), {x, y}]]] /. k -> 0 /. Jex[-p] -> Jex[p]], 0];
+check["the self-energy from a pair propagator", EvaluateMatsubara[Wdis[x, y] BareGreenFunction[y, x], twoPoint, {BareGreenFunction -> {"Fermion", xi}, Wdis -> {"ComplexBoson", Function[{s, zz}, 1/(zz - Bp[s])]}},
+   "LoopMomenta" -> {q}], MomentumSum[(BoseFunction[Bp[k + q]] + FermiFunction[xi[q]])/(I w - Bp[k + q] + xi[q]), {q}]];
+(* a static disorder: momentum and no frequency along the line *)
+DeclareSymmetric[Wdis]; DeclareLineStyle[Wdis, "Impurity"]; disorderRules = {BareGreenFunction -> {"Fermion", xi}, Wdis -> {"Static", w0}};
+check["static disorder: the Born diagram", EvaluateMatsubara[Wdis[x, y] BareGreenFunction[x, y], twoPoint, disorderRules, "LoopMomenta" -> {p}], MomentumSum[w0[p]/(I w - xi[k - p]), {p}]];
+check["static disorder: the crossed diagram", EvaluateMatsubara[IntegralOver[Wdis[x, z2] Wdis[z1, y] BareGreenFunction[x, z1] BareGreenFunction[z1, z2] BareGreenFunction[z2, y], {z1, z2}], twoPoint, disorderRules,
+   "LoopMomenta" -> {p, q}], MomentumSum[w0[p] w0[q]/((I w - xi[k - p]) (I w - xi[k + q]) (I w - xi[k - p + q])), {p, q}]];
+
+(* ------------------------------------------------------------------------- *)
 section["Matsubara sums: LaTeX, messages"];
 (* the package's <rho rho>_c is -chi_0: its imaginary part is +2 Pi Sum (n_p - n_{p+q}) delta(...) *)
 check["LaTeX of n_F''", ExpressionToLaTeX[MatsubaraSum[1/(z - a)^3, z, "Fermion"]], "\\frac{1}{2}\\,n_F^{\\prime\\prime}(a)"];
