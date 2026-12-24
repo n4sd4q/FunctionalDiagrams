@@ -9,7 +9,7 @@ The versions are MAJOR.MINOR.PATCH (semantic versioning), read for this package 
 
 Changes to the documents alone need no release; they are listed under the next version.
 
-## Unreleased
+## 2.7.0 (2026-12-24)
 
 ### Fixed
 

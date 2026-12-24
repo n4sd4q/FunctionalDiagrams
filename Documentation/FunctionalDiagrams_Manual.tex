@@ -171,7 +171,7 @@
 {\fontsize{32}{36}\selectfont FunctionalDiagrams\par}\vspace{8pt}
 {\Large Reference manual\par}\vspace{4pt}
 {\color{soft}Functional derivatives and Feynman diagrams in Mathematica\par}\vspace{8pt}
-{\small\color{soft}Nazzareno Africani, SISSA. Version 2.6.1 \textperiodcentered{} November 2026.\par}\vspace{14pt}
+{\small\color{soft}Nazzareno Africani, SISSA. Version 2.7.0 \textperiodcentered{} December 2026.\par}\vspace{14pt}
 
 \noindent This manual describes every function, option and convention of the package \textbf{FunctionalDiagrams}.
 The examples were computed by the package itself (\pkg{Documentation/make\_examples.wl}): the code marked
@@ -247,20 +247,20 @@ The recommended installation is the paclet of the latest release, which also con
 guided tour:
 \begin{code}
 PacletInstall["https://github.com/n4sd4q/FunctionalDiagrams/" <>
-  "releases/download/v2.6.1/FunctionalDiagrams-2.6.1.paclet"]   (* once *)
+  "releases/download/v2.7.0/FunctionalDiagrams-2.7.0.paclet"]   (* once *)
 Needs["FunctionalDiagrams`"]   (* in every session *)
 NotebookOpen[PacletObject["FunctionalDiagrams"]["AssetLocation", "Examples"]]
 \end{code}
 The last line opens the guided tour, a notebook to run cell by cell; \pkg{SystemOpen} with \pkg{"Manual"} or
 \pkg{"Showcase"} in place of \pkg{"Examples"} opens a PDF. Without a connection from Mathematica (a proxy, a cluster
 node), download the paclet from the page of the release with a browser and give \pkg{PacletInstall} its path in place
-of the address. This manual describes version~2.6.1, the latest release. A clone of the repository is a paclet too, loaded by \pkg{PacletDirectoryLoad} of its folder and then \pkg{Needs}. Without the paclet
+of the address. This manual describes version~2.7.0, the latest release. A clone of the repository is a paclet too, loaded by \pkg{PacletDirectoryLoad} of its folder and then \pkg{Needs}. Without the paclet
 manager, load the file with
 \begin{code}
 Get["/path/to/FunctionalDiagrams/FunctionalDiagrams.wl"]
 \end{code}
 The functions are in the context \pkg{FunctionalDiagrams`}; \pkg{?FunctionalDiagrams`*} lists them and \pkg{?Name}
-shows their usage. \pkg{\$FunctionalDiagramsVersion} is the version, \pkg{"2.6.1"}. Loading the
+shows their usage. \pkg{\$FunctionalDiagramsVersion} is the version, \pkg{"2.7.0"}. Loading the
 package again in the same session starts afresh: the definitions of the package and its record of declarations are
 cleared (attributes that the declarations gave to your own symbols, such as \pkg{Orderless} for a symmetric function,
 remain).
@@ -352,7 +352,7 @@ attribution to the author must be kept, and modified versions must say that they
 file \pkg{NOTICE}, with the copyright and the terms; the text of the license is in \pkg{LICENSE}). If you use the package
 in published work, please cite it, for instance as
 \begin{quote}
-N.~Africani, \emph{FunctionalDiagrams: functional derivatives and Feynman diagrams in Mathematica}, version 2.6.1 (2026),
+N.~Africani, \emph{FunctionalDiagrams: functional derivatives and Feynman diagrams in Mathematica}, version 2.7.0 (2026),
 \url{https://github.com/n4sd4q/FunctionalDiagrams}.
 \end{quote}
 The file \pkg{CITATION.cff} in the repository has the same information in a machine-readable form.
@@ -2221,7 +2221,11 @@ independently.
 \item \textbf{Lines.} The rules of \fnref{EvaluateMatsubara} say what each head is: \pkg{G0 -> \{"Fermion", xi\}} for
   $1/(i\omega-\xi(p))$; \pkg{V -> \{"Instantaneous", v\}} for an interaction $V(x,y)=v(\mathbf r_x-\mathbf r_y)\,\delta(\tau_x-\tau_y)$,
   which carries no frequency and becomes $v(q)$; \pkg{D0 -> \{"Boson", Function[\{q, z\}, d]\}} for a boson propagator, a
-  rational function $d(q,z)$ of $z=i\nu_n$. Instantaneous and boson lines are even, $v(-q)=v(q)$ and $d(-q,-z)=d(q,z)$.
+  rational function $d(q,z)$ of $z=i\nu_n$. Instantaneous and boson lines are even, $v(-q)=v(q)$ and $d(-q,-z)=d(q,z)$; a boson propagator that is
+  not even gives a message. \pkg{B0 -> \{"ComplexBoson", e\}} is for a directed boson, $1/(e(q)-i\nu)$, as a magnon or an atom of a Bose gas (or
+  \pkg{Function[\{q, z\}, d]}, any directed propagator, as that of a pair); \pkg{W -> \{"Static", w\}} for the correlator $w(q)$ of a static disorder,
+  a line that carries a momentum and no frequency. Lines with the same energy (a phonon of constant frequency) are allowed: their energies are
+  separated during the sums, and the limit is taken at the end.
 \item \textbf{Signs.} The package's correlation functions are time-ordered products without the minus sign of the
   response functions. The density correlation $\langle\rho_a\rho_b\rangle_c=-G_0(a,b)\,G_0(b,a)$ is, to lowest order, minus
   the Lindhard function~\cite{Lindhard1954}

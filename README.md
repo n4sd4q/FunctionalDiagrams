@@ -239,7 +239,7 @@ The package needs Mathematica 12.1 or later. Install the paclet of the latest
 [release](https://github.com/n4sd4q/FunctionalDiagrams/releases) once:
 
 ```mathematica
-PacletInstall["https://github.com/n4sd4q/FunctionalDiagrams/releases/download/v2.6.1/FunctionalDiagrams-2.6.1.paclet"]
+PacletInstall["https://github.com/n4sd4q/FunctionalDiagrams/releases/download/v2.7.0/FunctionalDiagrams-2.7.0.paclet"]
 ```
 
 then load it in every session:
@@ -297,7 +297,7 @@ Dyson, Bethe–Salpeter, parquet, Schwinger–Dyson and Hedin equations, the lin
 third order in the interaction, for fermions with a two-body interaction and for φ⁴ theory; the showcase gives the details. The Matsubara
 sums are compared with a direct summation over the frequencies and with the cutting rules, the loop integrals with a numerical
 integration in non-integer dimension, and both with textbook results. The code printed in the showcase, in the guides and on this page
-gives what is shown after it.
+gives what is shown after it; the test suite (`Tests/RunTests.wl`, 883 tests) passes.
 
 ## Related software
 

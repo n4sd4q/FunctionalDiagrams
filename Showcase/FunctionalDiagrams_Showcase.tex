@@ -181,7 +181,7 @@
 {\fontsize{32}{36}\selectfont FunctionalDiagrams\par}\vspace{8pt}
 {\Large Functional derivatives and Feynman diagrams\par}\vspace{4pt}
 {\color{soft}A Mathematica package for diagrammatic many-body theory\par}\vspace{8pt}
-{\small\color{soft}Nazzareno Africani, SISSA. Version 2.6 \textperiodcentered{} November 2026.\par}\vspace{14pt}
+{\small\color{soft}Nazzareno Africani, SISSA. Version 2.7 \textperiodcentered{} December 2026.\par}\vspace{14pt}
 
 \noindent\textbf{FunctionalDiagrams} is built on an engine for functional derivatives. Its expressions are sums of
 integrals, over labels standing for space, time and spin, of products of commuting or Grassmann-odd functions; the engine
@@ -213,7 +213,7 @@ Feynman, Dyson and Schwinger~\cite{Feynman1949,Dyson1949a,Dyson1949b,Schwinger19
 \begin{tabularx}{\linewidth}{@{}r@{\hspace{0.6em}}>{\raggedright\arraybackslash}X@{\hspace{0.5em}}r@{\hspace{2.2em}}r@{\hspace{0.6em}}>{\raggedright\arraybackslash}X@{\hspace{0.5em}}r@{}}
 \multicolumn{3}{@{}l@{\hspace{2.2em}}}{\textit{Part I}\enspace Many-body theory} & \ref{sec:hedin} & Hedin's equations and $GW$ & \pageref{sec:hedin}\\
 \ref{sec:engine} & The engine: functional derivatives & \pageref{sec:engine} & \ref{sec:hs} & Hubbard--Stratonovich: $G$ and $W$ & \pageref{sec:hs}\\
-\ref{sec:wick} & Generating functionals, Wick & \pageref{sec:wick} & \ref{sec:beyond} & Without the series & \pageref{sec:beyond}\\
+\ref{sec:wick} & Generating functionals, Wick & \pageref{sec:wick} & \ref{sec:beyond} & Potthoff's functional & \pageref{sec:beyond}\\
 \ref{sec:bubbles} & Vacuum bubbles, linked clusters & \pageref{sec:bubbles} & \ref{sec:phonons} & Electrons and phonons & \pageref{sec:phonons}\\
 \ref{sec:cumulants} & Moments and cumulants: $W=\log Z$ & \pageref{sec:cumulants} & \ref{sec:disorder} & Disorder & \pageref{sec:disorder}\\
 \ref{sec:dyson} & Self-energy and Dyson equation & \pageref{sec:dyson} & \multicolumn{3}{l@{}}{\textit{Part II}\enspace Quantum field theory}\\
@@ -222,9 +222,9 @@ Feynman, Dyson and Schwinger~\cite{Feynman1949,Dyson1949a,Dyson1949b,Schwinger19
 \ref{sec:onepi} & 1PI effective action $\Gamma[\bar\phi]$ & \pageref{sec:onepi} & \ref{sec:qcd} & Gauge theories: QCD & \pageref{sec:qcd}\\
 \ref{sec:twopi} & 2PI effective action $\Gamma[\bar\phi,G]$ & \pageref{sec:twopi} & \multicolumn{3}{l@{}}{\textit{Part III}\enspace Tools}\\
 \ref{sec:twoparticle} & Two particles: Bethe--Salpeter & \pageref{sec:twoparticle} & \ref{sec:pictures} & Pictures and formulas for papers & \pageref{sec:pictures}\\
-\ref{sec:vertices} & Vertices and response functions & \pageref{sec:vertices} & \ref{sec:hood} & Under the hood & \pageref{sec:hood}\\
+\ref{sec:vertices} & Vertices and response functions & \pageref{sec:vertices} & \ref{sec:hood} & How the package works & \pageref{sec:hood}\\
 \ref{sec:parquet} & The parquet equations & \pageref{sec:parquet} & \ref{sec:index} & Function index, references & \pageref{sec:index}\\
-\ref{sec:nambu} & Pairing: the superfield & \pageref{sec:nambu} & &&
+\ref{sec:nambu} & Superconductivity: Nambu--Gor'kov & \pageref{sec:nambu} & &&
 \end{tabularx}
 \end{tcolorbox}
 
@@ -234,7 +234,7 @@ load the package in every session, and open the guided tour, a notebook to run c
 % not run: it installs the paclet and opens a notebook
 \begin{code}
 PacletInstall["https://github.com/n4sd4q/FunctionalDiagrams/" <>
-  "releases/download/v2.6.1/FunctionalDiagrams-2.6.1.paclet"]
+  "releases/download/v2.7.0/FunctionalDiagrams-2.7.0.paclet"]
 Needs["FunctionalDiagrams`"]
 NotebookOpen[PacletObject["FunctionalDiagrams"]["AssetLocation", "Examples"]]
 \end{code}
@@ -317,7 +317,7 @@ interaction $V$).
   variable gives the gap equation of BCS theory and the kernels of all three channels.
 \item With the screened interaction $W$, the vertex gives \textbf{Hedin's equations}. A Hubbard--Stratonovich field makes $W$
   a propagator: the 2PI functional of $G$ and $W$ starts with the $GW$ approximation.
-\item \textbf{Without the series}: one more Legendre transform, from $G$ to $\Sigma$, gives Potthoff's functional; where the
+\item \textbf{Potthoff's functional}: one more Legendre transform, from $G$ to $\Sigma$, gives Potthoff's functional; where the
   irreducible vertex diverges, the functional becomes multivalued and the skeleton series can converge to the wrong
   branch. For
   \textbf{phonons and disorder}, functionals of two propagators, or of the averaged one, give the self-energies as derivatives.
@@ -2617,7 +2617,7 @@ crossing $\Gamma^{(4)}_{abcd}=\Gamma^{(4)}_{bacd}=\Gamma^{(4)}_{acbd}$, $R_s(a,b
 \end{result}
 
 % ------------------------------------------------------------------ 13
-\section{Pairing: the superfield of Nambu and Gor'kov}\label{sec:nambu}
+\section{Superconductivity: the propagator of Nambu and Gor'kov}\label{sec:nambu}
 
 \paragraph{The superfield} The 2PI functional of fermions of section~\ref{sec:twopi} has one variable, $G=-\langle T\psi\bar\psi\rangle$, and two
 shortcomings. Its second derivative joins a particle and a hole, so it gives the kernels of the channels $\ph$ and $\phbar$ but not
@@ -3089,7 +3089,7 @@ $\frac13\,\Sigma_{\rm tadpole}+\Sigma[G,D_\sigma[G]]-\Sigma[G]$, with $D_\sigma[
 \end{result}
 
 % ------------------------------------------------------------------ 16
-\section{Without the series: Potthoff's functionals and divergent vertices}\label{sec:beyond}
+\section{Potthoff's functional and the divergences of the irreducible vertex}\label{sec:beyond}
 
 The effective actions of sections~\ref{sec:onepi} and~\ref{sec:twopi} are exact: Legendre transforms of
 $W=\log Z$, defined without diagrams, stationary at the exact mean field and propagator, where their value is $-\log Z$. The
@@ -3737,8 +3737,7 @@ $\eta$, $\nu$ and $\omega$ minus the exponents of the Ising class to order $\eps
 \end{result}
 At $\epsilon=1$, in three dimensions, the series give $\eta$, $\nu$, $\omega$ = \val{DimregExponentsInThreeDimensions};
 $\nu$ is already close to the three-dimensional value, about $0.630$, which the resummed series of higher orders
-approach~\cite{ZinnJustin2002,KleinertSchulteFrohlinde2001}. The whole computation of this section, from the generating
-functional to the exponents, takes \val{SecondsDimreg}\,s.
+approach~\cite{ZinnJustin2002,KleinertSchulteFrohlinde2001}.
 
 % ------------------------------------------------------------------ 20
 \section{QED at one loop}\label{sec:qed}
@@ -4065,8 +4064,7 @@ $F_1(0)=1$. The magnetic moment of the
 electron is then $g=2\,(F_1(0)+F_2(0))=2+\alpha/\pi$: the anomalous moment $a=(g-2)/2=F_2(0)=\alpha/2\pi$ is Schwinger's
 result~\cite{Schwinger1948}, the same in every gauge. With $\alpha=1/137.036$ it is $a=\val{QEDSchwingerValue}$; the
 measured value, $0.00115965218$~\cite{FanMyersSukraGabrielse2023}, agrees with the higher orders (with $\alpha$ measured
-independently), now known to the tenth order in $e$~\cite{AoyamaKinoshitaNio2019}. The section is computed in
-\val{SecondsQED}\,s.
+independently), now known to the tenth order in $e$~\cite{AoyamaKinoshitaNio2019}.
 
 \paragraph{Limits} One loop (\pkg{QEDIntegrand} and \pkg{IntegrateOneLoop} refuse more loop momenta), at most one
 open fermion line (no four-fermion amplitudes such as M{\o}ller or Bhabha scattering), and the Dirac algebra without
@@ -4239,7 +4237,7 @@ from the diagram, by a few rules chosen to reproduce the way diagrams are drawn 
 \end{itemize}
 
 % ------------------------------------------------------------------ 23
-\section{Under the hood}\label{sec:hood}
+\section{How the package works}\label{sec:hood}
 
 \paragraph{Differentiation} Every expression is kept as a sum of terms, each made of a coefficient, an integral over dummy
 labels and an ordered product of Grassmann factors. The derivative applies the product and chain rules, the declared
@@ -4296,8 +4294,7 @@ DoFun~\cite{HuberBraun2012,HuberCyrolPawlowski2020} derives Dyson--Schwinger and
 FunctionalDiagrams derives the diagrams of many-body theory by differentiating generating functionals literally, with the
 Grassmann signs and the weights that this implies, and classifies them by their topology.
 
-\paragraph{Performance} The script that computes and draws everything in this document, \pkg{make\_figures.wl},
-runs in \val{SecondsTotal}\,s in Mathematica (\val{Version}).
+\paragraph{The script} Everything in this document is computed and drawn by \pkg{make\_figures.wl} (\val{Version}).
 
 % ------------------------------------------------------------------ 24
 \clearpage

@@ -27,9 +27,9 @@
 <p>The package needs Mathematica 12.1 or later. It is written in the Wolfram Language alone: nothing to compile, no other package needed.</p>
 <h2 id="from-a-release-recommended"><a href="#from-a-release-recommended">From a release (recommended)</a></h2>
 <p>Install the paclet of the latest release, once:</p>
-<div class="code"><pre><code>PacletInstall["https://github.com/n4sd4q/FunctionalDiagrams/releases/download/v2.6.1/FunctionalDiagrams-2.6.1.paclet"];</code></pre><button type="button" data-copy>Copy</button></div>
-<p>Without a connection from Mathematica (a proxy, a cluster node), download <code>FunctionalDiagrams-2.6.1.paclet</code> from the <a href="https://github.com/n4sd4q/FunctionalDiagrams/releases/latest">release page</a> with a browser and give its path:</p>
-<div class="code"><pre><code>PacletInstall["/path/to/FunctionalDiagrams-2.6.1.paclet"];</code></pre><button type="button" data-copy>Copy</button></div>
+<div class="code"><pre><code>PacletInstall["https://github.com/n4sd4q/FunctionalDiagrams/releases/download/v2.7.0/FunctionalDiagrams-2.7.0.paclet"];</code></pre><button type="button" data-copy>Copy</button></div>
+<p>Without a connection from Mathematica (a proxy, a cluster node), download <code>FunctionalDiagrams-2.7.0.paclet</code> from the <a href="https://github.com/n4sd4q/FunctionalDiagrams/releases/latest">release page</a> with a browser and give its path:</p>
+<div class="code"><pre><code>PacletInstall["/path/to/FunctionalDiagrams-2.7.0.paclet"];</code></pre><button type="button" data-copy>Copy</button></div>
 <p>Then, in every session:</p>
 <div class="code"><pre><code>Needs["FunctionalDiagrams`"]</code></pre><button type="button" data-copy>Copy</button></div>
 <p>In a notebook this prints a short banner and, once a day, looks for a newer release (see <a href="#updating-and-removing">Updating and removing</a>); a script prints nothing. <code>?FunctionalDiagrams`*</code> lists the functions and <code>?Name</code> explains each one.</p>
@@ -47,7 +47,7 @@ Needs["FunctionalDiagrams`"]</code></pre><button type="button" data-copy>Copy</b
 <p>The branch <code>main</code> may hold changes made after the latest release; they are listed under <i>Unreleased</i> in the <a href="https://github.com/n4sd4q/FunctionalDiagrams/blob/main/CHANGELOG.md">changelog</a>.</p>
 <h2 id="which-version-is-loaded"><a href="#which-version-is-loaded">Which version is loaded</a></h2>
 <div class="code"><pre><code>$FunctionalDiagramsVersion</code></pre><button type="button" data-copy>Copy</button></div>
-<pre class="out"><code>2.6.1</code></pre>
+<pre class="out"><code>2.7.0</code></pre>
 <p>When several copies are around (an installed paclet and a clone, two versions), these show which ones Mathematica knows and which file <code>Needs</code> loads; their outputs depend on your machine:</p>
 <div class="code"><pre><code>#["Location"] &amp; /@ PacletFind["FunctionalDiagrams"]
 FindFile["FunctionalDiagrams`"]</code></pre><button type="button" data-copy>Copy</button></div>
