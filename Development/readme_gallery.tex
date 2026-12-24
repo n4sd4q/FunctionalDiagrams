@@ -1,8 +1,8 @@
 % The pictures of README.md: results of the showcase as the package draws them, one panel per page (each page becomes
 % Documentation/readme_<n>.svg). Built by make_readme_figure.sh, which first copies the figures of Showcase/figures
 % (run Showcase/make_figures.wl first) to \figdir with one unit of length, heavier lines and larger labels for all of
-% them; the formulas are those the showcase computes (\formula). One panel, one theme: the outputs of the first example
-% (the electron gas, then phi^4 theory), then exact equations, screening, pairing, field theory. The outputs of the first example are drawn as DiagramPlot draws
+% them; the formulas are those the showcase computes (\formula). One panel, one theme: the outputs of the examples, then exact
+% equations, screening, superconductivity, disorder, and the electrons with phonons of the examples. The outputs of the examples are drawn as DiagramPlot draws
 % them, whole, one band per order (as the showcase prints a sum order by order). Every panel has the same width, so that
 % the README shows them all at the same scale; the titles are captions in README.md. Compiled with \socialpreviewpanel
 % defined, the document is instead the one panel of the social preview (social_preview.tex).
@@ -129,17 +129,28 @@ $\Phi[G,\mathcal G_{\psi\psi},\mathcal G_{\bar\psi\bar\psi}]={}$ & \fig{nambu_ph
 \fig{nambu_gap_lhs}\,${}={}$ & \fig{nambu_gap}
 \end{rows}
 \end{panel}
-% 7: field theory: phi^4 in dimensional regularization to two loops, QED at one loop (each 1PI function with its main
-% result), the gluon self-energy of QCD; the formulas are those the showcase computes
+% 7: disorder: the averaged Green function, and the functional of the averaged propagator with its derivative
 \begin{panel}
 \begin{rows}
-$\Sigma^{(2)}(p)={}$ & \fig{phi4_self_energy_2_alone}$\displaystyle{}=\formula{dimreg_sunset_expanded}$\rowgap
-$\beta(\lambda)={}$ & $\displaystyle\formula{dimreg_beta},\qquad \kappa=\frac1{16\pi^2}$\rowgap
-$-i\Sigma_2={}$ & \fig{qed_self_energy}\qquad$\delta_2=\displaystyle\formula{qed_delta2}$\rowgap
-$i\Pi_2^{\mu\nu}={}$ & \fig{qed_vacuum_polarization}\qquad$\beta(e)=\displaystyle\formula{qed_beta}$\rowgap
-$ie\,\delta\Gamma^\mu={}$ & \fig{qed_vertex}\qquad$F_2(0)=\displaystyle\formula{qed_F2_zero}$\rowgap
-$\Pi_{\rm QCD}(x,y)={}$ & \fig{qcd_gluon_self_energy}
+$\overline G(x,y)={}$ & \fig{disorder_green_0}\diagramgap\fig{disorder_green_1}\diagramgap\fig{disorder_green_2}\rest\rowgap
+$\Phi[\overline G]={}$ & \fig{disorder_phi_1}\diagramgap\fig{disorder_phi_2}\rest\rowgap
+$\Sigma=\dfrac{\delta\Phi}{\delta\overline G}={}$ & \fig{disorder_sigma_g_1}\diagramgap\fig{disorder_sigma_g_2}\rest
 \end{rows}
+\end{panel}
+% 8: the examples of README.md: electrons and phonons, Phi[G, D] and the self-energy
+\begin{panel}
+\begin{orderpanel}{\Sigma=\dfrac{\delta\Phi}{\delta G}}
+\beside{\ordersum{\Phi[G,D]}{%
+\orderrow{g^2}{\fig{phi_gd_2}}
+\orderrow{g^4}{\fig{phi_gd_4}}}}{\Sigma=\dfrac{\delta\Phi}{\delta G}}{%
+\ordersum{\Sigma=\dfrac{\delta\Phi}{\delta G}}{%
+\orderrow{g^2}{\fig{sigma_gd_2}}
+\orderrow{g^4}{\fig{sigma_gd_4}}}}
+\end{orderpanel}
+\end{panel}
+% 9: the examples of README.md: Migdal's self-energy, its frequency sum done
+\begin{panel}
+$\displaystyle\formula{readme_migdal}$
 \end{panel}
 \fi
 \end{document}

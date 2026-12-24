@@ -35,7 +35,7 @@ repository, `../Logo/social_preview.png` (`social_preview.tex`, with a panel tha
 by `./make_readme_figure.sh` (after `Showcase/make_figures.wl`, `Showcase/assemble.py` and `make_logo.py`; it needs
 pdflatex, perl and pdftocairo). Their ink follows the light and the dark theme (`readme_pictures.py --theme`).
 The README uses plain `<img>` elements, one file per picture: the GitHub mobile apps do not show `<picture>`.
-`wolfram -script check_readme.wl` runs the code of the README, the opening and the first example, in a fresh kernel and checks
+`wolfram -script check_readme.wl` runs the code of the README, the opening and the examples, in a fresh kernel and checks
 that it gives what is shown after it: every `DiagramPlot` the same orders as the rows of its panel and, in each, the same weights
 and TikZ code as the figures of the showcase that the row shows; the formula and the number of the evaluated examples.
 

@@ -1,7 +1,6 @@
 (* ::Package:: *)
 
-(* Checks that the code of README.md gives what is shown after it. The code blocks of the opening and of the section "A first
-   example" are one session: they are run in order in this kernel, with the package of this repository. After a block there is
+(* Checks that the code of README.md gives what is shown after it. The code blocks of the opening and of the section "Examples" are one session: they are run in order in this kernel, with the package of this repository. After a block there is
    - a picture, Documentation/readme_N.svg, the panel N of Development/readme_gallery.tex, which draws it from the figures of
      the showcase (Showcase/figures/NAME.terms, written by Showcase/make_figures.wl): one sum per DiagramPlot of the block
      (\ordersum), one row per order (\orderrow{order}{\fig{NAME}}). For every DiagramPlot the check takes the same call with
@@ -25,11 +24,11 @@ failures = 0;
 fail[msg__] := (failures++; Print["FAIL ", msg]);
 
 (* ---------------------------------------------------------------- the README *)
-(* the code blocks of the opening and of the section "A first example", each with what the README shows before the next one: the
+(* the code blocks of the opening and of the section "Examples", each with what the README shows before the next one: the
    number N of a picture readme_N.svg, a text *)
 readme = ReadString[FileNameJoin[{$root, "README.md"}]];
 opening = First[StringSplit[readme, "\n## "]];
-example = First[StringCases[readme, "\n## A first example\n" ~~ s : Shortest[___] ~~ "\n## " :> s, 1]];
+example = First[StringCases[readme, "\n## Examples\n" ~~ s : Shortest[___] ~~ "\n## " :> s, 1]];
 blocks = Join @@ Table[
    StringCases[part, "```mathematica\n" ~~ code : Shortest[___] ~~ "\n```" ~~ after : Shortest[___] ~~
       (("\n```mathematica\n") | EndOfString) :> <|"Code" -> code,
@@ -84,8 +83,8 @@ plotArguments[statement_String] := Module[{held = Block[{$Context = "Global`"}, 
     Block[{$Context = "Global`"}, ReleaseHold[held /. HoldComplete[FunctionalDiagrams`DiagramPlot[args__]] :> HoldComplete[{args}]]],
     None]];
 
-compare[where_String, args_List, sum_List] := Module[{e = args[[1]], ext = If[Length[args] > 1, args[[2]], {}],
-    opts = Drop[args, Min[2, Length[args]]], terms, parts, coupling, orders, shown, drawn},
+compare[where_String, args_List, sum_List] := Module[{e = args[[1]], ext = If[Length[args] > 1 && ListQ[args[[2]]], args[[2]], {}],
+    opts = Cases[Rest[args], _Rule], terms, parts, coupling, orders, shown, drawn},
    coupling = Symbol["Global`" <> sum[[1, 1, 1]]];
    terms = FunctionalDiagrams`DiagramTerms[e];
    parts = FunctionalDiagrams`DiagramToTikZ[e, ext, Sequence @@ opts, "Output" -> "List", Sequence @@ pictureOptions];
@@ -113,7 +112,7 @@ compareFormula[where_String, name_String, tex_] := Module[{file = FileNameJoin[{
     True, fail[where, ": the block gives\n", tex, "\nnot the formula of ", name]]];
 
 Module[{plots, n, where, last},
- If[blocks === {}, fail["README.md: no code block in the opening and in the section A first example"]];
+ If[blocks === {}, fail["README.md: no code block in the opening and in the section Examples"]];
  Do[
   n = block["Picture"]; plots = {}; last = Null;
   Do[With[{a = plotArguments[s]}, If[a === None, last = evaluate[s], AppendTo[plots, a]]], {s, statements[block["Code"]]}];

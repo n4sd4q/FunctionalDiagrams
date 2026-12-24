@@ -115,7 +115,7 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
    dark, wide and at 375 px, when the common look changes); `Development/make_readme_figure.sh` redraws the pictures of
    the README (`Development/readme_gallery.tex`) and the social preview from the figures of the showcase (the social
    preview keeps a panel of its own, `\socialpreviewpanel`: the PNG is uploaded by hand, so it must not change unasked);
-   `wolfram -script Development/check_readme.wl` runs the code of the README (the opening and the first example, one session) and
+   `wolfram -script Development/check_readme.wl` runs the code of the README (the opening and the examples, one session) and
    checks that it gives what is shown after it, diagrams, formula and number (run it when the example, its panels or the
    figures change). The README uses plain `<img>` elements, one file for each picture, whose ink follows the light and the
    dark theme: no `<picture>` (the GitHub mobile apps do not show it). Lines of code of at most 96 characters: the page shows
