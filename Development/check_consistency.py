@@ -249,6 +249,9 @@ for name in ('README.md', 'index.html', 'SECURITY.md', 'CONTRIBUTING.md', os.pat
                 problems.append('%s links %s, which is not a heading of wiki/%s.md' % (name, target, page))
         elif repo_file or not re.match(r'[a-z]+:|#', target):
             path = repo_file.group(1) if repo_file else target.partition('#')[0].partition('?')[0]
+            sister = re.match(r'\.\./([^/]+)/', path)          # the site of another package, served next to this one: checked only if its repository is there too
+            if sister and not os.path.isdir(os.path.join(root, '..', sister.group(1))):
+                continue
             if not os.path.exists(os.path.join(root, path or 'index.html')):
                 problems.append('%s links %s, which is not a file of the repository' % (name, target))
         elif name == 'README.md' and target.startswith('#') and target[1:] not in readme_anchors:
