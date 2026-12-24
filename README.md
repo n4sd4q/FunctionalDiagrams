@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/n4sd4q/FunctionalDiagrams/releases/latest"><img src="https://img.shields.io/github/v/release/n4sd4q/FunctionalDiagrams?label=release&color=18587E" alt="latest release"></a>
   <img src="https://img.shields.io/badge/Mathematica-12.1%2B-18587E" alt="Mathematica 12.1 or later">
-  <a href="Tests/RunTests.out"><img src="https://img.shields.io/badge/tests-883%20passed-2E7D32" alt="883 tests passed"></a>
+  <a href="Tests/RunTests.out"><img src="https://img.shields.io/badge/tests-893%20passed-2E7D32" alt="893 tests passed"></a>
   <a href="https://github.com/n4sd4q/FunctionalDiagrams/actions/workflows/consistency.yml"><img src="https://github.com/n4sd4q/FunctionalDiagrams/actions/workflows/consistency.yml/badge.svg" alt="consistency check"></a>
   <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-18587E" alt="GNU GPL v3 or later">
 </p>
@@ -303,7 +303,7 @@ Dyson, Bethe–Salpeter, parquet, Schwinger–Dyson and Hedin equations, the lin
 third order in the interaction, for fermions with a two-body interaction and for φ⁴ theory; the showcase gives the details. The Matsubara
 sums are compared with a direct summation over the frequencies and with the cutting rules, the loop integrals with a numerical
 integration in non-integer dimension, and both with textbook results. The code printed in the showcase, in the guides and on this page
-gives what is shown after it; the test suite (`Tests/RunTests.wl`, 883 tests) passes.
+gives what is shown after it; the test suite (`Tests/RunTests.wl`, 893 tests) passes.
 
 ## Related software
 

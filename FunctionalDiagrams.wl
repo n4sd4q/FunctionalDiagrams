@@ -867,6 +867,13 @@ canonicalTermListAt[terms_List, depth_] := Module[{keys = MapIndexed[copyKey[#1,
 (*  7. The user-level calculus                                               *)
 (* ========================================================================= *)
 
+(* a list of expressions: these functions act on every element. Read as a single term, a list would have no lines and no
+   order, and a selection of its diagrams would give 0. These rules come before the others of each function *)
+Scan[Function[f, f[expressions_List, arguments___] := (f[#, arguments] & /@ expressions)],
+  {FunctionalDerivative, SimplifyDiagrams, DiagramTerms, OrderPart, ConnectedDiagrams, DropVacuumBubbles, DropClosedLoops,
+   ParticleIrreducibleDiagrams, SkeletonDiagrams, AmputateExternalLegs, ReducibleDiagrams, IrreducibleDiagrams, EvaluateMatsubara,
+   DiagramIntegrand, DiagramPlot, DiagramToTikZ, ExpressionToLaTeX}];
+
 (* "MaximumOrder" -> {x, n}: only the orders 0 to n in x of the result (OrderPart[result, x, Range[0, n]]), the terms of
    higher order dropped after each derivative. This needs derivatives that never lower the order of a term: x a coupling,
    or the head of a line that is neither a source nor a head with a declared derivative (DeclareFunctionalDerivative);
@@ -914,10 +921,11 @@ setSourcesToZeroInTerm[diagramTerm[c_, o_, d_]] := If[AnyTrue[o, sourceDependent
    at most one of them), as GaussianExpectationValue does; the result is the same *)
 SetAttributes[SetSourcesToZero, HoldFirst];
 SetSourcesToZero[d : FunctionalDerivative[_, __]] := With[{chain = derivativeChain[Hold[d]]},
-   If[chain === $Failed, setSourcesToZero[d],
-    chain[[3]] termListToExpression[canonicalTermList[If[chain[[4]] === None,
-       differentiateAndSetSourcesToZero[toTermList[ReleaseHold[chain[[1]]]], chain[[2]]],
-       differentiateUpToOrder[toTermList[seriesLogs[ReleaseHold[chain[[1]]], chain[[4]]]], chain[[2]], chain[[4]], True]]]]]];
+   If[chain === $Failed, setSourcesToZero[d], derivativeAtZeroSources[ReleaseHold[chain[[1]]], chain]]];
+derivativeAtZeroSources[expressions_List, chain_] := derivativeAtZeroSources[#, chain] & /@ expressions;
+derivativeAtZeroSources[e_, chain_] := chain[[3]] termListToExpression[canonicalTermList[If[chain[[4]] === None,
+      differentiateAndSetSourcesToZero[toTermList[e], chain[[2]]],
+      differentiateUpToOrder[toTermList[seriesLogs[e, chain[[4]]]], chain[[2]], chain[[4]], True]]]];
 (* the derivatives (the last source first) with a canonical form after each. A term is dropped when its order in x can
    be read (x, or x[..] when headQ, only in factors x^k) and is above n: the derivatives do not lower it. A term whose
    order cannot be read (x in an exponential, a logarithm, a non-integer power or a nested integral) is kept; atZero, the

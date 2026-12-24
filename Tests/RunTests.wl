@@ -83,6 +83,13 @@ check["MaximumOrder: the series of a logarithm to order 10", TimeConstrained[Exp
      lambda^2 q2, lambda, 10] - Normal[Series[Log[1 + lambda q1 + lambda^2 q2], {lambda, 0, 10}]]], 30, $Aborted], 0];
 check["phi^4 2PI vacuum diagrams", Length[DiagramTerms[ParticleIrreducibleDiagrams[vacuumPhi4, 2, {}, {D0}]]], 2];
 check["OrderPart with a coupling", Length[DiagramTerms[OrderPart[propagatorPhi4, lambda, 2]]], 3];
+Scan[check["a list of expressions: " <> First[#] <> " acts on every element", Last[#][{propagatorPhi4, 2 propagatorPhi4}],
+    Last[#] /@ {propagatorPhi4, 2 propagatorPhi4}] &, {{"SimplifyDiagrams", SimplifyDiagrams}, {"DiagramTerms", DiagramTerms},
+   {"OrderPart", OrderPart[#, lambda, 2] &}, {"ConnectedDiagrams", ConnectedDiagrams[#, {a, b}] &},
+   {"ParticleIrreducibleDiagrams", ParticleIrreducibleDiagrams[#, 1, {a, b}, {D0}] &},
+   {"AmputateExternalLegs", AmputateExternalLegs[#, {a, b}, {D0}] &}, {"SkeletonDiagrams", SkeletonDiagrams[#, {a, b}, {D0}] &},
+   {"FunctionalDerivative", FunctionalDerivative[#, D0[x, y]] &}, {"ExpressionToLaTeX", ExpressionToLaTeX}}];
+check["SetSourcesToZero of the derivative of a list", SetSourcesToZero[FunctionalDerivative[{Z0, 2 Z0}, J[a], J[b]]], {D0[a, b], 2 D0[a, b]}];
 
 (* ------------------------------------------------------------------------- *)
 section["perturbation theory: interacting fermions"];

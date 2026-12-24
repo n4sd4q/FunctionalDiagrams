@@ -11,6 +11,11 @@ Changes to the documents alone need no release; they are listed under the next v
 
 ## Unreleased
 
+### Fixed
+
+- `OrderPart`, `ParticleIrreducibleDiagrams`, `SkeletonDiagrams` and `AmputateExternalLegs` gave 0 on a list of expressions, and `FunctionalDerivative` a meaningless result. These functions,
+  the other selections of diagrams, `SimplifyDiagrams`, `DiagramTerms`, `EvaluateMatsubara`, `DiagramIntegrand`, `ExpressionToLaTeX`, `DiagramPlot` and `DiagramToTikZ` now act on every element of a list.
+
 ### Documents
 
 - Two new guides: *Disorder* (the averaged Green function, the scattering rate, the self-consistent Born approximation, diffuson and Cooperon, strong impurities) and *Other theories* (the
