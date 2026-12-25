@@ -133,6 +133,24 @@ vertex /. MomentumSum[f_, loops_] :> MomentumSum[Factor[f], loops]
 The particle and the hole created at one vertex of the density interact once before they meet again at the other. All the 39 diagrams of the second order come out in the same way; in four of them, the
 bubble with a skeleton self-energy of second order, direct or exchange, on one of its lines, the occupation factors have the Bose function of a particle–hole pair. What the bubble $P_0$ leaves out is often written as a local-field factor $G(q,\nu)$, defined by $1/P=1/P_0+v_qG$.
 
+### Exchange in the electron gas
+
+In the electron gas the background cancels the two Hartree terms among the five diagrams of first order. The other three, the Fock self-energy on each line and the vertex correction, add up at $T=0$, $\nu=0$ and
+fixed density to one expression. With $f_p=n_p-n_{p+q}$ and $D_p=\xi_p-\xi_{p+q}$,
+
+$P_1(q)=\sum_{p,k}f_p\,f_k\,v_{p-k}(1/D_p-1/D_k)^2.$
+
+The square removes the singularity of the Coulomb interaction at p = k. The local-field factor of first order, $G=-P_1/(v_qP_0^2)$, is a function of $q/k_{\rm F}$ alone, the same at every density
+([Engel and Vosko, 1990](https://doi.org/10.1103/PhysRevB.42.4940); [Qian, 2015](https://arxiv.org/abs/1506.08342), writes $P_1$ as one integral). At small q it is $q^2/4k_{\rm F}^2$, the correction of the
+exchange to the compressibility, $\kappa_0/\kappa=1-\alpha r_s/\pi$ with $\alpha=(4/9\pi)^{1/3}$; at large q it tends to 1/3. The dielectric function is then $\varepsilon=1-v_qP_0/(1+v_qGP_0)$, and $1/\varepsilon$
+is the fraction of a static potential that is left after screening:
+
+![Three panels against the momentum. The local-field factor of first order follows the Monte Carlo one up to the Fermi momentum, has a sharp peak just below twice the Fermi momentum and falls to one third. The inverse dielectric function at two densities: the first order lies below the random-phase approximation, and on the Monte Carlo curve up to about the Fermi momentum](images/evaluating_local_field.svg)
+
+The dashed lines have the *G* of quantum Monte Carlo ([Moroni, Ceperley and Senatore, 1995](https://doi.org/10.1103/PhysRevLett.75.689), in the fit of [Corradini et al., 1998](https://doi.org/10.1103/PhysRevB.57.14569)).
+Up to about $k_{\rm F}$ the exchange is nearly all that the random-phase approximation lacks: electrons of the same spin avoid each other, and the gas screens a static charge better. Just below $2k_{\rm F}$
+the first order has a sharp peak that the Monte Carlo data do not show. It matters more as the density decreases, and near $r_s=5$ it makes $\varepsilon$ diverge at a finite q: the first order is a theory of the screening at small $r_s$.
+
 ### The Stoner criterion
 
 In the Hubbard model the kernel of the magnetic channel is −*U* at first order: the derivative of the self-energy with respect to the propagator of the same spin, minus that with respect to the other one.
