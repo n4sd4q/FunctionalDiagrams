@@ -32,8 +32,8 @@ sources and the propagators: the fermion signs and the symmetry factors come fro
 Luttinger–Ward functional Φ[*G*], the self-energy Σ = δΦ/δ*G* and the irreducible vertex Γ⁰ = δΣ/δ*G*, the equations for two particles, screening, phonons, superconductivity,
 disorder.
 
-A diagram is an expression, with symbols for its labels: two sums of diagrams can be compared, sorted into classes, differentiated again, tested in an exact equation,
-evaluated in the simplest cases, and drawn, in a notebook or as TikZ. A label stands for position, time, spin and any other index (also the branch of the Keldysh contour), so
+A diagram is an expression, with symbols for its labels: it can be differentiated again, sorted into classes and by channel, evaluated in the simplest cases,
+and drawn, in a notebook or as TikZ. A label stands for position, time, spin and any other index (also the branch of the Keldysh contour), so
 that the same diagrams serve for the electron gas and for a Hubbard model, at zero and at finite temperature.
 
 ## Installation
@@ -316,7 +316,7 @@ and factors. For the Matsubara sums of diagrams of high order there is algorithm
 [DoFun](https://github.com/markusqh/DoFun) and [QMeS-Derivation](https://github.com/QMeS-toolbox/QMeS-Derivation) derive
 Dyson–Schwinger and functional renormalisation group equations, the first from an action, the second from a master equation, also by
 functional derivatives. Those are equations for the full propagators and vertices; here the functional is expanded in diagrams, which can be
-differentiated again, from Φ to Σ to Γ⁰, and subtracted from one another, so that an equation is tested order by order. For the processes of particle physics [FeynArts](https://feynarts.de) and QGRAF
+differentiated again, from Φ to Σ to Γ⁰. For the processes of particle physics [FeynArts](https://feynarts.de) and QGRAF
 ([Nogueira 1993](https://doi.org/10.1006/jcph.1993.1074)) generate the diagrams, and [FeynCalc](https://feyncalc.github.io) does their
 Dirac and colour algebra and reduces the loop integrals: this package does not go beyond one loop in QED, and leaves the colour
 factors and the integrals of QCD symbolic. Its evaluation tools
