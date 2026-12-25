@@ -34,7 +34,7 @@ has the third order alone, and so have its derivatives. A single diagram, or a c
 them, is an expression like any other: its derivative is the vertex consistent with it.
 
 The number of diagrams grows factorially, and sets the limit in practice: at fifth order Φ, Σ and Γ⁰ have 118, 898 and 8082. For the self-energy these are the
-numbers found by counting alone ([Molinari and Manini, 2006](https://doi.org/10.1140/epjb/e2006-00223-9); [Kugler, 2018](https://doi.org/10.1103/PhysRevE.98.023303)). The
+numbers found by counting alone ([Molinari and Manini, 2006](https://doi.org/10.1140/epjb/e2006-00223-9), who leave out the Hartree diagram; [Kugler, 2018](https://doi.org/10.1103/PhysRevE.98.023303), Table II, where they are divided by $2^n$). The
 pictures are easy to read up to the third order; from the fourth on some lines overlap. The same lines serve for any theory declared as in
 [Declaring a theory](Declaring-a-Theory.md); [Other theories](Other-Theories.md) has a table of them.
 

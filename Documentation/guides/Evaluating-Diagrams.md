@@ -58,8 +58,8 @@ second-order self-energy, phonons, and the grand potential of the 2PI effective 
 
 ### The random-phase approximation
 
-At first order the correlation of the densities has six diagrams. One of them falls apart when its interaction line is
-cut, two bubbles joined by `V`; `IrreducibleDiagrams` keeps the other five:
+At first order the correlation of the densities has six diagrams. In one of them, two bubbles joined by `V`, a cut of the
+interaction line separates `a` from `b`; `IrreducibleDiagrams` keeps the other five:
 
 ```mathematica
 first = ConnectedCorrelationFunction[Z0, {psibar[a], psi[a], psibar[b], psi[b]},
@@ -100,7 +100,7 @@ The loss function −Im 1/ε, here for $r_s=3$, shows the particle–hole contin
 
 ### Beyond the bubble
 
-The formula $\chi=P/(1-v_qP)$ is exact when *P* is the whole proper part of the response, what does not fall apart when an interaction line is cut. The random-phase approximation keeps
+The formula $\chi=P/(1-v_qP)$ is exact when *P* is the whole proper part of the response, the diagrams in which no cut of one interaction line separates `a` from `b`. The random-phase approximation keeps
 its first term, the bubble; at $\nu=0$ and small q this is minus the density of states at the Fermi level, and $\varepsilon=1+k_{\rm TF}^2/q^2$ is the screening of Thomas and Fermi. The next
 orders have the self-energies on the lines of the bubble and the vertex corrections:
 
@@ -115,7 +115,7 @@ Table[Length[DiagramTerms[proper[n]]], {n, 0, 2}]
 {1, 5, 39}
 ```
 
-For a static interaction the sums over the frequencies are done at these orders too, by the same call. At first order the vertex correction is the only diagram without a self-energy:
+For an instantaneous interaction the sums over the frequencies are done at these orders too, by the same call. At first order the vertex correction is the only diagram without a self-energy:
 
 ```mathematica
 vertex = EvaluateMatsubara[SkeletonDiagrams[proper[1], {a, b}, {G0}],
@@ -130,8 +130,8 @@ vertex /. MomentumSum[f_, loops_] :> MomentumSum[Factor[f], loops]
                                           (nu + I xi[p] - I xi[p - q]) (nu - I xi[k] + I xi[k + q])
 ```
 
-Two pairs of a particle and a hole, one for each vertex of the density, exchange the interaction. All the 39 diagrams of the second order come out in the same way, with the Bose function of a pair among their
-occupation factors. What the bubble $P_0$ leaves out is often written as a local-field factor $G(q,\nu)$, defined by $1/P=1/P_0+v_qG$.
+Two pairs of a particle and a hole, one for each vertex of the density, exchange the interaction. All the 39 diagrams of the second order come out in the same way; in four of them, the bubble with the
+self-energy of second order on one of its lines, the occupation factors have the Bose function of a particle–hole pair. What the bubble $P_0$ leaves out is often written as a local-field factor $G(q,\nu)$, defined by $1/P=1/P_0+v_qG$.
 
 ### The Stoner criterion
 

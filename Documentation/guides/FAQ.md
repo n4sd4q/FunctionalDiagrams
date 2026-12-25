@@ -50,7 +50,8 @@ ConnectedCorrelationFunction[Z0, fields, interaction, 0]
 0
 ```
 
-For the Green function, a function of two fields, the two are the same.
+For the Green function of the electrons, a function of two fields, the two are the same. For a field with a mean, such as a phonon coupled to the density, they
+differ by ⟨φ⟩⟨φ⟩ already with two fields, and `ConnectedCorrelationFunction` is the one to use.
 
 ## Why does a name like C or D fail?
 
@@ -240,7 +241,7 @@ with a program made for loop integrals, from the integrands that the package wri
 
 As described in
 [`CITATION.cff`](https://github.com/n4sd4q/FunctionalDiagrams/blob/main/CITATION.cff); GitHub shows a *Cite this
-repository* button on the page of the repository, and the README gives a BibTeX entry.
+repository* button on the page of the repository, and the [website](https://n4sd4q.github.io/FunctionalDiagrams/#how-to-cite) gives a BibTeX entry.
 
 ## Where do I report a problem?
 

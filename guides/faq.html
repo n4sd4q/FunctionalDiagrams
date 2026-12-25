@@ -48,7 +48,7 @@ PerturbativeCorrelationFunction[Z0, fields, interaction, 0]
 ConnectedCorrelationFunction[Z0, fields, interaction, 0]</code></pre><button type="button" data-copy>Copy</button></div>
 <pre class="out"><code>-(G0[x1, x4] G0[x3, x2]) + G0[x1, x2] G0[x3, x4]
 0</code></pre>
-<p>For the Green function, a function of two fields, the two are the same.</p>
+<p>For the Green function of the electrons, a function of two fields, the two are the same. For a field with a mean, such as a phonon coupled to the density, they differ by ⟨φ⟩⟨φ⟩ already with two fields, and <code>ConnectedCorrelationFunction</code> is the one to use.</p>
 <h2 id="why-does-a-name-like-c-or-d-fail"><a href="#why-does-a-name-like-c-or-d-fail">Why does a name like C or D fail?</a></h2>
 <p>The symbols built into the Wolfram Language have definitions of their own, which act before those of the package: <code>D[x, y]</code> is a derivative, and it is zero.</p>
 <div class="code"><pre><code>D[x, y]
@@ -202,7 +202,7 @@ Length[DiagramTerms[green4]]</code></pre><button type="button" data-copy>Copy</b
 <h2 id="i-changed-the-package-or-installed-a-new-version-and-nothing-changed"><a href="#i-changed-the-package-or-installed-a-new-version-and-nothing-changed">I changed the package, or installed a new version, and nothing changed</a></h2>
 <p><code>Needs</code> does nothing when the package is already loaded. Load it again with <code>Get</code>, or start a new session: see <a href="installation.html#updating-and-removing">Installation</a>.</p>
 <h2 id="how-do-i-cite-the-package"><a href="#how-do-i-cite-the-package">How do I cite the package?</a></h2>
-<p>As described in <a href="https://github.com/n4sd4q/FunctionalDiagrams/blob/main/CITATION.cff"><code>CITATION.cff</code></a>; GitHub shows a <i>Cite this repository</i> button on the page of the repository, and the README gives a BibTeX entry.</p>
+<p>As described in <a href="https://github.com/n4sd4q/FunctionalDiagrams/blob/main/CITATION.cff"><code>CITATION.cff</code></a>; GitHub shows a <i>Cite this repository</i> button on the page of the repository, and the <a href="../index.html#how-to-cite">website</a> gives a BibTeX entry.</p>
 <h2 id="where-do-i-report-a-problem"><a href="#where-do-i-report-a-problem">Where do I report a problem?</a></h2>
 <p>In the <a href="https://github.com/n4sd4q/FunctionalDiagrams/issues">issues</a> of the repository, with <code><a class="function" href="functions.html#$FunctionalDiagramsVersion">$FunctionalDiagramsVersion</a></code>, <code>$Version</code>, a short input that shows the problem (from <code>Needs["FunctionalDiagrams`"]</code>, with its declarations), what it gives and what you expected: <a href="https://github.com/n4sd4q/FunctionalDiagrams/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a> says more.</p>
 <nav class="near" aria-label="Previous and next"><a class="back" href="reading-the-weights.html"><span>Previous</span>Reading the weights</a><a class="on" href="orders-and-simplification.html"><span>Next</span>Orders and simplification</a></nav>

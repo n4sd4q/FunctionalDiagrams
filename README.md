@@ -90,8 +90,8 @@ problems: the guide on [Installation](https://n4sd4q.github.io/FunctionalDiagram
 The functions that do this are listed by task in [Functions](https://n4sd4q.github.io/FunctionalDiagrams/guides/functions.html).
 
 **Scope.** The package derives sums of diagrams as symbolic expressions; it is not a program for the numerical evaluation of Feynman integrals. What limits the order is the number of
-diagrams ([how far to go](https://n4sd4q.github.io/FunctionalDiagrams/guides/faq.html#how-high-an-order-can-i-compute)). The sums over the frequencies are done for normal propagators
-and for vertices that do not depend on the momenta, and the integrals over the momenta are left; diagrams with anomalous lines are derived and drawn but not evaluated. Loop integrals
+diagrams ([how far to go](https://n4sd4q.github.io/FunctionalDiagrams/guides/faq.html#how-high-an-order-can-i-compute)). The sums over the frequencies are done for electron
+lines with one pole, 1/(*i*ω − ξ), with interaction and phonon lines that may depend on the momentum and on the frequency they carry, and the integrals over the momenta are left; diagrams with anomalous lines are derived and drawn but not evaluated. Loop integrals
 are done when they reduce to nested one-loop ones, in dimensional regularisation, and in QED at one loop. The pictures follow rules made for many-body diagrams; other diagrams get a
 general layout, readable but not always as in a textbook.
 
@@ -232,10 +232,11 @@ All of them, with the effective actions and the units, are in the guide
 The same object is computed in independent ways, and the two results are subtracted order by order: the irreducible vertex, for
 example, as the second derivative of Φ[*G*] and as the part of the full vertex that is irreducible in the particle–hole channel. The
 Dyson, Bethe–Salpeter, parquet, Schwinger–Dyson and Hedin equations, the linked-cluster theorem and the Ward identity are verified to
-third order in the interaction, for fermions with a two-body interaction and for φ⁴ theory; the showcase gives the details. The Matsubara
+third order in the interaction for fermions with a two-body interaction (Hedin's equation for *P* to second), and for φ⁴ theory all but
+Hedin's equations and the Ward identity; the showcase gives the details. The Matsubara
 sums are compared with a direct summation over the frequencies and with the cutting rules, the loop integrals with a numerical
-integration in non-integer dimension, and both with textbook results; the density response to second order in *U*, forty-five diagrams and
-their frequency sums, with the exact diagonalisation of the Hubbard model on two sites. To fifth order the self-energy has as many diagrams as
+integration in non-integer dimension, and both with textbook results; the density response to second order in *U*, from the forty-five
+diagrams of its proper part and their frequency sums, with the exact diagonalisation of the Hubbard model on two sites. To fifth order the self-energy has as many diagrams as
 their enumeration requires ([Kugler, 2018](https://doi.org/10.1103/PhysRevE.98.023303)). The code printed in the showcase, in the guides and on
 this page gives what is shown after it; the test suite (`Tests/RunTests.wl`, 899 tests) passes.
 
