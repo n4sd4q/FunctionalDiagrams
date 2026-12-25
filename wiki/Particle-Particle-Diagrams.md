@@ -48,6 +48,25 @@ DiagramPlot[channels["ParticleParticle"], {x1, x2, x3, x4},
 The two pictures are the same diagrams: only the corners differ. The labels keep their meaning, so the weights do not
 change.
 
+For two particles of opposite spins, one going from x₂ to x₃ and the other from x₄ to x₁, only the first diagram is
+left. Here is its sum over the frequencies, for a constant interaction `u` and the total momentum `Q`:
+
+```mathematica
+DeclareMatsubaraFrequency[{w1, w2, w3}, "Fermion"];
+EvaluateMatsubara[First[DiagramTerms[channels["ParticleParticle"]]],
+  {x2 -> {k, I w1}, x4 -> {Q - k, I w2}, x3 -> {-kp, -I w3}, x1 -> {kp - Q, I (w3 - w1 - w2)}},
+  {G -> {"Fermion", xi}, V -> {"Instantaneous", u &}}, "LoopMomenta" -> {p}]
+```
+
+```text
+ 2             -1 + FermiFunction[xi[p]] + FermiFunction[xi[-p + Q]]
+u  MomentumSum[-----------------------------------------------------, {p}]
+                         I w1 + I w2 - xi[p] - xi[-p + Q]
+```
+
+It is the first step of the T-matrix. At Q = 0 and zero total frequency the summand is tanh(ξ/2T)/2ξ, and the sum over
+the momenta diverges as the logarithm of 1/T when the temperature goes to zero: the Cooper instability.
+
 ## Bosons
 
 The channels of a real boson are s (a b | c d), t (a c | b d) and u (a d | b c), with a, b, c, d at the corners in this

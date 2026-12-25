@@ -90,7 +90,7 @@ SimplifyDiagrams[a + b]
 ```
 
 A substitution needs the new head declared like the old one: with `G0` symmetric and `G` not, the terms of `G` with
-their labels exchanged are not recognized as equal. The rule `G0 -> G` of `LuttingerWardFunctional` and
+their labels exchanged are not recognised as equal. The rule `G0 -> G` of `LuttingerWardFunctional` and
 `PerturbativeFullVertex` gives the message `FunctionalDiagrams::rulesymmetry` then; a substitution of your own,
 `expr /. G0 -> G`, is not checked.
 

@@ -1,5 +1,5 @@
 The diagrams of the package are functions of labels. Two families of evaluations turn them into formulas: in momentum
-and Matsubara frequency at finite temperature, and loop integrals in dimensional regularization at zero temperature.
+and Matsubara frequency at finite temperature, and loop integrals in dimensional regularisation at zero temperature.
 Both route the momenta through the lines; for general loop calculations, pass the integrands to a program made for
 them.
 
@@ -98,7 +98,7 @@ The loss function −Im 1/ε, here for $r_s=3$, shows the particle–hole contin
 
 ![Loss function in the plane of momentum and energy: a bright line, the plasmon, above the particle-hole continuum, which it meets near the Fermi momentum](images/plasmon.svg)
 
-## Dimensional regularization
+## Dimensional regularisation
 
 φ⁴ theory with a mass m, and its self-energy at first order, the tadpole:
 
@@ -149,4 +149,4 @@ Every loop carries the MS-bar measure μ^(2ε) (e^γE/4π)^ε ∫d^dk/(2π)^d (`
 appears, and the pole is the MS-bar counterterm (`PolePart`). The manual, section *Evaluation: dimensional
 regularization*, goes on to two loops, the infrared rearrangement and the β function of φ⁴ theory; section *Evaluation:
 QED at one loop* does the Dirac algebra, the one-loop integrals with Feynman parameters, and the self-energy, vacuum
-polarization and vertex of QED.
+polarisation and vertex of QED.

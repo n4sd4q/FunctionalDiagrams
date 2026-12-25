@@ -29,7 +29,7 @@
 <nav aria-label="Guides"><h2>Start</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="declaring-a-theory.html">Declaring a theory</a></li><li><a href="reading-the-weights.html">Reading the weights</a></li><li><a href="faq.html">FAQ</a></li></ul><h2>Recipes</h2><ul><li><a href="orders-and-simplification.html">Orders and simplification</a></li><li><a href="exact-equations.html">Exact equations</a></li><li><a href="particle-particle-diagrams.html">Particle–particle diagrams</a></li><li><a href="evaluating-diagrams.html">Evaluating diagrams</a></li><li><a href="disorder.html">Disorder</a></li><li><a href="other-theories.html">Other theories</a></li><li><a href="pictures-in-latex.html" aria-current="page">Pictures in LaTeX</a><ul><li><a href="#the-tikz-code">The TikZ code</a></li><li><a href="#size-and-labels">Size and labels</a></li><li><a href="#one-picture-at-a-time">One picture at a time</a></li><li><a href="#formulas">Formulas</a></li></ul></li><li><a href="working-in-scripts.html">Working in scripts</a></li></ul><h2>Reference</h2><ul><li><a href="conventions.html">Conventions</a></li></ul></nav></aside>
 <main id="text">
 <h1>Pictures in LaTeX</h1>
-<p><code>DiagramToTikZ</code> gives the pictures of <code>DiagramPlot</code> as TikZ code for a paper: a sum of <code>tikzpicture</code>s, each with its weight, to be used in math mode. <code>ExpressionToLaTeX</code> gives the formula of the same expression.</p>
+<p><code><a class="function" href="functions.html#DiagramToTikZ">DiagramToTikZ</a></code> gives the pictures of <code><a class="function" href="functions.html#DiagramPlot">DiagramPlot</a></code> as TikZ code for a paper: a sum of <code>tikzpicture</code>s, each with its weight, to be used in math mode. <code><a class="function" href="functions.html#ExpressionToLaTeX">ExpressionToLaTeX</a></code> gives the formula of the same expression.</p>
 <h2 id="the-tikz-code"><a href="#the-tikz-code">The TikZ code</a></h2>
 <p>The self-energy of φ<sup>4</sup> theory at first order:</p>
 <div class="code"><pre><code>Needs["FunctionalDiagrams`"]
@@ -93,9 +93,9 @@ DiagramToTikZ[sigma, {a, b}]</code></pre><button type="button" data-copy>Copy</b
 <p>and input it in math mode, where the pictures sit on the math axis, aligned with the signs and the weights:</p>
 <pre class="shell"><code>The self-energy of $\phi^4$ theory at first order is
 \[ \Sigma(a, b) = \input{sigma.tex} \]</code></pre>
-<p><code>DiagramToTikZ</code> ignores the option <code>"Appearance"</code> of <code>DiagramPlot</code>: its code is for white pages. On a page that may be dark (a README, a wiki), put the picture on a white card.</p>
+<p><code><a class="function" href="functions.html#DiagramToTikZ">DiagramToTikZ</a></code> ignores the option <code>"Appearance"</code> of <code><a class="function" href="functions.html#DiagramPlot">DiagramPlot</a></code>: its code is for white pages. On a page that may be dark (a README, a wiki), put the picture on a white card.</p>
 <h2 id="size-and-labels"><a href="#size-and-labels">Size and labels</a></h2>
-<p>The options of <code>DiagramPlot</code> work here too (<code>"ExternalOrder"</code>, <code>"LegDirections"</code>, <code>"Couplings"</code>, ...); these set the look on the page:</p>
+<p>The options of <code><a class="function" href="functions.html#DiagramPlot">DiagramPlot</a></code> work here too (<code>"ExternalOrder"</code>, <code>"LegDirections"</code>, <code>"Couplings"</code>, ...); these set the look on the page:</p>
 <div class="scroll"><table><thead><tr><th>option</th><th>value by default</th><th>what it sets</th></tr></thead><tbody><tr><td><code>"Scale"</code></td><td><code>0.7</code></td><td>centimetres per unit of the drawing</td></tr><tr><td><code>"LineWidth"</code></td><td><code>Automatic</code>: 0.7</td><td>the width of the lines in pt; arrow heads, dashes, waves and double lines follow it</td></tr><tr><td><code>"LabelFont"</code></td><td><code>"\\small"</code></td><td>the font command of the labels</td></tr><tr><td><code>"Labels"</code></td><td><code>{}</code></td><td>rules from labels to LaTeX, <code>{a -&gt; "x_1"}</code>; by default <code>x12</code> is written x<sub>12</sub>, <code>lambda</code> λ, <code>etabar</code> η̄</td></tr></tbody></table></div>
 <p><code>SetOptions[DiagramToTikZ, "Scale" -&gt; 0.5]</code> changes a default for the session. The showcase uses <code>"Scale" -&gt; 0.34</code>, <code>"LineWidth" -&gt; 0.42</code> and <code>"LabelFont" -&gt; "\\tiny"</code> for its small pictures.</p>
 <h2 id="one-picture-at-a-time"><a href="#one-picture-at-a-time">One picture at a time</a></h2>
@@ -103,7 +103,7 @@ DiagramToTikZ[sigma, {a, b}]</code></pre><button type="button" data-copy>Copy</b
 <div class="code"><pre><code>pieces = DiagramToTikZ[sigma, {a, b}, "Output" -&gt; "List"];
 {Length[pieces], First[pieces[[1]]]}</code></pre><button type="button" data-copy>Copy</button></div>
 <pre class="out"><code>{1, \frac{1}{2}}</code></pre>
-<p>The whole sum, as <code>DiagramToTikZ</code> gives it, puts <code>\allowbreak</code> between the terms: in inline math (<code>$...$</code>) a long sum breaks between two terms at the end of a line.</p>
+<p>The whole sum, as <code><a class="function" href="functions.html#DiagramToTikZ">DiagramToTikZ</a></code> gives it, puts <code>\allowbreak</code> between the terms: in inline math (<code>$...$</code>) a long sum breaks between two terms at the end of a line.</p>
 <h2 id="formulas"><a href="#formulas">Formulas</a></h2>
 <div class="code"><pre><code>ExpressionToLaTeX[sigma, "Names" -&gt; {D0 -&gt; "D_0"}]</code></pre><button type="button" data-copy>Copy</button></div>
 <pre class="out"><code>-\frac{1}{2}\,\lambda\,D_0(a,a)\,\delta(a,b)</code></pre>

@@ -150,7 +150,7 @@ G₀(k, iω) = 1/(iω − ξ_k). The density correlation function ⟨ρρ⟩_c o
 and its boson propagator ⟨φφ⟩₀ is minus the 𝒟₀ = −⟨Tφφ⟩₀ of the textbooks. Each closed fermion loop gets the factor
 `"SpinDegeneracy"` on evaluation. Manual: *Evaluation: Matsubara sums*, and [Evaluating diagrams](Evaluating-Diagrams).
 
-## Dimensional regularization
+## Dimensional regularisation
 
 Euclidean, a line is 1/(q² + m²) (`ScalarPropagator`), d = 4 − 2ε, every loop μ^(2ε) (e^γE/4π)^ε ∫d^dk/(2π)^d: minimal
 subtraction is then the MS-bar scheme, with no γE or ln 4π in the results. φ⁴ theory with λ/4!;

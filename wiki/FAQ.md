@@ -227,7 +227,7 @@ you need:
 
 In part. `EvaluateMatsubara` writes a diagram in momentum and Matsubara frequency, does the frequency sums and leaves
 the momentum integrals as `MomentumSum`; `IntegrateLoops` does the loop integrals that reduce to one-loop ones in
-dimensional regularization, and `IntegrateOneLoop` the one-loop integrals of QED. Anything beyond that is better done
+dimensional regularisation, and `IntegrateOneLoop` the one-loop integrals of QED. Anything beyond that is better done
 with a program made for loop integrals, from the integrands that the package writes. See
 [Evaluating diagrams](Evaluating-Diagrams).
 

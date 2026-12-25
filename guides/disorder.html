@@ -276,7 +276,7 @@ DiagramPlot[green, {x, y}]</code></pre><button type="button" data-copy>Copy</but
 <use xlink:href="#disorder_green-glyph-0-1" x="129.123877" y="52.292279"/>
 </g>
 </svg></figure>
-<p><code>PerturbativeCorrelationFunction</code> averages the numerator and the denominator of ⟨ψψ̄⟩ separately (the <i>annealed</i> average). Impurities do not move, and what is averaged is the Green function of each sample, <span class="keep"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="\overline{(G_0^{-1}-U)^{-1}}" style="width:5.995em;height:1.687em;vertical-align:-0.447em;margin:0 -0.10em" viewBox="0 0 59.727 16.808">
+<p><code><a class="function" href="functions.html#PerturbativeCorrelationFunction">PerturbativeCorrelationFunction</a></code> averages the numerator and the denominator of ⟨ψψ̄⟩ separately (the <i>annealed</i> average). Impurities do not move, and what is averaged is the Green function of each sample, <span class="keep"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="\overline{(G_0^{-1}-U)^{-1}}" style="width:5.995em;height:1.687em;vertical-align:-0.447em;margin:0 -0.10em" viewBox="0 0 59.727 16.808">
 <defs>
 <g>
 <g id="m4ad0194d0-glyph-0-0">
@@ -336,7 +336,7 @@ DiagramPlot[green, {x, y}]</code></pre><button type="button" data-copy>Copy</but
 <g fill="currentColor" fill-opacity="1">
 <use xlink:href="#m4ad0194d0-glyph-3-0" x="54.44639" y="9.473"/>
 </g>
-</svg></span> (the <i>quenched</i> average): one open line with insertions of U. The closed fermion loops belong to the partition function of the electrons in the potential, which cancels sample by sample, and <code>DropClosedLoops</code> removes them. The replica trick (<a href="https://doi.org/10.1088/0305-4608/5/5/017">Edwards and Anderson 1975</a>) leads to the same rule.</p>
+</svg></span> (the <i>quenched</i> average): one open line with insertions of U. The closed fermion loops belong to the partition function of the electrons in the potential, which cancels sample by sample, and <code><a class="function" href="functions.html#DropClosedLoops">DropClosedLoops</a></code> removes them. The replica trick (<a href="https://doi.org/10.1088/0305-4608/5/5/017">Edwards and Anderson 1975</a>) leads to the same rule.</p>
 <h2 id="the-self-energy-and-the-scattering-rate"><a href="#the-self-energy-and-the-scattering-rate">The self-energy and the scattering rate</a></h2>
 <p>The scattering gives an electron of momentum k a finite lifetime τ, which is read off the self-energy Σ: the sum of the diagrams that do not fall apart when one line G<sub>0</sub> is cut, without their external legs. In its evaluation the rule <code>{"Static", w}</code> says that <code>W</code> is the correlator of a static potential, with the Fourier transform w(q): the scattering is elastic, so the line carries a momentum and no frequency, and there is no frequency sum. The momentum k and the frequency ω enter at y and leave at x; ξ is the energy of the electrons from the Fermi level:</p>
 <div class="code"><pre><code>sigma = AmputateExternalLegs[ParticleIrreducibleDiagrams[green, 1, {x, y}, {G0}],
@@ -1120,7 +1120,7 @@ ExpressionToLaTeX[EvaluateMatsubara[sigma, external,
 <g fill="currentColor" fill-opacity="1">
 <use xlink:href="#m2591d7319-glyph-1-1" x="96.086695" y="10.007"/>
 </g>
-</svg>.</span> <code>LuttingerWardFunctional</code> keeps the vacuum diagrams that do not fall apart when two lines <code>G</code> are cut. The impurity line stays <code>W</code>, since its self-energy would be a closed loop:</p>
+</svg>.</span> <code><a class="function" href="functions.html#LuttingerWardFunctional">LuttingerWardFunctional</a></code> keeps the vacuum diagrams that do not fall apart when two lines <code>G</code> are cut. The impurity line stays <code>W</code>, since its self-energy would be a closed loop:</p>
 <div class="code"><pre><code>Phi = LuttingerWardFunctional[Z0, potential, 4, {G0 -&gt; G}];
 sigmaG = DropClosedLoops[FunctionalDerivative[Phi, G[y, x]], {G}];
 DiagramPlot[sigmaG, {x, y}]</code></pre><button type="button" data-copy>Copy</button></div>

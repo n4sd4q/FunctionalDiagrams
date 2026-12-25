@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FunctionalDiagrams: Evaluating diagrams</title>
-<meta name="description" content="Matsubara sums and dimensional regularization">
+<meta name="description" content="Matsubara sums and dimensional regularisation">
 <meta property="og:title" content="FunctionalDiagrams: Evaluating diagrams">
-<meta property="og:description" content="Matsubara sums and dimensional regularization">
+<meta property="og:description" content="Matsubara sums and dimensional regularisation">
 <meta property="og:url" content="https://n4sd4q.github.io/FunctionalDiagrams/guides/evaluating-diagrams.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://n4sd4q.github.io/FunctionalDiagrams/Logo/social_preview.png">
@@ -26,10 +26,10 @@
 </svg>FunctionalDiagrams</a><a href="index.html" aria-current="page">Guides</a><a href="functions.html">Functions</a><a href="https://n4sd4q.github.io/FunctionalDiagrams/Documentation/FunctionalDiagrams_Manual.pdf">Manual (PDF)</a><a href="https://github.com/n4sd4q/FunctionalDiagrams">GitHub</a></nav></div>
 <div class="frame">
 <aside><div class="search" hidden><input type="search" id="query" placeholder="Search" aria-label="Search the guides and the functions" autocomplete="off" spellcheck="false"><ul id="results" aria-live="polite"></ul></div>
-<nav aria-label="Guides"><h2>Start</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="declaring-a-theory.html">Declaring a theory</a></li><li><a href="reading-the-weights.html">Reading the weights</a></li><li><a href="faq.html">FAQ</a></li></ul><h2>Recipes</h2><ul><li><a href="orders-and-simplification.html">Orders and simplification</a></li><li><a href="exact-equations.html">Exact equations</a></li><li><a href="particle-particle-diagrams.html">Particle–particle diagrams</a></li><li><a href="evaluating-diagrams.html" aria-current="page">Evaluating diagrams</a><ul><li><a href="#matsubara-sums">Matsubara sums</a></li><li><a href="#dimensional-regularization">Dimensional regularization</a></li></ul></li><li><a href="disorder.html">Disorder</a></li><li><a href="other-theories.html">Other theories</a></li><li><a href="pictures-in-latex.html">Pictures in LaTeX</a></li><li><a href="working-in-scripts.html">Working in scripts</a></li></ul><h2>Reference</h2><ul><li><a href="conventions.html">Conventions</a></li></ul></nav></aside>
+<nav aria-label="Guides"><h2>Start</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="declaring-a-theory.html">Declaring a theory</a></li><li><a href="reading-the-weights.html">Reading the weights</a></li><li><a href="faq.html">FAQ</a></li></ul><h2>Recipes</h2><ul><li><a href="orders-and-simplification.html">Orders and simplification</a></li><li><a href="exact-equations.html">Exact equations</a></li><li><a href="particle-particle-diagrams.html">Particle–particle diagrams</a></li><li><a href="evaluating-diagrams.html" aria-current="page">Evaluating diagrams</a><ul><li><a href="#matsubara-sums">Matsubara sums</a></li><li><a href="#dimensional-regularisation">Dimensional regularisation</a></li></ul></li><li><a href="disorder.html">Disorder</a></li><li><a href="other-theories.html">Other theories</a></li><li><a href="pictures-in-latex.html">Pictures in LaTeX</a></li><li><a href="working-in-scripts.html">Working in scripts</a></li></ul><h2>Reference</h2><ul><li><a href="conventions.html">Conventions</a></li></ul></nav></aside>
 <main id="text">
 <h1>Evaluating diagrams</h1>
-<p>The diagrams of the package are functions of labels. Two families of evaluations turn them into formulas: in momentum and Matsubara frequency at finite temperature, and loop integrals in dimensional regularization at zero temperature. Both route the momenta through the lines; for general loop calculations, pass the integrands to a program made for them.</p>
+<p>The diagrams of the package are functions of labels. Two families of evaluations turn them into formulas: in momentum and Matsubara frequency at finite temperature, and loop integrals in dimensional regularisation at zero temperature. Both route the momenta through the lines; for general loop calculations, pass the integrands to a program made for them.</p>
 <h2 id="matsubara-sums"><a href="#matsubara-sums">Matsubara sums</a></h2>
 <p>The electron gas, and its self-energy at first order:</p>
 <div class="code"><pre><code>Needs["FunctionalDiagrams`"]
@@ -47,7 +47,7 @@ DeclareMatsubaraFrequency[w, "Fermion"];
 EvaluateMatsubara[sigma, {y -&gt; {k, I w}, x -&gt; {-k, -I w}}, rules,
   "SpinDegeneracy" -&gt; 2, "LoopMomenta" -&gt; {p}]</code></pre><button type="button" data-copy>Copy</button></div>
 <pre class="out"><code>-MomentumSum[FermiFunction[xi[p]] v[k - p], {p}] + 2 MomentumSum[FermiFunction[xi[p]], {p}] v[0]</code></pre>
-<p>The names in <code>"LoopMomenta"</code> must be symbols without a value. The result is the Fock term, and the Hartree term with the factor 2 of the spin of its closed loop: the frequency sums are done (by residues), the momentum integrals stay as <code>MomentumSum[f, {p}]</code>, the integral <span class="keep"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="\int d^dp/(2\pi)^d" style="width:5.806em;height:1.445em;vertical-align:-0.429em;margin:0 -0.10em" viewBox="0 0 57.839 14.399">
+<p>The names in <code>"LoopMomenta"</code> must be symbols without a value. The result is the Fock term, and the Hartree term with the factor 2 of the spin of its closed loop: the frequency sums are done (by residues), the momentum integrals stay as <code><a class="function" href="functions.html#MomentumSum">MomentumSum</a>[f, {p}]</code>, the integral <span class="keep"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="\int d^dp/(2\pi)^d" style="width:5.806em;height:1.445em;vertical-align:-0.429em;margin:0 -0.10em" viewBox="0 0 57.839 14.399">
 <defs>
 <g>
 <g id="mac546c7c4-glyph-0-0">
@@ -129,9 +129,9 @@ EvaluateMatsubara[bubble, {b -&gt; {q, I nu}, a -&gt; {-q, -I nu}}, rules,
 <pre class="out"><code>               FermiFunction[xi[p]] - FermiFunction[xi[p + q]]
 -2 MomentumSum[-----------------------------------------------, {p}]
                           I nu + xi[p] - xi[p + q]</code></pre>
-<p>This is <b>minus</b> the Lindhard function χ<sub>0</sub> of the textbooks: the package’s ⟨ρρ⟩_c has the sign of a correlation function (<a href="conventions.html#matsubara-frequencies">Conventions</a>). <code>AnalyticContinuation</code>, <code>RetardedImaginaryPart</code> and <code>ZeroTemperatureLimit</code> continue the result to real frequency and take its limits; <code>CheckCuttingRules</code> compares the imaginary part with the cutting rules at finite temperature. The manual, section <i>Evaluation: Matsubara sums</i>, has the second-order self-energy, phonons, and the grand potential of the 2PI effective action.</p>
+<p>This is <b>minus</b> the Lindhard function χ<sub>0</sub> of the textbooks: the package’s ⟨ρρ⟩_c has the sign of a correlation function (<a href="conventions.html#matsubara-frequencies">Conventions</a>). <code><a class="function" href="functions.html#AnalyticContinuation">AnalyticContinuation</a></code>, <code><a class="function" href="functions.html#RetardedImaginaryPart">RetardedImaginaryPart</a></code> and <code><a class="function" href="functions.html#ZeroTemperatureLimit">ZeroTemperatureLimit</a></code> continue the result to real frequency and take its limits; <code><a class="function" href="functions.html#CheckCuttingRules">CheckCuttingRules</a></code> compares the imaginary part with the cutting rules at finite temperature. The manual, section <i>Evaluation: Matsubara sums</i>, has the second-order self-energy, phonons, and the grand potential of the 2PI effective action.</p>
 <h3 id="the-random-phase-approximation"><a href="#the-random-phase-approximation">The random-phase approximation</a></h3>
-<p>At first order the correlation of the densities has six diagrams. One of them falls apart when its interaction line is cut, two bubbles joined by <code>V</code>; <code>IrreducibleDiagrams</code> keeps the other five:</p>
+<p>At first order the correlation of the densities has six diagrams. One of them falls apart when its interaction line is cut, two bubbles joined by <code>V</code>; <code><a class="function" href="functions.html#IrreducibleDiagrams">IrreducibleDiagrams</a></code> keeps the other five:</p>
 <div class="code"><pre><code>first = ConnectedCorrelationFunction[Z0, {psibar[a], psi[a], psibar[b], psi[b]},
    interaction, {1}];
 chain = SimplifyDiagrams[first - IrreducibleDiagrams[first, {{a}, {b}}, 1, {V}]];
@@ -734,7 +734,7 @@ loss[q_, omega_, rs_] := -Im[1/(1 + 4 rs/(Pi (9 Pi/4)^(1/3))/q^2 lindhard[q, ome
 <use xlink:href="#plasmon-plasmon-glyph-5-1" x="272.545" y="21.752"/>
 </g>
 </svg></figure>
-<h2 id="dimensional-regularization"><a href="#dimensional-regularization">Dimensional regularization</a></h2>
+<h2 id="dimensional-regularisation"><a href="#dimensional-regularisation">Dimensional regularisation</a></h2>
 <p>φ<sup>4</sup> theory with a mass m, and its self-energy at first order, the tadpole:</p>
 <div class="code"><pre><code>DeclareSource[J]; DeclareField[phi, J]; DeclareSymmetric[D0];
 Zb = Exp[1/2 IntegralOver[J[x] D0[x, y] J[y], {x, y}]];
@@ -744,7 +744,7 @@ tadpole = AmputateExternalLegs[propagator, {a, b}, {D0}]</code></pre><button typ
 <pre class="out"><code>  1
 -(-) (lambda D0[a, a] DeltaFunction[a, b])
   2</code></pre>
-<p><code>DiagramLoopIntegral</code> writes it in momentum space, with the line <code>D0</code> a scalar propagator 1/(q<sup>2</sup> + m<sup>2</sup>), and <code>IntegrateLoops</code> does the loop integral in d = 4 − 2ε:</p>
+<p><code><a class="function" href="functions.html#DiagramLoopIntegral">DiagramLoopIntegral</a></code> writes it in momentum space, with the line <code>D0</code> a scalar propagator 1/(q<sup>2</sup> + m<sup>2</sup>), and <code><a class="function" href="functions.html#IntegrateLoops">IntegrateLoops</a></code> does the loop integral in d = 4 − 2ε:</p>
 <div class="code"><pre><code>loop = DiagramLoopIntegral[tadpole, {a -&gt; p, b -&gt; -p}, {D0 -&gt; {"Scalar", m}},
   "LoopMomenta" -&gt; {k}]</code></pre><button type="button" data-copy>Copy</button></div>
 <pre class="out"><code>  1
@@ -759,7 +759,7 @@ lambda m    lambda m                   RenormalizationScale
 --------- + ---------- - ------------------------------------
       2              2                       2
  32 Pi      32 eps Pi                   32 Pi</code></pre>
-<p>Every loop carries the MS-bar measure μ^(2ε) (e^γE/4π)^ε ∫d^dk/(2π)^d (<code>RenormalizationScale</code> is μ), so no γE or ln 4π appears, and the pole is the MS-bar counterterm (<code>PolePart</code>). The manual, section <i>Evaluation: dimensional regularization</i>, goes on to two loops, the infrared rearrangement and the β function of φ<sup>4</sup> theory; section <i>Evaluation: QED at one loop</i> does the Dirac algebra, the one-loop integrals with Feynman parameters, and the self-energy, vacuum polarization and vertex of QED.</p>
+<p>Every loop carries the MS-bar measure μ^(2ε) (e^γE/4π)^ε ∫d^dk/(2π)^d (<code><a class="function" href="functions.html#RenormalizationScale">RenormalizationScale</a></code> is μ), so no γE or ln 4π appears, and the pole is the MS-bar counterterm (<code><a class="function" href="functions.html#PolePart">PolePart</a></code>). The manual, section <i>Evaluation: dimensional regularization</i>, goes on to two loops, the infrared rearrangement and the β function of φ<sup>4</sup> theory; section <i>Evaluation: QED at one loop</i> does the Dirac algebra, the one-loop integrals with Feynman parameters, and the self-energy, vacuum polarisation and vertex of QED.</p>
 <nav class="near" aria-label="Previous and next guide"><a class="back" href="particle-particle-diagrams.html"><span>Previous</span>Particle–particle diagrams</a><a class="on" href="disorder.html"><span>Next</span>Disorder</a></nav>
 </main>
 </div>

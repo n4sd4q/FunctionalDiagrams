@@ -73,6 +73,84 @@ problems: the guide on [Installation](https://n4sd4q.github.io/FunctionalDiagram
 | [Website](https://n4sd4q.github.io/FunctionalDiagrams/) | the package on one page, with more examples |
 | [Changelog](CHANGELOG.md) | what changed in each version |
 
+## What it does
+
+- Perturbation theory: correlation functions, *Z* and log *Z* order by order, and the classes of diagrams: connected, one- and
+  two-particle irreducible, skeleton, reducible in a channel.
+- Φ[*G*] and its derivatives, Σ and Γ⁰; Φ[*G*, *W*], whose first diagram is the *GW* approximation, and Φ[*G*, *D*] for electrons and
+  phonons; with the Nambu propagator as the variable, the gap and the particle–particle kernel; Potthoff's self-energy functional.
+- Exact equations: Dyson, Bethe–Salpeter, parquet, Schwinger–Dyson and Hedin's equations, drawn with blobs and tested order by order
+  against perturbation theory.
+- Response functions: the density response with its vertex corrections, conserving approximations, the Ward identity.
+- Matsubara sums in closed form, analytic continuation, imaginary parts; the integrals over the momenta are left.
+- Pictures in the style of many-body papers, in a notebook or as TikZ, and formulas as LaTeX.
+
+A theory is declared by its fields, its propagators and its vertices: real and complex bosons, fermions, phonons, disorder. The second
+part of the showcase applies the same functions to field theory: φ⁴ theory to two loops in dimensional regularisation, up to the critical
+exponents, QED at one loop, and the diagrams of QCD.
+
+<details>
+<summary>The functions, by task</summary>
+
+**Diagrams from a generating functional**
+- functional derivatives with bosonic and Grassmann sources, chain rule, implicit dependence; a canonical form in which
+  equal diagrams are recognised (`FunctionalDerivative`, `SimplifyDiagrams`)
+- Wick's theorem; Z[J] and W = log Z order by order, at zero or non-zero source; vacuum bubbles and the linked-cluster
+  theorem (`PerturbativeCorrelationFunction`, `ConnectedCorrelationFunction`, `ConnectedVacuumDiagrams`)
+- classes of diagrams: connected, one- and two-particle irreducible, skeleton, reducible in a channel; amputation;
+  Dyson series (`ParticleIrreducibleDiagrams`, `SkeletonDiagrams`, `IrreducibleDiagrams`, `AmputateExternalLegs`)
+
+**Effective actions and exact equations**
+- 1PI vertices as derivatives of the 1PI action, and connected functions as trees of propagators and vertices, for
+  bosons and fermions (`ConnectedFunctionFromVertices`; the shortcut `PerturbativeFullVertex` computes the vertices from
+  the connected functions)
+- the Luttinger–Ward functional Φ[G], with Σ = δΦ/δG and Γ⁰ = δΣ/δG taken by `FunctionalDerivative`, also for several
+  propagators (`LuttingerWardFunctional`; the shortcuts `SelfEnergy`, `IrreducibleVertex`)
+- the 2PI effective action Γ[G] and Γ[φ̄, G], the 1PI effective action Γ[φ̄] and Potthoff's self-energy functional as
+  objects, with traces of operators, derivatives with respect to two-index objects, the grand potential and conserving
+  responses evaluated in Matsubara frequency, and exact zero-dimensional checks (`EffectiveAction2PI`,
+  `EffectiveAction1PI`, `SelfEnergyFunctional`, `TraceLog`, `ZeroDimensionalValue`)
+- Bethe–Salpeter ladders and the parquet decomposition, for fermions (ph, ph̄, pp) and bosons (s, t, u): the fully
+  irreducible vertex and the kernels of the channels as derivatives of the 2PI action, the classification by cutting
+  lines as the check (`BetheSalpeterLadder`, `ParquetDecomposition`)
+- superconductivity: the Nambu propagator of (ψ, ψ̄), anomalous parts included, as the variable of the 2PI functional, which gives
+  the kernels of all three channels and, at first order, Hartree–Fock–Bogoliubov and the BCS gap equation
+  (`"Statistics" -> "Superfield"`, `SuperfieldComponents`)
+- Dyson, Bethe–Salpeter, parquet, Schwinger–Dyson and Hedin's equations and the vertex of a one-body operator, drawn
+  with blobs or checked order by order against perturbation theory (`ExactEquation`, `CheckEquation`, `DeclareBlob`)
+- Hubbard–Stratonovich fields in both directions, and the functional Φ[G, W] whose first diagram is the *GW*
+  approximation (`HubbardStratonovich`, `IntegrateOutField`)
+
+**Evaluating diagrams**
+- momenta and Matsubara frequencies routed through a diagram, frequency sums by residues with Fermi and Bose
+  functions, analytic continuation, and the cutting rules at finite temperature (`EvaluateMatsubara`, `MatsubaraSum`,
+  `CheckCuttingRules`)
+- loop integrals in dimensional regularisation, done one loop after the other (tadpoles, bubbles, G-functions), with
+  the Laurent expansion in ε, MS-bar Z factors and renormalization-group functions; φ⁴ theory to two loops
+  (`DiagramLoopIntegral`, `IntegrateLoops`, `EpsilonExpand`, `BetaFunctionFromZ`)
+- QED at one loop: Dirac algebra in d dimensions, Feynman parameters and tensor reduction, the electron self-energy, the
+  vacuum polarisation and the vertex, with their renormalisation constants and β(e) (`QEDIntegrand`, `DiracSimplify`, `IntegrateOneLoop`,
+  `VertexFormFactors`)
+
+**Pictures and formulas**
+- diagrams in the usual style of many-body papers (fermion lines straight, loops as circles, ladders as ladders,
+  symmetric diagrams drawn symmetric), exact equations with blobs, and formulas as LaTeX (`DiagramPlot`,
+  `DiagramToTikZ`, `ExpressionToLaTeX`); in a notebook, from Mathematica 14.3, the pictures follow its light or dark
+  appearance
+
+</details>
+
+**Scope.** The package computes exact symbolic sums of diagrams; it is not a program for the numerical evaluation of
+Feynman integrals. It does the frequency sums at finite temperature (the momentum integrals stay symbolic), the loop
+integrals that reduce to nested one-loop ones in dimensional regularisation, and one-loop QED. The sums over the frequencies
+are for normal propagators and for vertices that do not depend on the momenta: diagrams with anomalous lines are derived and
+drawn but not evaluated, and a current vertex, or a coupling that depends on the momentum of the electron, is put into the
+integrand by hand. The number of diagrams
+grows factorially with the order: for fermions with a two-body interaction the Green function has 706 at fourth order and
+8162 at fifth ([how far to go](https://n4sd4q.github.io/FunctionalDiagrams/guides/faq.html#how-high-an-order-can-i-compute)). The pictures
+follow rules made for many-body diagrams and trees of vertex functions; other diagrams get a general layout, readable
+but not always as in a textbook.
+
 ## A first example
 
 ```mathematica
@@ -174,7 +252,7 @@ vertex">
 approximation and its vertex corrections.
 
 <img src="Documentation/readme_5.svg" width="496" alt="Hedin's equations for Sigma, W, P and the vertex, and the functional
-Phi[G, W] with its derivatives, the GW self-energy and the polarization">
+Phi[G, W] with its derivatives, the GW self-energy and the polarisation">
 
 **Superconductivity.** Φ as a functional of the normal and of the anomalous propagators (two arrows), the Gor'kov equations,
 Hartree–Fock and the BCS gap Δ.
@@ -188,84 +266,6 @@ self-consistent Born approximation and the first crossed diagram.
 <img src="Documentation/readme_7.svg" width="496" alt="Electrons in a random potential: the averaged Green function to second order
 in the correlator of the disorder, drawn as a dashed line with a cross, the functional Phi of the averaged propagator, and the
 self-energy, the Born diagram and the crossed one">
-
-## What it does
-
-- Perturbation theory: correlation functions, *Z* and log *Z* order by order, and the classes of diagrams: connected, one- and
-  two-particle irreducible, skeleton, reducible in a channel.
-- Φ[*G*] and its derivatives, Σ and Γ⁰; Φ[*G*, *W*], whose first diagram is the *GW* approximation, and Φ[*G*, *D*] for electrons and
-  phonons; with the Nambu propagator as the variable, the gap and the particle–particle kernel; Potthoff's self-energy functional.
-- Exact equations: Dyson, Bethe–Salpeter, parquet, Schwinger–Dyson and Hedin's equations, drawn with blobs and tested order by order
-  against perturbation theory.
-- Response functions: the density response with its vertex corrections, conserving approximations, the Ward identity.
-- Matsubara sums in closed form, analytic continuation, imaginary parts; the integrals over the momenta are left.
-- Pictures in the style of many-body papers, in a notebook or as TikZ, and formulas as LaTeX.
-
-A theory is declared by its fields, its propagators and its vertices: real and complex bosons, fermions, phonons, disorder. The second
-part of the showcase applies the same functions to field theory: φ⁴ theory to two loops in dimensional regularisation, up to the critical
-exponents, QED at one loop, and the diagrams of QCD.
-
-<details>
-<summary>The functions, by task</summary>
-
-**Diagrams from a generating functional**
-- functional derivatives with bosonic and Grassmann sources, chain rule, implicit dependence; a canonical form in which
-  equal diagrams are recognized (`FunctionalDerivative`, `SimplifyDiagrams`)
-- Wick's theorem; Z[J] and W = log Z order by order, at zero or non-zero source; vacuum bubbles and the linked-cluster
-  theorem (`PerturbativeCorrelationFunction`, `ConnectedCorrelationFunction`, `ConnectedVacuumDiagrams`)
-- classes of diagrams: connected, one- and two-particle irreducible, skeleton, reducible in a channel; amputation;
-  Dyson series (`ParticleIrreducibleDiagrams`, `SkeletonDiagrams`, `IrreducibleDiagrams`, `AmputateExternalLegs`)
-
-**Effective actions and exact equations**
-- 1PI vertices as derivatives of the 1PI action, and connected functions as trees of propagators and vertices, for
-  bosons and fermions (`ConnectedFunctionFromVertices`; the shortcut `PerturbativeFullVertex` computes the vertices from
-  the connected functions)
-- the Luttinger–Ward functional Φ[G], with Σ = δΦ/δG and Γ⁰ = δΣ/δG taken by `FunctionalDerivative`, also for several
-  propagators (`LuttingerWardFunctional`; the shortcuts `SelfEnergy`, `IrreducibleVertex`)
-- the 2PI effective action Γ[G] and Γ[φ̄, G], the 1PI effective action Γ[φ̄] and Potthoff's self-energy functional as
-  objects, with traces of operators, derivatives with respect to two-index objects, the grand potential and conserving
-  responses evaluated in Matsubara frequency, and exact zero-dimensional checks (`EffectiveAction2PI`,
-  `EffectiveAction1PI`, `SelfEnergyFunctional`, `TraceLog`, `ZeroDimensionalValue`)
-- Bethe–Salpeter ladders and the parquet decomposition, for fermions (ph, ph̄, pp) and bosons (s, t, u): the fully
-  irreducible vertex and the kernels of the channels as derivatives of the 2PI action, the classification by cutting
-  lines as the check (`BetheSalpeterLadder`, `ParquetDecomposition`)
-- superconductivity: the Nambu propagator of (ψ, ψ̄), anomalous parts included, as the variable of the 2PI functional, which gives
-  the kernels of all three channels and, at first order, Hartree–Fock–Bogoliubov and the BCS gap equation
-  (`"Statistics" -> "Superfield"`, `SuperfieldComponents`)
-- Dyson, Bethe–Salpeter, parquet, Schwinger–Dyson and Hedin's equations and the vertex of a one-body operator, drawn
-  with blobs or checked order by order against perturbation theory (`ExactEquation`, `CheckEquation`, `DeclareBlob`)
-- Hubbard–Stratonovich fields in both directions, and the functional Φ[G, W] whose first diagram is the *GW*
-  approximation (`HubbardStratonovich`, `IntegrateOutField`)
-
-**Evaluating diagrams**
-- momenta and Matsubara frequencies routed through a diagram, frequency sums by residues with Fermi and Bose
-  functions, analytic continuation, and the cutting rules at finite temperature (`EvaluateMatsubara`, `MatsubaraSum`,
-  `CheckCuttingRules`)
-- loop integrals in dimensional regularization, done one loop after the other (tadpoles, bubbles, G-functions), with
-  the Laurent expansion in ε, MS-bar Z factors and renormalization-group functions; φ⁴ theory to two loops
-  (`DiagramLoopIntegral`, `IntegrateLoops`, `EpsilonExpand`, `BetaFunctionFromZ`)
-- QED at one loop: Dirac algebra in d dimensions, Feynman parameters and tensor reduction, the electron self-energy, the
-  vacuum polarization and the vertex, with their renormalization constants and β(e) (`QEDIntegrand`, `DiracSimplify`, `IntegrateOneLoop`,
-  `VertexFormFactors`)
-
-**Pictures and formulas**
-- diagrams in the usual style of many-body papers (fermion lines straight, loops as circles, ladders as ladders,
-  symmetric diagrams drawn symmetric), exact equations with blobs, and formulas as LaTeX (`DiagramPlot`,
-  `DiagramToTikZ`, `ExpressionToLaTeX`); in a notebook, from Mathematica 14.3, the pictures follow its light or dark
-  appearance
-
-</details>
-
-**Scope.** The package computes exact symbolic sums of diagrams; it is not a program for the numerical evaluation of
-Feynman integrals. It does the frequency sums at finite temperature (the momentum integrals stay symbolic), the loop
-integrals that reduce to nested one-loop ones in dimensional regularization, and one-loop QED. The sums over the frequencies
-are for normal propagators and for vertices that do not depend on the momenta: diagrams with anomalous lines are derived and
-drawn but not evaluated, and a current vertex, or a coupling that depends on the momentum of the electron, is put into the
-integrand by hand. The number of diagrams
-grows factorially with the order: for fermions with a two-body interaction the Green function has 706 at fourth order and
-8162 at fifth ([how far to go](https://n4sd4q.github.io/FunctionalDiagrams/guides/faq.html#how-high-an-order-can-i-compute)). The pictures
-follow rules made for many-body diagrams and trees of vertex functions; other diagrams get a general layout, readable
-but not always as in a textbook.
 
 ## Map of the functions
 
@@ -291,7 +291,7 @@ All of them, with the effective actions and the units, are in the guide
 * Grassmann-odd factors are multiplied with `**`; `FunctionalDerivative[F, s1, ..., sn]` is the left derivative
   δ/δs1 … δ/δsn F, the rightmost acting first.
 * Results are in canonical form: the integration variables are renamed `z1, z2, ...`, so that equal diagrams are
-  recognized and `SimplifyDiagrams[a - b]` is 0 exactly when `a` and `b` are equal.
+  recognised and `SimplifyDiagrams[a - b]` is 0 exactly when `a` and `b` are equal.
 * Fermions: `G0 = -<psi psibar>`, the free generating functional is `Exp[-IntegralOver[G0[x, y] etabar[x] ** eta[y], {x, y}]]`,
   `psi` ↔ δ/δ`etabar`, `psibar` ↔ −δ/δ`eta`; `G[x, y]` is drawn as an arrow from `y` to `x`. The interaction is
   `1/2 ∫ V(x, y) psibar(x) psibar(y) psi(y) psi(x)`.
@@ -348,9 +348,3 @@ If you use FunctionalDiagrams in published work, please cite it as described in 
 Released under the [GNU General Public License, version 3 or later](LICENSE), with two additional terms
 ([`NOTICE`](NOTICE)): the attribution to the author must be kept, and modified versions must say that they are modified,
 by whom and when. Author: Nazzareno Africani (SISSA).
-
-## Star history
-
-<p align="center"><a href="https://star-history.com/#n4sd4q/FunctionalDiagrams&amp;Date"><img
-src="https://api.star-history.com/svg?repos=n4sd4q/functionaldiagrams&amp;type=Date" width="400" alt="Star history
-of FunctionalDiagrams: the number of stars of the repository over time"></a></p>
