@@ -12,6 +12,30 @@ interaction =
 green = -PerturbativeCorrelationFunction[Z0, {psi[x], psibar[y]}, interaction, 2];
 ```
 
+## Higher orders
+
+The order in the interaction is an argument, and the lines that take the derivatives are the same at every order. The Luttinger–Ward functional to fourth order,
+the self-energy and the irreducible vertex, with the number of their diagrams at each order from the first to the fourth:
+
+```mathematica
+Phi4 = LuttingerWardFunctional[Z0, interaction, 4, G0 -> G];
+Sigma4 = FunctionalDerivative[Phi4, G[y, x]];
+Gamma4 = FunctionalDerivative[Sigma4, G[x4, x3]];
+Table[Length[DiagramTerms[OrderPart[f, V, k]]], {f, {Phi4, Sigma4, Gamma4}}, {k, 4}]
+```
+
+```text
+{{2, 2, 6, 20}, {2, 2, 10, 82}, {2, 6, 50, 574}}
+```
+
+These are the skeleton diagrams, with the full propagator *G*, each with its sign and its symmetry factor;
+`DiagramPlot[OrderPart[Sigma4, V, 3], {x, y}]` draws the ten of the self-energy at third order. A single diagram, or a class of
+them, is an expression like any other: its derivative is the vertex consistent with it.
+
+The number of diagrams grows factorially, and sets the limit in practice: at fifth order Φ, Σ and Γ⁰ have 118, 898 and 8082. The
+pictures are easy to read up to the third order; from the fourth on some lines overlap. The same lines serve for any theory declared as in
+[Declaring a theory](Declaring-a-Theory.md); [Other theories](Other-Theories.md) has a table of them.
+
 ## Selecting and counting orders
 
 `OrderPart[expr, V, k]` keeps the terms with k factors of the head `V` (for a coupling constant, the terms

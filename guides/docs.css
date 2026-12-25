@@ -85,6 +85,7 @@ blockquote { margin: 0 0 16px; padding-left: 20px; }
 summary { margin: 16px 0; cursor: pointer; }
 .letters { position: absolute; width: 0; height: 0; overflow: hidden; }      /* the outlines that the formulas of the page use */
 .f { max-width: none; fill: currentColor; overflow: visible; }
+.wide { width: min(100%, var(--width)); min-width: calc(0.72 * var(--width)); height: auto; }
 .diagrams { padding-top: 12px; line-height: 40px; overflow: visible; }           /* a sum of diagrams fills its lines as the words of a text do */
 .diagrams svg { display: inline-block; max-width: 100%; }
 
@@ -128,7 +129,13 @@ tbody tr:first-child td { padding-top: 10px; }
 @media (max-width: 1000px) {
   .frame { display: block; padding: 0 24px 72px; }
   aside { position: static; max-height: none; padding: 24px 0 0; }
-  aside nav { display: none; }                              /* the guides are listed in the first page, and the search finds the rest */
+  /* of the index only the sections of the page that is open, in a few lines; the guides and the chapters are listed in the first page of each */
+  aside nav:not(:has([aria-current] + ul), .whole, .names), aside nav:not(.names) > h2 { display: none; }
+  aside nav:not(.whole) > ul > li:not(:has(> [aria-current] + ul)), aside nav:not(.names) li > a[aria-current] { display: none; }
+  aside nav { margin-top: 12px; }
+  aside nav:not(.names) li, aside nav:not(.names) li ul { display: inline; margin: 0; }
+  aside nav:not(.names) li a { display: inline-block; margin: 4px 18px 4px 0; color: var(--grey); font-size: 16px; text-decoration: underline; text-decoration-thickness: 1px; }
+  aside nav:not(.names) .calls { display: none; }
   aside nav.names { display: block; margin-top: 8px; }      /* the groups of the functions, a long page: their titles only */
   .names ul { display: none; }
   .names h2 { display: inline-block; margin: 8px 18px 0 0; }
@@ -145,8 +152,8 @@ tbody tr:first-child td { padding-top: 10px; }
   .code pre { padding: 12px 14px; font-size: 13px; line-height: 20px; }
   .out, .math { padding: 4px 14px; }
 }
-@media (max-width: 480px) {                                 /* the parts of the documentation; GitHub is in the front page */
-  .bar a:last-child { display: none; }
+@media (max-width: 480px) {                                 /* the parts of the documentation; the showcase and GitHub are in the front page */
+  .bar a:nth-last-child(-n+2) { display: none; }
   .name { column-gap: 8px; min-width: 32px; font-size: 17px; }
   .name svg { width: 32px; height: 38px; }
 }

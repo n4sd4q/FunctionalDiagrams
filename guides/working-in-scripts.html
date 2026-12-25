@@ -23,7 +23,7 @@
 <path d="M 71.54 102.00 L 56.46 111.36 L 56.46 92.64 Z" fill="white"/>
 <circle cx="26" cy="64" r="7" fill="white"/>
 <circle cx="102" cy="64" r="7" fill="white"/>
-</svg><span>FunctionalDiagrams</span></a><a href="../guides/index.html" aria-current="page">Guides</a><a href="../manual/index.html">Manual</a><a href="../guides/functions.html">Functions</a><a href="https://github.com/n4sd4q/FunctionalDiagrams">GitHub</a></nav></div>
+</svg><span>FunctionalDiagrams</span></a><a href="../guides/index.html" aria-current="page">Guides</a><a href="../manual/index.html">Manual</a><a href="../guides/functions.html">Functions</a><a href="../guides/showcase.html">Showcase</a><a href="https://github.com/n4sd4q/FunctionalDiagrams">GitHub</a></nav></div>
 <div class="frame">
 <aside><div class="search" hidden><input type="search" id="query" placeholder="Search" aria-label="Search the guides, the manual and the functions" autocomplete="off" spellcheck="false"><ul id="results" aria-live="polite"></ul></div>
 <nav aria-label="Guides"><h2>Start</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="declaring-a-theory.html">Declaring a theory</a></li><li><a href="reading-the-weights.html">Reading the weights</a></li><li><a href="faq.html">FAQ</a></li></ul><h2>Recipes</h2><ul><li><a href="orders-and-simplification.html">Orders and simplification</a></li><li><a href="exact-equations.html">Exact equations</a></li><li><a href="particle-particle-diagrams.html">Particle–particle diagrams</a></li><li><a href="evaluating-diagrams.html">Evaluating diagrams</a></li><li><a href="disorder.html">Disorder</a></li><li><a href="other-theories.html">Other theories</a></li><li><a href="pictures-in-latex.html">Pictures in LaTeX</a></li><li><a href="working-in-scripts.html" aria-current="page">Working in scripts</a><ul><li><a href="#printing-results">Printing results</a></li><li><a href="#lines-and-statements">Lines and statements</a></li><li><a href="#long-computations">Long computations</a></li><li><a href="#examples-in-the-repository">Examples in the repository</a></li></ul></li></ul><h2>Reference</h2><ul><li><a href="conventions.html">Conventions</a></li></ul></nav><nav class="pdfs" aria-label="PDF"><h2>PDF</h2><ul><li><a href="https://n4sd4q.github.io/FunctionalDiagrams/Showcase/FunctionalDiagrams_Showcase.pdf">Showcase</a>, 107 pages, <a href="../guides/showcase.html">by chapter</a></li><li><a href="https://n4sd4q.github.io/FunctionalDiagrams/Documentation/FunctionalDiagrams_Manual.pdf">Manual</a>, 102 pages</li></ul></nav></aside>
@@ -77,7 +77,8 @@ document.querySelectorAll('[data-copy]').forEach(function (button) {
     var whole = fold(field.value.trim()), words = whole.split(/\s+/).filter(Boolean);
     list.textContent = '';
     if (!words.length) return;
-    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.words.indexOf(w) >= 0 || e.words.indexOf(w.replace(/-/g, '') || w) >= 0; }); });
+    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.words.indexOf(w) >= 0 || e.words.indexOf(w.replace(/-/g, '') || w) >= 0
+      || (/^[a-z]{3,}(-[a-z]{3,})+$/.test(w) && w.split('-').every(function (p) { return e.words.indexOf(p) >= 0; })); }); });     // third-order: third, order
     // the title that is what was typed comes first, then those that have its first word
     var rank = function (e) { return e.title === whole ? 2 : +(e.title.indexOf(words[0]) >= 0); };
     found.sort(function (a, b) { return rank(b) - rank(a); });
@@ -89,6 +90,9 @@ document.querySelectorAll('[data-copy]').forEach(function (button) {
     if (!found.length) list.appendChild(document.createElement('li')).textContent = 'Nothing found';
     if (found.length > 12) list.appendChild(document.createElement('li')).textContent = 'and ' + (found.length - 12) + ' more';
   }
+  // the index on the side shows the page that is open
+  var here = document.querySelector('aside nav [aria-current]'), aside = document.querySelector('aside');
+  if (here && here.offsetTop > aside.clientHeight / 2) aside.scrollTop = here.offsetTop - 120;
   field.addEventListener('input', show);
   document.addEventListener('keydown', function (e) {
     if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); field.focus(); }

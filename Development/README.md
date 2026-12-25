@@ -55,7 +55,7 @@ poster (the title card, its first frame), `../Media/demo_poster.png`, are made b
 it needs pdflatex, pdftocairo, PIL and ffmpeg): the code typed is the first example of the README, the diagrams and
 formulas are the figures of the showcase, typeset one element per page and put together frame by frame.
 
-The map of the functions in the README is drawn in two steps: `wolfram -script make_function_map.wl` reads the group,
+The map of the functions, linked by the README and by the website, is drawn in two steps: `wolfram -script make_function_map.wl` reads the group,
 kind, usage message and dependencies of every public name into `../Documentation/function_map.json`, and
 `python3 make_function_map.py` (numpy, matplotlib) draws `function_map.svg` (the names by their role in a calculation,
 in six stages around `FunctionalDerivative`) and the interactive `function_map.html` (the same layout, light and dark,

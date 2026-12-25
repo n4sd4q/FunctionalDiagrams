@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FunctionalDiagrams: Orders and simplification</title>
-<meta name="description" content="Selecting orders, counting and comparing diagrams">
+<meta name="description" content="Third order and beyond, one order at a time, counting and comparing diagrams">
 <meta property="og:title" content="FunctionalDiagrams: Orders and simplification">
-<meta property="og:description" content="Selecting orders, counting and comparing diagrams">
+<meta property="og:description" content="Third order and beyond, one order at a time, counting and comparing diagrams">
 <meta property="og:url" content="https://n4sd4q.github.io/FunctionalDiagrams/guides/orders-and-simplification.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://n4sd4q.github.io/FunctionalDiagrams/Logo/social_preview.png">
@@ -23,10 +23,10 @@
 <path d="M 71.54 102.00 L 56.46 111.36 L 56.46 92.64 Z" fill="white"/>
 <circle cx="26" cy="64" r="7" fill="white"/>
 <circle cx="102" cy="64" r="7" fill="white"/>
-</svg><span>FunctionalDiagrams</span></a><a href="../guides/index.html" aria-current="page">Guides</a><a href="../manual/index.html">Manual</a><a href="../guides/functions.html">Functions</a><a href="https://github.com/n4sd4q/FunctionalDiagrams">GitHub</a></nav></div>
+</svg><span>FunctionalDiagrams</span></a><a href="../guides/index.html" aria-current="page">Guides</a><a href="../manual/index.html">Manual</a><a href="../guides/functions.html">Functions</a><a href="../guides/showcase.html">Showcase</a><a href="https://github.com/n4sd4q/FunctionalDiagrams">GitHub</a></nav></div>
 <div class="frame">
 <aside><div class="search" hidden><input type="search" id="query" placeholder="Search" aria-label="Search the guides, the manual and the functions" autocomplete="off" spellcheck="false"><ul id="results" aria-live="polite"></ul></div>
-<nav aria-label="Guides"><h2>Start</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="declaring-a-theory.html">Declaring a theory</a></li><li><a href="reading-the-weights.html">Reading the weights</a></li><li><a href="faq.html">FAQ</a></li></ul><h2>Recipes</h2><ul><li><a href="orders-and-simplification.html" aria-current="page">Orders and simplification</a><ul><li><a href="#selecting-and-counting-orders">Selecting and counting orders</a></li><li><a href="#comparing-results">Comparing results</a></li><li><a href="#when-to-call-simplifydiagrams">When to call SimplifyDiagrams</a></li><li><a href="#classes-of-diagrams">Classes of diagrams</a></li></ul></li><li><a href="exact-equations.html">Exact equations</a></li><li><a href="particle-particle-diagrams.html">Particle–particle diagrams</a></li><li><a href="evaluating-diagrams.html">Evaluating diagrams</a></li><li><a href="disorder.html">Disorder</a></li><li><a href="other-theories.html">Other theories</a></li><li><a href="pictures-in-latex.html">Pictures in LaTeX</a></li><li><a href="working-in-scripts.html">Working in scripts</a></li></ul><h2>Reference</h2><ul><li><a href="conventions.html">Conventions</a></li></ul></nav><nav class="pdfs" aria-label="PDF"><h2>PDF</h2><ul><li><a href="https://n4sd4q.github.io/FunctionalDiagrams/Showcase/FunctionalDiagrams_Showcase.pdf">Showcase</a>, 107 pages, <a href="../guides/showcase.html">by chapter</a></li><li><a href="https://n4sd4q.github.io/FunctionalDiagrams/Documentation/FunctionalDiagrams_Manual.pdf">Manual</a>, 102 pages</li></ul></nav></aside>
+<nav aria-label="Guides"><h2>Start</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="declaring-a-theory.html">Declaring a theory</a></li><li><a href="reading-the-weights.html">Reading the weights</a></li><li><a href="faq.html">FAQ</a></li></ul><h2>Recipes</h2><ul><li><a href="orders-and-simplification.html" aria-current="page">Orders and simplification</a><ul><li><a href="#higher-orders">Higher orders</a></li><li><a href="#selecting-and-counting-orders">Selecting and counting orders</a></li><li><a href="#comparing-results">Comparing results</a></li><li><a href="#when-to-call-simplifydiagrams">When to call SimplifyDiagrams</a></li><li><a href="#classes-of-diagrams">Classes of diagrams</a></li></ul></li><li><a href="exact-equations.html">Exact equations</a></li><li><a href="particle-particle-diagrams.html">Particle–particle diagrams</a></li><li><a href="evaluating-diagrams.html">Evaluating diagrams</a></li><li><a href="disorder.html">Disorder</a></li><li><a href="other-theories.html">Other theories</a></li><li><a href="pictures-in-latex.html">Pictures in LaTeX</a></li><li><a href="working-in-scripts.html">Working in scripts</a></li></ul><h2>Reference</h2><ul><li><a href="conventions.html">Conventions</a></li></ul></nav><nav class="pdfs" aria-label="PDF"><h2>PDF</h2><ul><li><a href="https://n4sd4q.github.io/FunctionalDiagrams/Showcase/FunctionalDiagrams_Showcase.pdf">Showcase</a>, 107 pages, <a href="../guides/showcase.html">by chapter</a></li><li><a href="https://n4sd4q.github.io/FunctionalDiagrams/Documentation/FunctionalDiagrams_Manual.pdf">Manual</a>, 102 pages</li></ul></nav></aside>
 <main id="text">
 <h1>Orders and simplification</h1>
 <p>Every result of the package is a sum of terms in canonical form: one term per diagram, with its coefficient. Fermions with a two-body interaction <i>V</i>, as in the README:</p>
@@ -38,6 +38,15 @@ DeclareSymmetric[V]; DeclareInteractionLine[V]; DeclareDirectedPropagator[G0, G]
 interaction =
   1/2 IntegralOver[V[x, y] psibar[x] ** psibar[y] ** psi[y] ** psi[x], {x, y}];
 green = -PerturbativeCorrelationFunction[Z0, {psi[x], psibar[y]}, interaction, 2];</code></pre><button type="button" data-copy>Copy</button></div>
+<h2 id="higher-orders"><a href="#higher-orders">Higher orders</a></h2>
+<p>The order in the interaction is an argument, and the lines that take the derivatives are the same at every order. The Luttinger–Ward functional to fourth order, the self-energy and the irreducible vertex, with the number of their diagrams at each order from the first to the fourth:</p>
+<div class="code"><pre><code>Phi4 = LuttingerWardFunctional[Z0, interaction, 4, G0 -&gt; G];
+Sigma4 = FunctionalDerivative[Phi4, G[y, x]];
+Gamma4 = FunctionalDerivative[Sigma4, G[x4, x3]];
+Table[Length[DiagramTerms[OrderPart[f, V, k]]], {f, {Phi4, Sigma4, Gamma4}}, {k, 4}]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out"><code>{{2, 2, 6, 20}, {2, 2, 10, 82}, {2, 6, 50, 574}}</code></pre>
+<p>These are the skeleton diagrams, with the full propagator <i>G</i>, each with its sign and its symmetry factor; <code><a class="function" href="functions.html#DiagramPlot">DiagramPlot</a>[OrderPart[Sigma4, V, 3], {x, y}]</code> draws the ten of the self-energy at third order. A single diagram, or a class of them, is an expression like any other: its derivative is the vertex consistent with it.</p>
+<p>The number of diagrams grows factorially, and sets the limit in practice: at fifth order Φ, Σ and Γ<sup>0</sup> have 118, 898 and 8082. The pictures are easy to read up to the third order; from the fourth on some lines overlap. The same lines serve for any theory declared as in <a href="declaring-a-theory.html">Declaring a theory</a>; <a href="other-theories.html">Other theories</a> has a table of them.</p>
 <h2 id="selecting-and-counting-orders"><a href="#selecting-and-counting-orders">Selecting and counting orders</a></h2>
 <p><code><a class="function" href="functions.html#OrderPart">OrderPart</a>[expr, V, k]</code> keeps the terms with k factors of the head <code>V</code> (for a coupling constant, the terms proportional to its k-th power); <code><a class="function" href="functions.html#DiagramTerms">DiagramTerms</a></code> lists the terms:</p>
 <div class="code"><pre><code>Table[Length[DiagramTerms[OrderPart[green, V, k]]], {k, 0, 2}]</code></pre><button type="button" data-copy>Copy</button></div>
@@ -94,7 +103,8 @@ document.querySelectorAll('[data-copy]').forEach(function (button) {
     var whole = fold(field.value.trim()), words = whole.split(/\s+/).filter(Boolean);
     list.textContent = '';
     if (!words.length) return;
-    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.words.indexOf(w) >= 0 || e.words.indexOf(w.replace(/-/g, '') || w) >= 0; }); });
+    var found = PAGES.filter(function (e) { return words.every(function (w) { return e.words.indexOf(w) >= 0 || e.words.indexOf(w.replace(/-/g, '') || w) >= 0
+      || (/^[a-z]{3,}(-[a-z]{3,})+$/.test(w) && w.split('-').every(function (p) { return e.words.indexOf(p) >= 0; })); }); });     // third-order: third, order
     // the title that is what was typed comes first, then those that have its first word
     var rank = function (e) { return e.title === whole ? 2 : +(e.title.indexOf(words[0]) >= 0); };
     found.sort(function (a, b) { return rank(b) - rank(a); });
@@ -106,6 +116,9 @@ document.querySelectorAll('[data-copy]').forEach(function (button) {
     if (!found.length) list.appendChild(document.createElement('li')).textContent = 'Nothing found';
     if (found.length > 12) list.appendChild(document.createElement('li')).textContent = 'and ' + (found.length - 12) + ' more';
   }
+  // the index on the side shows the page that is open
+  var here = document.querySelector('aside nav [aria-current]'), aside = document.querySelector('aside');
+  if (here && here.offsetTop > aside.clientHeight / 2) aside.scrollTop = here.offsetTop - 120;
   field.addEventListener('input', show);
   document.addEventListener('keydown', function (e) {
     if (e.key === '/' && !/input|textarea/i.test(document.activeElement.tagName)) { e.preventDefault(); field.focus(); }

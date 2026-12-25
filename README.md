@@ -30,7 +30,8 @@
 FunctionalDiagrams is a Mathematica package that derives Feynman diagrams from a generating functional and an interaction, by functional derivatives with respect to the
 sources and the propagators: the fermion signs and the symmetry factors come from the algebra and not from counting rules. It is meant for many-body physics: the
 Luttinger–Ward functional Φ[*G*], the self-energy Σ = δΦ/δ*G* and the irreducible vertex Γ⁰ = δΣ/δ*G*, the equations for two particles, screening, phonons, superconductivity,
-disorder.
+disorder. The fields can be fermionic or bosonic, of one or more species, the interaction is a polynomial in them, and the expansion goes to the order one asks for, as long as the
+number of diagrams, which grows factorially, allows it.
 
 A diagram is an expression, with symbols for its labels: it can be differentiated again, sorted into classes and by channel, evaluated in the simplest cases,
 and drawn, in a notebook or as TikZ. A label stands for position, time, spin and any other index (also the branch of the Keldysh contour), so
@@ -75,81 +76,24 @@ problems: the guide on [Installation](https://n4sd4q.github.io/FunctionalDiagram
 
 ## What it does
 
-- Perturbation theory: correlation functions, *Z* and log *Z* order by order, and the classes of diagrams: connected, one- and
-  two-particle irreducible, skeleton, reducible in a channel.
-- Φ[*G*] and its derivatives, Σ and Γ⁰; Φ[*G*, *W*], whose first diagram is the *GW* approximation, and Φ[*G*, *D*] for electrons and
-  phonons; with the Nambu propagator as the variable, the gap and the particle–particle kernel; Potthoff's self-energy functional.
-- Exact equations: Dyson, Bethe–Salpeter, parquet, Schwinger–Dyson and Hedin's equations, drawn with blobs and tested order by order
-  against perturbation theory.
-- Response functions: the density response with its vertex corrections, conserving approximations, the Ward identity.
-- Matsubara sums in closed form, analytic continuation, imaginary parts; the integrals over the momenta are left.
-- Pictures in the style of many-body papers, in a notebook or as TikZ, and formulas as LaTeX.
+- **Perturbation theory.** Correlation functions, *Z* and log *Z* to a given order, and the classes of diagrams: connected, one- and two-particle irreducible,
+  skeleton, reducible in a channel.
+- **Functionals of the propagators.** Φ[*G*] and its derivatives, Σ and Γ⁰; Φ[*G*, *W*], whose first diagram is the *GW* approximation, and Φ[*G*, *D*] for electrons
+  and phonons; with the Nambu propagator as the variable, the gap and the particle–particle kernel; Potthoff's self-energy functional.
+- **Exact equations.** Dyson, Bethe–Salpeter, parquet, Schwinger–Dyson and Hedin's equations, drawn with blobs and compared order by order with perturbation theory.
+- **Response functions.** The density response with its vertex corrections, conserving approximations, the Ward identity.
+- **Matsubara sums.** In closed form, with the analytic continuation and the imaginary part; the integrals over the momenta are left.
+- **Pictures and formulas.** Diagrams in the style of many-body papers, in a notebook or as TikZ, and formulas as LaTeX.
+- **Other theories.** A theory is declared by its fields, its propagators and its vertices: real and complex bosons, fermions, phonons, disorder. The second part of the
+  showcase treats φ⁴ theory to two loops, QED at one loop and the diagrams of QCD.
 
-A theory is declared by its fields, its propagators and its vertices: real and complex bosons, fermions, phonons, disorder. The second
-part of the showcase applies the same functions to field theory: φ⁴ theory to two loops in dimensional regularisation, up to the critical
-exponents, QED at one loop, and the diagrams of QCD.
+The functions that do this are listed by task in [Functions](https://n4sd4q.github.io/FunctionalDiagrams/guides/functions.html).
 
-<details>
-<summary>In detail, with the names of the main functions</summary>
-
-**Diagrams from a generating functional**
-- functional derivatives with bosonic and Grassmann sources, chain rule, implicit dependence; a canonical form in which
-  equal diagrams are recognised (`FunctionalDerivative`, `SimplifyDiagrams`)
-- Wick's theorem; Z[J] and W = log Z order by order, at zero or non-zero source; vacuum bubbles and the linked-cluster
-  theorem (`PerturbativeCorrelationFunction`, `ConnectedCorrelationFunction`, `ConnectedVacuumDiagrams`)
-- classes of diagrams: connected, one- and two-particle irreducible, skeleton, reducible in a channel; amputation;
-  Dyson series (`ParticleIrreducibleDiagrams`, `SkeletonDiagrams`, `IrreducibleDiagrams`, `AmputateExternalLegs`)
-
-**Effective actions and exact equations**
-- 1PI vertices as derivatives of the 1PI action, and connected functions as trees of propagators and vertices, for
-  bosons and fermions (`ConnectedFunctionFromVertices`; the shortcut `PerturbativeFullVertex` computes the vertices from
-  the connected functions)
-- the Luttinger–Ward functional Φ[G], with Σ = δΦ/δG and Γ⁰ = δΣ/δG taken by `FunctionalDerivative`, also for several
-  propagators (`LuttingerWardFunctional`; the shortcuts `SelfEnergy`, `IrreducibleVertex`)
-- the 2PI effective action Γ[G] and Γ[φ̄, G], the 1PI effective action Γ[φ̄] and Potthoff's self-energy functional as
-  objects, with traces of operators, derivatives with respect to two-index objects, the grand potential and conserving
-  responses evaluated in Matsubara frequency, and exact zero-dimensional checks (`EffectiveAction2PI`,
-  `EffectiveAction1PI`, `SelfEnergyFunctional`, `TraceLog`, `ZeroDimensionalValue`)
-- Bethe–Salpeter ladders and the parquet decomposition, for fermions (ph, ph̄, pp) and bosons (s, t, u): the fully
-  irreducible vertex and the kernels of the channels as derivatives of the 2PI action, the classification by cutting
-  lines as the check (`BetheSalpeterLadder`, `ParquetDecomposition`)
-- superconductivity: the Nambu propagator of (ψ, ψ̄), anomalous parts included, as the variable of the 2PI functional, which gives
-  the kernels of all three channels and, at first order, Hartree–Fock–Bogoliubov and the BCS gap equation
-  (`"Statistics" -> "Superfield"`, `SuperfieldComponents`)
-- Dyson, Bethe–Salpeter, parquet, Schwinger–Dyson and Hedin's equations and the vertex of a one-body operator, drawn
-  with blobs or checked order by order against perturbation theory (`ExactEquation`, `CheckEquation`, `DeclareBlob`)
-- Hubbard–Stratonovich fields in both directions, and the functional Φ[G, W] whose first diagram is the *GW*
-  approximation (`HubbardStratonovich`, `IntegrateOutField`)
-
-**Evaluating diagrams**
-- momenta and Matsubara frequencies routed through a diagram, frequency sums by residues with Fermi and Bose
-  functions, analytic continuation, and the cutting rules at finite temperature (`EvaluateMatsubara`, `MatsubaraSum`,
-  `CheckCuttingRules`)
-- loop integrals in dimensional regularisation, done one loop after the other (tadpoles, bubbles, G-functions), with
-  the Laurent expansion in ε, MS-bar Z factors and renormalisation-group functions; φ⁴ theory to two loops
-  (`DiagramLoopIntegral`, `IntegrateLoops`, `EpsilonExpand`, `BetaFunctionFromZ`)
-- QED at one loop: Dirac algebra in d dimensions, Feynman parameters and tensor reduction, the electron self-energy, the
-  vacuum polarisation and the vertex, with their renormalisation constants and β(e) (`QEDIntegrand`, `DiracSimplify`, `IntegrateOneLoop`,
-  `VertexFormFactors`)
-
-**Pictures and formulas**
-- diagrams in the usual style of many-body papers (fermion lines straight, loops as circles, ladders as ladders,
-  symmetric diagrams drawn symmetric), exact equations with blobs, and formulas as LaTeX (`DiagramPlot`,
-  `DiagramToTikZ`, `ExpressionToLaTeX`); in a notebook, from Mathematica 14.3, the pictures follow its light or dark
-  appearance
-
-</details>
-
-**Scope.** The package computes exact symbolic sums of diagrams; it is not a program for the numerical evaluation of
-Feynman integrals. It does the frequency sums at finite temperature (the momentum integrals stay symbolic), the loop
-integrals that reduce to nested one-loop ones in dimensional regularisation, and one-loop QED. The sums over the frequencies
-are for normal propagators and for vertices that do not depend on the momenta: diagrams with anomalous lines are derived and
-drawn but not evaluated, and a current vertex, or a coupling that depends on the momentum of the electron, is put into the
-integrand by hand. The number of diagrams
-grows factorially with the order: for fermions with a two-body interaction the Green function has 706 at fourth order and
-8162 at fifth ([how far to go](https://n4sd4q.github.io/FunctionalDiagrams/guides/faq.html#how-high-an-order-can-i-compute)). The pictures
-follow rules made for many-body diagrams and trees of vertex functions; other diagrams get a general layout, readable
-but not always as in a textbook.
+**Scope.** The package derives sums of diagrams as symbolic expressions; it is not a program for the numerical evaluation of Feynman integrals. What limits the order is the number of
+diagrams ([how far to go](https://n4sd4q.github.io/FunctionalDiagrams/guides/faq.html#how-high-an-order-can-i-compute)). The sums over the frequencies are done for normal propagators
+and for vertices that do not depend on the momenta, and the integrals over the momenta are left; diagrams with anomalous lines are derived and drawn but not evaluated. Loop integrals
+are done when they reduce to nested one-loop ones, in dimensional regularisation, and in QED at one loop. The pictures follow rules made for many-body diagrams; other diagrams get a
+general layout, readable but not always as in a textbook.
 
 ## A first example
 
@@ -179,17 +123,24 @@ DiagramPlot[Gamma0, {x1, x2, x3, x4}]
 its derivative Sigma, the self-energy, and the derivative of Sigma, the irreducible vertex Gamma0: two diagrams per order for Phi
 and Sigma, two and six for Gamma0">
 
-*G* is the dressed propagator, and Γ⁰ is irreducible in the particle–hole channel: it is the kernel of the Bethe–Salpeter equation (often written Γ_ph; the superscript does not mean bare). The pictures are those of `DiagramPlot`, one row per
+*G* is the dressed propagator, and Γ⁰ is irreducible in the particle–hole channel: it is the kernel of the Bethe–Salpeter equation (often written Γ<sub>ph</sub>; the superscript does not mean bare). The pictures are those of `DiagramPlot`, one row per
 order. A wavy line [stands for −*V*](https://n4sd4q.github.io/FunctionalDiagrams/guides/reading-the-weights.html), so that the number in front of a picture times the values of its lines is the term.
 
-**The Green function.** To second order there are 1, 2 and 10 diagrams, Hartree insertions included; the vacuum diagrams cancel against the normalisation:
+**Higher orders.** The third argument of `LuttingerWardFunctional` is the order. At third order Φ, Σ and Γ⁰ have 6, 10 and 50 diagrams:
 
 ```mathematica
-DiagramPlot[-PerturbativeCorrelationFunction[Z0, {psi[x], psibar[y]}, interaction, 2], {x, y}]
+Phi3 = LuttingerWardFunctional[Z0, interaction, 3, G0 -> G];
+Sigma3 = FunctionalDerivative[Phi3, G[y, x]];
+Gamma3 = FunctionalDerivative[Sigma3, G[x4, x3]] /. {x -> x1, y -> x2};
+DiagramPlot[OrderPart[Phi3, V, 3]]
+DiagramPlot[OrderPart[Sigma3, V, 3], {x, y}, "VertexLabels" -> None]
+DiagramPlot[OrderPart[Gamma3, V, 3], {x1, x2, x3, x4}, "VertexLabels" -> None]
 ```
 
-<img src="Documentation/readme_1.svg" width="880" alt="The Green function to second order in the interaction: one, two and ten
-diagrams, one row per order">
+<img src="Documentation/readme_1.svg" width="880" alt="All the diagrams of third order: the six of the Luttinger–Ward functional Phi, the ten of the self-energy
+Sigma and the fifty of the irreducible vertex Gamma0">
+
+At fourth order there are 20, 82 and 574.
 
 **A diagram evaluated.** The second-order part of the same Σ, for a local repulsion *U* and spin ½, as in the Hubbard model, in momentum and Matsubara frequency, with the
 sums over the frequencies done and the result written by `ExpressionToLaTeX`:
@@ -222,24 +173,13 @@ DiagramPlot[SigmaPhonons, {x, y}, "Couplings" -> {g}]
 <img src="Documentation/readme_8.svg" width="880" alt="The functional Phi[G, D] of electrons and phonons to fourth order in the
 coupling, one diagram per order, and its derivative, the self-energy: Migdal's diagram and its first vertex correction">
 
-With the sum over the frequencies done, Migdal's diagram is the emission and the absorption of a phonon of energy Ω:
-
-```mathematica
-Migdal = EvaluateMatsubara[OrderPart[SigmaPhonons, g, 2], {y -> {k, I omega}, x -> {-k, -I omega}},
-    {G -> {"Fermion", xi}, Phonon -> {"Boson", Function[{q, z}, 2 Om[q]/(Om[q]^2 - z^2)]}},
-    "LoopMomenta" -> {p}];
-ExpressionToLaTeX[Migdal, "Names" -> {Om -> "\\Omega"}, "Subscripts" -> {xi, Om}]
-```
-
-<img src="Documentation/readme_9.svg" width="600" alt="g squared times the sum over p of (1 + n_B - n_F) over i omega - Omega - xi
-plus (n_B + n_F) over i omega + Omega - xi">
 
 **More examples**, with their complete inputs, are on the website: [second-order self-energy](https://n4sd4q.github.io/FunctionalDiagrams/#second-order-self-energy), [the random-phase approximation and the plasmon](https://n4sd4q.github.io/FunctionalDiagrams/#random-phase-approximation), [*GW* and its vertex corrections](https://n4sd4q.github.io/FunctionalDiagrams/#gw-and-its-vertex-corrections), [from *GW* to the Bethe–Salpeter equation](https://n4sd4q.github.io/FunctionalDiagrams/#from-gw-to-the-bethe-salpeter-equation), [electrons and phonons](https://n4sd4q.github.io/FunctionalDiagrams/#electrons-and-phonons), [density and magnetic channels of the Hubbard model](https://n4sd4q.github.io/FunctionalDiagrams/#density-and-magnetic-channels-of-the-hubbard-model), [pairing from a repulsion](https://n4sd4q.github.io/FunctionalDiagrams/#pairing-from-a-repulsion), [channels of the vertex](https://n4sd4q.github.io/FunctionalDiagrams/#channels-of-the-vertex) and [diffuson and Cooperon](https://n4sd4q.github.io/FunctionalDiagrams/#diffuson-and-cooperon).
 
-## Gallery
+<details>
+<summary>More pictures: exact equations, screening, superconductivity, disorder</summary>
 
-Drawn by the package; the [showcase](https://n4sd4q.github.io/FunctionalDiagrams/Showcase/FunctionalDiagrams_Showcase.pdf) derives
-and checks each one.
+Drawn by the package; the [showcase](https://n4sd4q.github.io/FunctionalDiagrams/Showcase/FunctionalDiagrams_Showcase.pdf) derives each of them.
 
 **Exact equations.** Dyson, Bethe–Salpeter, the vertex Λ of the density and the parquet decomposition of the full vertex *F*,
 drawn with blobs and checked order by order.
@@ -267,18 +207,7 @@ self-consistent Born approximation and the first crossed diagram.
 in the correlator of the disorder, drawn as a dashed line with a cross, the functional Phi of the averaged propagator, and the
 self-energy, the Born diagram and the crossed one">
 
-## Map of the functions
-
-<p align="center"><a href="https://n4sd4q.github.io/FunctionalDiagrams/Documentation/function_map.html"><img
-src="Documentation/function_map.svg" width="400" alt="Map of the public functions of FunctionalDiagrams in six stages
-of a calculation: declare the symbols, write a functional, differentiate it with FunctionalDerivative (the hub, with
-the functions built on it hanging from it), then classify and check, draw and evaluate the diagrams. Click to open the
-interactive map"></a></p>
-
-The public functions by their role in a calculation: declare the symbols, write a functional, differentiate it, then
-classify, draw and evaluate the diagrams. Click the map for the
-[interactive version](https://n4sd4q.github.io/FunctionalDiagrams/Documentation/function_map.html): select a name to read
-its usage message and to see what it uses and what uses it.
+</details>
 
 <details>
 <summary>Conventions in brief</summary>

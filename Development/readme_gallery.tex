@@ -71,13 +71,13 @@ $\Gamma^0=\dfrac{\delta\Sigma}{\delta G}={}$ & \fig{irreducible_vertex_1}\diagra
 \end{rows}
 \end{panel}
 \else
-% 1: the first example of README.md: the Green function to second order
+% 1: the higher orders of README.md: Phi, Sigma and Gamma0 at third order, the diagrams smaller than in the other panels
+% (make_readme_figure.sh), without the letters at the ends
 \begin{panel}
-\begin{orderpanel}{G(x,y)}
-\ordersum{G(x,y)}{%
-\orderrow{V^0}{\fig{green_function_0}}
-\orderrow{V}{\fig{green_function_1}}
-\orderrow{V^2}{\fig{green_function_2}}}
+\begin{orderpanel}{\Gamma^0}
+\ordersum{\Phi}{\orderrow{V^3}{\fig{luttinger_ward_3_alone}}}\ordergap
+\ordersum{\Sigma}{\orderrow{V^3}{\fig{self_energy_unlabelled_3}}}\ordergap
+\ordersum{\Gamma^0}{\orderrow{V^3}{\fig{irreducible_vertex_unlabelled_3}}}
 \end{orderpanel}
 \end{panel}
 % 2: the first example of README.md: Phi[G] and its derivatives to second order
@@ -147,10 +147,6 @@ $\Sigma=\dfrac{\delta\Phi}{\delta\overline G}={}$ & \fig{disorder_sigma_g_1}\dia
 \orderrow{g^2}{\fig{sigma_gd_2}}
 \orderrow{g^4}{\fig{sigma_gd_4}}}}
 \end{orderpanel}
-\end{panel}
-% 9: the examples of README.md: Migdal's self-energy, its frequency sum done
-\begin{panel}
-$\displaystyle\formula{readme_migdal}$
 \end{panel}
 \fi
 \end{document}

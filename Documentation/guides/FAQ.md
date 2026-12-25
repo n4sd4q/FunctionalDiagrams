@@ -219,9 +219,9 @@ Length[DiagramTerms[green4]]
 706
 ```
 
-The orders before it have 1, 2, 10 and 74, the fifth has 8162: each one costs over ten times the previous one. Compute only the orders
-you need:
-[Orders and simplification](Orders-and-Simplification.md#selecting-and-counting-orders).
+The orders before it have 1, 2, 10 and 74, the fifth has 8162. The skeleton diagrams, with the full propagator, are fewer: at fourth order Φ has 20,
+Σ 82 and Γ⁰ 574 ([Higher orders](Orders-and-Simplification.md#higher-orders)). When one order is enough, ask for that one alone:
+[Selecting and counting orders](Orders-and-Simplification.md#selecting-and-counting-orders).
 
 ## Does the package do the momentum integrals?
 

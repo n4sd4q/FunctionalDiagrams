@@ -197,6 +197,7 @@ writeOrders["luttinger_ward", luttingerWard, {}, InteractionPotential, orders];
 selfEnergy = timed["Sigma", SimplifyDiagrams[FunctionalDerivative[luttingerWard, DressedGreenFunction[y, x]]]];
 writeValue["counts Sigma", orderCounts[selfEnergy, InteractionPotential, orders]];
 writeOrders["self_energy", selfEnergy, {x, y}, InteractionPotential, orders];
+writeOrders["self_energy_unlabelled", selfEnergy, {x, y}, InteractionPotential, {3}, "VertexLabels" -> None];                (* for the README *)
 (* Sigma[G] is the sum of the skeleton diagrams of the perturbative self-energy, with G0 -> G *)
 skeletonSelfEnergy = SkeletonDiagrams[selfEnergyPerturbative, {x, y}, {BareGreenFunction}];
 writeValue["counts Sigma skeleton", orderCounts[skeletonSelfEnergy, InteractionPotential, orders]];
@@ -212,6 +213,7 @@ irreducibleVertex = timed["Gamma0", SimplifyDiagrams[FunctionalDerivative[luttin
 writeValue["counts Gamma0", orderCounts[irreducibleVertex, InteractionPotential, orders]];
 (* as DiagramPlot draws it, the legs x1 (out), x2 (in), x3 (out), x4 (in) counterclockwise from the top left *)
 writeOrders["irreducible_vertex", irreducibleVertex, {x1, x2, x3, x4}, InteractionPotential, orders];
+writeOrders["irreducible_vertex_unlabelled", irreducibleVertex, {x1, x2, x3, x4}, InteractionPotential, {3}, "VertexLabels" -> None];
 (* by channel: Gamma0 is particle-hole irreducible, so only the fully irreducible (bare) vertex and the diagrams reducible
    in the transverse particle-hole and particle-particle channels appear; the last drawn with the incoming legs x4, x2
    on the left, x1 and x3 exchanged where the particle entering at x2 leaves at x1 *)

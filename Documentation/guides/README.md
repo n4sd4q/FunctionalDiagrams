@@ -15,7 +15,7 @@ derivatives. To start, open the [guided tour](https://n4sd4q.github.io/Functiona
   - [Reading the weights](Reading-the-Weights.md): what the number in front of a picture means
   - [FAQ](FAQ.md): which function gives the object you need, names that fail, zero derivatives, dark notebooks
 - Recipes
-  - [Orders and simplification](Orders-and-Simplification.md): selecting orders, counting and comparing diagrams
+  - [Orders and simplification](Orders-and-Simplification.md): third order and beyond, one order at a time, counting and comparing diagrams
   - [Exact equations](Exact-Equations.md): drawing an equation with blobs and checking it order by order
   - [Particle–particle diagrams](Particle-Particle-Diagrams.md): channels, and the order of the external points
   - [Evaluating diagrams](Evaluating-Diagrams.md): Matsubara sums and dimensional regularisation

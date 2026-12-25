@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws the map of the public functions of the package from Documentation/function_map.json (written by
 make_function_map.wl): Documentation/function_map.svg (a white card with a hairline edge and rounded corners, legible on
-light and dark pages alike: the picture of the README) and Documentation/function_map.html (interactive, one
+light and dark pages alike) and Documentation/function_map.html (interactive, one
 self-contained file, light and dark, with a bar in the style of the site linking back to it: the landing page of GitHub
 Pages and the repository, whose addresses come from PacletInfo.wl through make_site.py).
 
