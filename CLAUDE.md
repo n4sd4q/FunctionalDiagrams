@@ -77,7 +77,7 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
   of every page (one fresh kernel per page, the pages at the same time): each ```` ```mathematica ```` block must give
   exactly the ```` ```text ```` block or the picture `![...](images/NAME.svg)` that follows it (a picture is the TikZ code
   of the block's last `DiagramPlot`, typeset on a white card; `--images` redraws the stale ones; `images/plasmon.svg` is the
-  figure of the website, from the numbers of the block above it; `<!-- not run -->`
+  figure of the website, from the numbers of the block above it, and `images/conserving.svg`, drawn by the same script, that of the page on Summa and FermiWick, which are loaded from the folders next to this one; `<!-- not run -->`
   before a block for installation lines and paths); `check_consistency.py` checks the version, the public names and the
   links of the pages.
 - `Development/TODO.md` — things worth doing sooner or later; keep it up to date.

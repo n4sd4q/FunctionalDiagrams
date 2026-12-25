@@ -19,6 +19,7 @@ derivatives. To start, open the [guided tour](https://n4sd4q.github.io/Functiona
   - [Exact equations](Exact-Equations.md): drawing an equation with blobs and checking it order by order
   - [Particle–particle diagrams](Particle-Particle-Diagrams.md): channels, and the order of the external points
   - [Evaluating diagrams](Evaluating-Diagrams.md): Matsubara sums and dimensional regularisation
+  - [From diagrams to numbers](From-Diagrams-to-Numbers.md): a conserving approximation solved on a ring, with Summa, and the exact answer, with FermiWick
   - [Disorder](Disorder.md): electrons in a random potential: the averaged Green function, the scattering rate, diffuson and Cooperon, strong impurities
   - [Other theories](Other-Theories.md): a table of problems with their fields and lines; the condensed Bose gas, magnons, anharmonic phonons, flow equations
   - [Pictures in LaTeX](Pictures-in-LaTeX.md): TikZ code for a paper, and formulas

@@ -174,6 +174,8 @@ Which[
  (* a page in this kernel: --page FILE [--images] *)
  MemberQ[arguments, "--page"],
  Get[FileNameJoin[{$root, "FunctionalDiagrams.wl"}]];
+ (* the other packages of the same author, for the page that uses them: from their repositories, if they are next to this one *)
+ PacletDirectoryLoad[Select[FileNameJoin[{ParentDirectory[$root], #, #}] & /@ {"Summa", "FermiWick"}, DirectoryQ]];
  Exit[If[runPage[arguments[[Position[arguments, "--page"][[1, 1]] + 1]], MemberQ[arguments, "--images"]] == 0, 0, 1]],
  (* every page, or those named, each in a fresh kernel; the kernels run at the same time, up to the number of cores,
     and their reports are printed in the order of the pages *)
