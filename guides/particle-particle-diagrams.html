@@ -284,7 +284,7 @@ EvaluateMatsubara[First[DiagramTerms[channels["ParticleParticle"]]],
 <pre class="out"><code> 2             -1 + FermiFunction[xi[p]] + FermiFunction[xi[-p + Q]]
 u  MomentumSum[-----------------------------------------------------, {p}]
                          I w1 + I w2 - xi[p] - xi[-p + Q]</code></pre>
-<p>It is the first step of the T-matrix. At Q = 0 and zero total frequency the summand is tanh(ξ/2T)/2ξ, and the sum over the momenta diverges as the logarithm of 1/T when the temperature goes to zero: the Cooper instability.</p>
+<p>At first order the same component is the exchange line, −u. With Π the sum above, positive at low frequency, the two terms −u + u<sup>2</sup>Π are the beginning of −u/(1 + uΠ), the T-matrix. At Q = 0 and zero total frequency the summand is tanh(ξ/2T)/2ξ, and Π grows as the logarithm of 1/T when the temperature goes to zero: for an attraction, u &lt; 0, the denominator vanishes at a finite temperature, the Cooper instability.</p>
 <h2 id="superconducting-fluctuations"><a href="#superconducting-fluctuations">Superconducting fluctuations</a></h2>
 <p>Above the critical temperature of a superconductor the Cooper pairs fluctuate, and contribute to the response of the metal. With an attraction g the propagator of a pair is the sum of the ladder, L = 1/(1/g − G↑G↓), and the contribution to the free energy is Tr ln(1/g − G↑G↓). Its second derivative with respect to a potential that acts on the electrons is the response; the derivative of L, which is L times that of G↑G↓ times L, is declared once:</p>
 <div class="code"><pre><code>DeclareDirectedPropagator[Gup, Gdn, G]; DeclareLineStyle[L, "Wavy"]; DeclareSource[Aup, Adn];

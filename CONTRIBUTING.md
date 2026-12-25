@@ -10,8 +10,8 @@ Open an [issue](https://github.com/n4sd4q/FunctionalDiagrams/issues) with:
 - a minimal input that shows the problem, starting from ``Needs["FunctionalDiagrams`"]`` (or `Get`), with the declarations
   it needs;
 - what you get (the output or the message) and what you expected. For a picture, a screenshot helps; for a wrong sign or
-  weight, say which convention you compared with (the conventions are in the wiki's
-  [Conventions](https://github.com/n4sd4q/FunctionalDiagrams/wiki/Conventions) page and in the manual).
+  weight, say which convention you compared with (the conventions are in the guide
+  [Conventions](https://n4sd4q.github.io/FunctionalDiagrams/guides/conventions.html) and in the manual).
 
 ## Working on the package
 
@@ -48,7 +48,7 @@ python3 Development/check_consistency.py                 # generated files, usag
 ```
 
 (`wolframscript -file` does the same as `wolfram -script`.) GitHub runs `check_consistency.py` on every push; it cannot
-run the tests, which need Mathematica. The code shown in the README, the wiki and the showcase is run by
+run the tests, which need Mathematica. The code shown in the README, the guides and the showcase is run by
 `Development/check_readme.wl`, `check_wiki.wl` and `check_showcase.wl`.
 
 Conventions to keep:

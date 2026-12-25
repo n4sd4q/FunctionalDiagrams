@@ -21,8 +21,8 @@ Needs["FunctionalDiagrams`"]
 ```
 
 The first line in your `init.m` (`FileNameJoin[{$UserBaseDirectory, "Kernel", "init.m"}]`) turns it off for good;
-`FunctionalDiagramsUpdateCheck[]` checks by hand. Updating and removing the package: the wiki's
-[Installation](https://github.com/n4sd4q/FunctionalDiagrams/wiki/Installation#updating-and-removing) page.
+`FunctionalDiagramsUpdateCheck[]` checks by hand. Updating and removing the package: the guide on
+[Installation](https://n4sd4q.github.io/FunctionalDiagrams/guides/installation.html#updating-and-removing).
 
 ## Reporting a vulnerability
 

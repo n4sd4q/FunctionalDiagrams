@@ -64,8 +64,8 @@ u  MomentumSum[-----------------------------------------------------, {p}]
                          I w1 + I w2 - xi[p] - xi[-p + Q]
 ```
 
-It is the first step of the T-matrix. At Q = 0 and zero total frequency the summand is tanh(ξ/2T)/2ξ, and the sum over
-the momenta diverges as the logarithm of 1/T when the temperature goes to zero: the Cooper instability.
+At first order the same component is the exchange line, −u. With Π the sum above, positive at low frequency, the two terms −u + u²Π are the beginning of −u/(1 + uΠ), the T-matrix. At Q = 0 and zero total
+frequency the summand is tanh(ξ/2T)/2ξ, and Π grows as the logarithm of 1/T when the temperature goes to zero: for an attraction, u < 0, the denominator vanishes at a finite temperature, the Cooper instability.
 
 ## Superconducting fluctuations
 

@@ -44,7 +44,8 @@ sup { font-size: 0.62em; line-height: 0; vertical-align: 0.52em; }
 /* a title has the size that its composition wants (--title), unless its longest word would not fit in the width that it has (--room): a letter is about 0.54 of the size.
    magazine.py counts the letters of that word (--longest); the titles that it does not write are taken to have one of 14 */
 h1, h2 { --longest: 14; --room: calc(100vw - 2 * var(--edge)); font: 800 min(var(--title), var(--room) / (0.54 * var(--longest)))/0.96 Titling, Georgia, serif;
-  letter-spacing: -0.012em; text-wrap: balance; overflow-wrap: break-word; }
+  letter-spacing: -0.012em; text-wrap: balance; overflow-wrap: break-word; font-feature-settings: "lnum"; }          /* the shorthand font resets the figures */
+.arrow { white-space: nowrap; }
 h1 { --title: clamp(44px, 13.4vw, 88px); line-height: 0.92; letter-spacing: -0.018em; }
 h2 { --title: 40px; }
 
@@ -110,7 +111,7 @@ figcaption { padding-top: 14px; font-size: var(--small); line-height: 1.4; }
 .typed > pre { font-size: clamp(11px, 100cqi / (0.602 * var(--characters)), 17px); line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }      /* 100cqi: the width of the slab */
 
 /* the complete input: closed, two words at the end of the label; open, the code under the line */
-.whole summary { position: absolute; top: 17px; right: var(--right); list-style: none; font: italic 400 var(--small)/1 Text, Palatino, serif; cursor: pointer; }
+.whole summary { position: absolute; top: 17px; right: var(--right); list-style: none; font: italic 400 var(--small)/1 Text, Palatino, serif; cursor: pointer; margin-block: -10px; padding-block: 10px; }
 .whole summary::-webkit-details-marker { display: none; }
 .whole summary::before { content: ""; display: inline-block; margin-right: 8px; border: solid transparent; border-width: 4px 0 4px 7px; border-left-color: currentColor; }
 .whole[open] summary::before { transform: rotate(90deg); }
@@ -336,7 +337,7 @@ html { overflow-anchor: none; }                          /* when a shorter examp
 /* the way to the example before and to the next one, on a phone, where the contents are above the window */
 .turns { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; padding: 0 var(--edge) 34px; font: 500 17px/1.25 Titling, Georgia, serif; }
 .turn { padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); text-decoration: none; }
-.turn b { font-weight: 500; }
+.turn b { font-weight: 500; font-feature-settings: "lnum"; }
 .turn:hover b { text-decoration: underline; }
 .turn small { display: block; margin-bottom: 4px; font: italic 400 var(--small)/1 Text, Palatino, serif; opacity: 0.86; }
 .turn.on { text-align: right; }
@@ -384,6 +385,11 @@ html { overflow-anchor: none; }                          /* when a shorter examp
   .terms dl { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.4rem; }
   .terms dl > div { display: block; padding: 0.12rem 0 0.16rem; }
   .terms dt { margin-bottom: 0.03rem; font-size: max(19px, 0.23rem); }
+}
+@media (min-width: 960px) and (max-width: 1279px) {
+  /* no room for two columns: only what one gets; the name of the example is the title beside */
+  .stage .tasks a, .over:has(+ .tasks) { grid-template-columns: minmax(0, 1fr); }
+  .tasks span, .over span + span { display: none; }
 }
 @media (min-width: 960px) and (max-height: 800px) {
   .stage .cover, .stage .plate { padding-top: 0.32rem; }
@@ -502,7 +508,7 @@ html { overflow-anchor: none; }                          /* when a shorter examp
 <use xlink:href="#f05a02ae83-light-glyph-2-0" x="150.929562" y="23.656"/>
 </g>
 </g></svg></div>
-<div class="typed" style="--size:20.9;--characters:58"><span class="label">Input</span><pre><code>Phi = LuttingerWardFunctional[Z0, interaction, 2, G0 -&gt; G]
+<div class="typed" style="--size:20.9;--characters:58"><span class="label">Input</span><pre><code>Phi = LuttingerWardFunctional[Z0, interaction, 2, G0 <span class="arrow">-&gt;</span> G]
 Sigma = FunctionalDerivative[Phi, G[y, x]]
 Gamma0 = FunctionalDerivative[Sigma, G[x4, x3]]</code></pre><details class="whole"><summary>Complete input</summary><div class="copyable"><pre><code>Needs["FunctionalDiagrams`"]
 (* fermions with a two-body interaction V between their densities *)
@@ -1326,10 +1332,10 @@ Gamma0 = FunctionalDerivative[Sigma, G[x4, x3]] /. {x -&gt; x1, y -&gt; x2};
 </g>
 </g></svg></div>
 <div class="typed" style="--size:16.5;--characters:66"><span class="label">Input</span><pre><code>Sigma2 = EvaluateMatsubara[OrderPart[Sigma, V, 2],
-  {y -&gt; {k, I omega}, x -&gt; {-k, -I omega}},
-  {G -&gt; {"Fermion", xi}, V -&gt; {"Instantaneous", U &amp;}},
-  "SpinDegeneracy" -&gt; 2, "LoopMomenta" -&gt; {p, q}]
-RetardedImaginaryPart[AnalyticContinuation[Sigma2, omega -&gt; w], w]</code></pre><details class="whole"><summary>Complete input</summary><div class="copyable"><pre><code>Needs["FunctionalDiagrams`"]
+  {y <span class="arrow">-&gt;</span> {k, I omega}, x <span class="arrow">-&gt;</span> {-k, -I omega}},
+  {G <span class="arrow">-&gt;</span> {"Fermion", xi}, V <span class="arrow">-&gt;</span> {"Instantaneous", U &amp;}},
+  "SpinDegeneracy" <span class="arrow">-&gt;</span> 2, "LoopMomenta" <span class="arrow">-&gt;</span> {p, q}]
+RetardedImaginaryPart[AnalyticContinuation[Sigma2, omega <span class="arrow">-&gt;</span> w], w]</code></pre><details class="whole"><summary>Complete input</summary><div class="copyable"><pre><code>Needs["FunctionalDiagrams`"]
 (* fermions with a two-body interaction V between their densities *)
 DeclareGrassmannSource[eta, etabar]; DeclareField[psi, etabar]; DeclareField[psibar, eta, -1];
 DeclareSymmetric[V]; DeclareInteractionLine[V]; DeclareDirectedPropagator[G0, G];
@@ -1912,8 +1918,8 @@ decay = RetardedImaginaryPart[AnalyticContinuation[Sigma2, omega -&gt; w], w];
 </g></svg></div>
 <div class="typed" style="--size:19.0;--characters:61"><span class="label">Input</span><pre><code>bubble = -ConnectedCorrelationFunction[Z0,
     {psibar[a], psi[a], psibar[b], psi[b]}, interaction, {0}]
-EvaluateMatsubara[bubble, {b -&gt; {q, I nu}, a -&gt; {-q, -I nu}},
-  {G0 -&gt; {"Fermion", xi}}, "SpinDegeneracy" -&gt; 2]</code></pre><details class="whole"><summary>Complete input</summary><div class="copyable"><pre><code>Needs["FunctionalDiagrams`"]
+EvaluateMatsubara[bubble, {b <span class="arrow">-&gt;</span> {q, I nu}, a <span class="arrow">-&gt;</span> {-q, -I nu}},
+  {G0 <span class="arrow">-&gt;</span> {"Fermion", xi}}, "SpinDegeneracy" <span class="arrow">-&gt;</span> 2]</code></pre><details class="whole"><summary>Complete input</summary><div class="copyable"><pre><code>Needs["FunctionalDiagrams`"]
 (* fermions with a two-body interaction V between their densities *)
 DeclareGrassmannSource[eta, etabar]; DeclareField[psi, etabar]; DeclareField[psibar, eta, -1];
 DeclareSymmetric[V]; DeclareInteractionLine[V]; DeclareDirectedPropagator[G0, G];
@@ -2408,7 +2414,7 @@ ArrayPlot[Reverse[map], ColorFunction -&gt; "DeepSeaColors", FrameLabel -&gt; {"
 <div class="typed" style="--size:16.5;--characters:61"><span class="label">Input</span><pre><code>hs = HubbardStratonovich[{Z0, interaction},
     psibar[#] ** psi[#] &amp;, {h, Jh}, W0];
 Phi = LuttingerWardFunctional[hs["FreeGeneratingFunctional"],
-    hs["Interaction"], 4, {G0 -&gt; G, W0 -&gt; W}]
+    hs["Interaction"], 4, {G0 <span class="arrow">-&gt;</span> G, W0 <span class="arrow">-&gt;</span> W}]
 Sigma = FunctionalDerivative[Phi, G[y, x]]
 P = -2 FunctionalDerivative[Phi, W[a, b]]</code></pre><details class="whole"><summary>Complete input</summary><div class="copyable"><pre><code>Needs["FunctionalDiagrams`"]
 (* fermions with a two-body interaction V between their densities *)
@@ -3311,9 +3317,9 @@ kernel = FunctionalDerivative[Sigma, G[x4, x3]]
 </g>
 </g></svg></div>
 <div class="typed" style="--size:17.3;--characters:70"><span class="label">Input</span><pre><code>coupling = g IntegralOver[phi[z] psibar[z] ** psi[z], {z}];
-Phi = LuttingerWardFunctional[Zph, coupling, 2, {G0 -&gt; G, D0 -&gt; Dph}];
+Phi = LuttingerWardFunctional[Zph, coupling, 2, {G0 <span class="arrow">-&gt;</span> G, D0 <span class="arrow">-&gt;</span> Dph}];
 Sigma = FunctionalDerivative[Phi, G[y, x]];
-EvaluateMatsubara[Sigma, momenta, lines, "LoopMomenta" -&gt; {p}]</code></pre><details class="whole"><summary>Complete input</summary><div class="copyable"><pre><code>Needs["FunctionalDiagrams`"]
+EvaluateMatsubara[Sigma, momenta, lines, "LoopMomenta" <span class="arrow">-&gt;</span> {p}]</code></pre><details class="whole"><summary>Complete input</summary><div class="copyable"><pre><code>Needs["FunctionalDiagrams`"]
 (* electrons and a phonon field phi, whose propagator D0 is a dashed line, coupled to the density *)
 DeclareGrassmannSource[eta, etabar]; DeclareField[psi, etabar]; DeclareField[psibar, eta, -1];
 DeclareSource[Jphi]; DeclareField[phi, Jphi]; DeclareSymmetric[D0, Dph]; DeclareDirectedPropagator[G0, G];
@@ -3790,10 +3796,10 @@ ArrayPlot[Reverse[Clip[map, {0, 0.4}]], ColorFunction -&gt; "DeepSeaColors", Fra
 <use xlink:href="#f13bbc8a0c-light-glyph-4-1" x="82.311" y="26.421"/>
 </g>
 </g></svg></div>
-<div class="typed" style="--size:15.7;--characters:77"><span class="label">Input</span><pre><code>Phi = LuttingerWardFunctional[Z0, hubbard, 2, {Gup -&gt; Gup, Gdn -&gt; Gdn}];
+<div class="typed" style="--size:15.7;--characters:77"><span class="label">Input</span><pre><code>Phi = LuttingerWardFunctional[Z0, hubbard, 2, {Gup <span class="arrow">-&gt;</span> Gup, Gdn <span class="arrow">-&gt;</span> Gdn}];
 Sigma = FunctionalDerivative[Phi, Gup[x2, x1]];
 {parallel, opposite} = FunctionalDerivative[Sigma, #[x4, x3]] &amp; /@ {Gup, Gdn}
-EvaluateMatsubara[parallel - opposite, pair, {G -&gt; {"Fermion", xi}}]</code></pre><details class="whole"><summary>Complete input</summary><div class="copyable"><pre><code>Needs["FunctionalDiagrams`"]
+EvaluateMatsubara[parallel - opposite, pair, {G <span class="arrow">-&gt;</span> {"Fermion", xi}}]</code></pre><details class="whole"><summary>Complete input</summary><div class="copyable"><pre><code>Needs["FunctionalDiagrams`"]
 (* a field and a propagator for each spin *)
 DeclareGrassmannSource[etaUp, etabarUp, etaDn, etabarDn];
 DeclareField[up, etabarUp]; DeclareField[upbar, etaUp, -1]; DeclareField[dn, etabarDn]; DeclareField[dnbar, etaDn, -1];
@@ -4374,9 +4380,9 @@ EvaluateMatsubara[magnetic, pair, {G -&gt; {"Fermion", xi}}, "LoopMomenta" -&gt;
 </g></svg></div>
 <div class="typed" style="--size:16.5;--characters:56"><span class="label">Input</span><pre><code>Delta = -2 FunctionalDerivative[Phi, Fbar[x1, x3]]
 GammaPP = 2 FunctionalDerivative[Delta, F[x2, x4]] /.
-    {F[__] -&gt; 0, Fbar[__] -&gt; 0}
-EvaluateMatsubara[opposite, pair, {G -&gt; {"Fermion", xi},
-    V -&gt; {"Instantaneous", U &amp;}}, "SpinDegeneracy" -&gt; 2]</code></pre><details class="whole"><summary>Complete input</summary><div class="copyable"><pre><code>Needs["FunctionalDiagrams`"]
+    {F[__] <span class="arrow">-&gt;</span> 0, Fbar[__] <span class="arrow">-&gt;</span> 0}
+EvaluateMatsubara[opposite, pair, {G <span class="arrow">-&gt;</span> {"Fermion", xi},
+    V <span class="arrow">-&gt;</span> {"Instantaneous", U &amp;}}, "SpinDegeneracy" <span class="arrow">-&gt;</span> 2]</code></pre><details class="whole"><summary>Complete input</summary><div class="copyable"><pre><code>Needs["FunctionalDiagrams`"]
 (* fermions with a two-body interaction V between their densities *)
 DeclareGrassmannSource[eta, etabar]; DeclareField[psi, etabar]; DeclareField[psibar, eta, -1];
 DeclareSymmetric[V]; DeclareInteractionLine[V]; DeclareDirectedPropagator[G0, G];
@@ -6486,7 +6492,7 @@ EvaluateMatsubara[OrderPart[#, W, 2], momenta, lines, "LoopMomenta" -&gt; {p}] &
 <use xlink:href="#disorder-light-glyph-5-0" x="252.939187" y="73.635"/>
 </g>
 </g></svg></figure>
-<div class="comment"><p>In a random potential an electron and a hole scatter off the same impurities: the dashed line is <i>W</i>, the correlator of the potential. The diagrams that join them belong to two channels: the ladders give the diffuson, with the diffusion pole of the density, and the maximally crossed diagrams of <a href="https://doi.org/10.1103/PhysRevLett.16.984">Langer and Neal (1966)</a> the Cooperon, with the same pole in the total momentum. The Cooperon is large when the electron is scattered backwards, <i>k</i>′ ≈ −<i>k</i>, where a path interferes with its time reverse: this is weak localisation (<a href="https://doi.org/10.1103/RevModPhys.57.287">Lee and Ramakrishnan, 1985</a>). The sum of the ladder is worked out in the <a href="https://n4sd4q.github.io/FunctionalDiagrams/guides/disorder.html">guide</a>.</p></div>
+<div class="comment"><p>In a random potential an electron and a hole scatter off the same impurities: the dashed line is <i>W</i>, the correlator of the potential. The diagrams that join them belong to two channels: the ladders give the diffuson, with the diffusion pole of the density, and the maximally crossed diagrams of <a href="https://doi.org/10.1103/PhysRevLett.16.984">Langer and Neal (1966)</a> the Cooperon, with the same pole in the total momentum. The Cooperon is large when the electron is scattered backwards, <i>k</i>′ ≈ −<i>k</i>, where a path interferes with its time reverse: this is weak localisation (<a href="https://doi.org/10.1103/RevModPhys.57.287">Lee and Ramakrishnan, 1985</a>). In the formulas, which hold for small Ω and small momenta, ν is the density of states per spin, 1/τ the scattering rate, <i>D</i> the diffusion constant, Ω the difference of the two Matsubara frequencies and <i>q</i> that of the momenta of the two lines. The sum of the ladder is worked out in the <a href="https://n4sd4q.github.io/FunctionalDiagrams/guides/disorder.html">guide</a>.</p></div>
 </section>
 </div>
 </header>

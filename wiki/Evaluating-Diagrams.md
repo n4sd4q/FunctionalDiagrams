@@ -128,7 +128,7 @@ U  MomentumSum[-----------------------------------------------, {p}]
 ```
 
 It is $-U^2\chi_0(q,i\nu)$, with $\chi_0=\sum_p(n_p-n_{p+q})/(\xi_{p+q}-\xi_p-i\nu)$ the susceptibility of the free electrons for one spin. The ladder is again a geometric series, and the susceptibility of the
-spin is enhanced, $\chi_0/(1-U\chi_0)$: it diverges where $U\chi_0(q,0)=1$, the criterion of Stoner. Before that point its spectrum has strongly damped spin waves, the paramagnons
+spin is enhanced, $\chi_0/(1-U\chi_0)$: it diverges where $U\chi_0(q,0)=1$, the criterion of Stoner. Close to that point its spectrum gathers at low frequency, in overdamped fluctuations of the spin, the paramagnons
 ([Doniach and Engelsberg, 1966](https://doi.org/10.1103/PhysRevLett.17.750)).
 
 ## Dimensional regularisation

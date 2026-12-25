@@ -126,7 +126,7 @@ exponents, QED at one loop, and the diagrams of QCD.
   functions, analytic continuation, and the cutting rules at finite temperature (`EvaluateMatsubara`, `MatsubaraSum`,
   `CheckCuttingRules`)
 - loop integrals in dimensional regularisation, done one loop after the other (tadpoles, bubbles, G-functions), with
-  the Laurent expansion in ε, MS-bar Z factors and renormalization-group functions; φ⁴ theory to two loops
+  the Laurent expansion in ε, MS-bar Z factors and renormalisation-group functions; φ⁴ theory to two loops
   (`DiagramLoopIntegral`, `IntegrateLoops`, `EpsilonExpand`, `BetaFunctionFromZ`)
 - QED at one loop: Dirac algebra in d dimensions, Feynman parameters and tensor reduction, the electron self-energy, the
   vacuum polarisation and the vertex, with their renormalisation constants and β(e) (`QEDIntegrand`, `DiracSimplify`, `IntegrateOneLoop`,
@@ -330,18 +330,8 @@ are welcome as [issues](https://github.com/n4sd4q/FunctionalDiagrams/issues/new/
 
 ## Citing
 
-If you use FunctionalDiagrams in published work, please cite it as described in [`CITATION.cff`](CITATION.cff)
-(GitHub shows a *Cite this repository* button), for example
-
-```bibtex
-@software{Africani_FunctionalDiagrams,
-  author = {Africani, Nazzareno},
-  title  = {{FunctionalDiagrams}: functional derivatives and {Feynman}
-            diagrams in {Mathematica}},
-  year   = {2026},
-  url    = {https://github.com/n4sd4q/FunctionalDiagrams}
-}
-```
+If you use FunctionalDiagrams in published work, please cite it as described in [`CITATION.cff`](CITATION.cff). The BibTeX entry is on the
+[website](https://n4sd4q.github.io/FunctionalDiagrams/#how-to-cite).
 
 ## License
 
