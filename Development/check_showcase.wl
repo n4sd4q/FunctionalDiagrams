@@ -74,7 +74,7 @@ blocksOf[tex_String] := Module[{run = RunProcess[{"python3", FileNameJoin[{$root
    ImportString[run["StandardOutput"], "RawJSON"]];
 
 (* the statements of a block, as in a notebook or a script: a line that completes an expression ends a statement (the
-   same reading as Development/check_wiki.wl) *)
+   same reading as Development/check_guides.wl) *)
 withoutComments[s_String] := StringReplace[s, "(*" ~~ Shortest[___] ~~ "*)" -> ""];
 statements[code_String] := Module[{buffer = "", out = {}},
    Do[buffer = If[buffer === "", line, buffer <> "\n" <> line];

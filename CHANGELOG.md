@@ -9,6 +9,10 @@ The versions are MAJOR.MINOR.PATCH (semantic versioning), read for this package 
 
 Changes to the documents alone need no release; they are listed under the next version.
 
+## Unreleased
+
+- The usage messages, the manual and the showcase use the British spelling in -ise, as the website does.
+
 ## 2.7.1 (2026-12-24)
 
 ### Fixed

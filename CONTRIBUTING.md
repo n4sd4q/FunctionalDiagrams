@@ -22,7 +22,7 @@ Open an [issue](https://github.com/n4sd4q/FunctionalDiagrams/issues) with:
 | `Showcase/` | the showcase: `make_figures.wl` computes and draws everything in it, `build_pdf.sh` typesets it |
 | `Documentation/` | the reference manual (`make_examples.wl` computes its examples, `build_manual.sh` typesets it) and the map of the functions |
 | `Tests/` | the test suite `RunTests.wl`, its last output `RunTests.out` and its helpers |
-| `wiki/` | the pages of the wiki, published to it by `.github/workflows/wiki.yml` |
+| `Documentation/guides/` | the guides of the website, in Markdown |
 | `Media/`, `Logo/` | the demo video and its preview; the logo, the exchange (Fock) vacuum diagram |
 | `Development/` | the sources of the package, one file per part, and the scripts that assemble it, build the paclet and draw the pictures of the README |
 | `PacletInfo.wl` | the paclet: the repository can be loaded as it is |
@@ -36,7 +36,7 @@ The repository has a few generated files: edit their sources, never the files th
 | `Examples.nb` | `Examples.wl` | `python3 Development/make_notebook.py Examples.wl Examples.nb` |
 | `Documentation/FunctionalDiagrams_Manual.pdf` | `Documentation/FunctionalDiagrams_Manual.tex` | `cd Documentation && wolfram -script make_examples.wl && ./build_manual.sh` |
 | `Showcase/FunctionalDiagrams_Showcase.pdf` | `Showcase/FunctionalDiagrams_Showcase.tex`, `Showcase/make_figures.wl` | `cd Showcase && wolfram -script make_figures.wl && ./build_pdf.sh` |
-| `index.html`, `guides/`, `404.html` | `wiki/*.md` for the guides, the repository [n4sd4q.github.io](https://github.com/n4sd4q/n4sd4q.github.io) for the front page | `python3 Development/make_site.py`, with that repository in a folder next to this one |
+| `index.html`, `guides/`, `manual/`, `404.html` | `Documentation/guides/*.md` for the guides, `Documentation/FunctionalDiagrams_Manual.tex` for the manual, the repository [n4sd4q.github.io](https://github.com/n4sd4q/n4sd4q.github.io) for the front page | `python3 Development/make_site.py`, with that repository in a folder next to this one |
 
 `Development/README.md` describes the sources and every script.
 
@@ -49,7 +49,7 @@ python3 Development/check_consistency.py                 # generated files, usag
 
 (`wolframscript -file` does the same as `wolfram -script`.) GitHub runs `check_consistency.py` on every push; it cannot
 run the tests, which need Mathematica. The code shown in the README, the guides and the showcase is run by
-`Development/check_readme.wl`, `check_wiki.wl` and `check_showcase.wl`.
+`Development/check_readme.wl`, `check_guides.wl` and `check_showcase.wl`.
 
 Conventions to keep:
 

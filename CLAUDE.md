@@ -69,12 +69,10 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
   `FunctionalDerivative` itself uses, drawn beside it), with the names built on another indented
   under it and "uses" notes, and writes `Documentation/function_map.svg` (a white card legible on light and dark pages) and the self-contained interactive `function_map.html` (the same layout, light and dark,
   every dependency drawn for the selected name, under a bar in the style of the site that links back to it).
-- `wiki/` — the GitHub wiki (practical guides and a FAQ: what the README, the showcase and the manual do not already
-  give, linking the manual for the details), as Markdown with GitHub's conventions: `Home.md`, `_Sidebar.md` (every page
-  listed), `_Footer.md`, `Page-Name.md` (GitHub writes the title from the file name: no `#` title on a page but Home), links
-  `[text](Page-Name)`, pictures in `wiki/images/`. The Action
-  `.github/workflows/wiki.yml` mirrors the folder into the wiki repository (`FunctionalDiagrams.wiki.git`, branch master)
-  on every push to main that touches it: edit the pages here, never on GitHub. `Development/check_wiki.wl` runs the code
+- `Documentation/guides/` — the guides of the website (practical, one subject each, and a FAQ: what the README, the showcase and the manual do not already
+  give, linking the manual for the details), as Markdown with GitHub's conventions: `README.md`, the first page, lists the others in groups,
+  `- [Name](Page-Name.md): what it is about`; no `#` title on a page but the first; links `[text](Page-Name.md#section)`, which work on GitHub too; pictures in
+  `images/`. There is no GitHub wiki: the guides have one address, the website. `Development/check_guides.wl` runs the code
   of every page (one fresh kernel per page, the pages at the same time): each ```` ```mathematica ```` block must give
   exactly the ```` ```text ```` block or the picture `![...](images/NAME.svg)` that follows it (a picture is the TikZ code
   of the block's last `DiagramPlot`, typeset on a white card; `--images` redraws the stale ones; `images/plasmon.svg` is the
@@ -85,13 +83,16 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
 - `Development/benchmark.wl` — timings of about fifty representative calculations (`--list`; a case or group by name,
   `--runs 3` for the minimum of three runs), each output compared with its reference in `build/optim/reference/`
   (`--save`, from the code before a change), so that a faster package is checked to give exactly the same results.
-- `index.html`, `404.html` and `guides/`: the website (GitHub Pages serves main: https://n4sd4q.github.io/FunctionalDiagrams/), **generated** by
+- `index.html`, `404.html`, `guides/` and `manual/`: the website (GitHub Pages serves main: https://n4sd4q.github.io/FunctionalDiagrams/), **generated** by
   `python3 Development/make_site.py`, which calls the repository of the common site (github.com/n4sd4q/n4sd4q.github.io,
   `design/layouts/publish.py`), a folder next to this one; never edit them. The words and the examples of the front page are there,
-  `design/layouts/content/functionaldiagrams/content.toml`; `guides/` has the pages of `wiki/`, and `functions.html`: the usage messages of
-  the kernel in the groups of its comments (`(* ------------ title *)` before the first message of a group), each with its first
-  example in the manual, after the table *Which function do I need* of the FAQ. Run the script after changing any of these.
+  `design/layouts/content/functionaldiagrams/content.toml`; `guides/` has the pages of `Documentation/guides/`, `showcase.html`, the chapters of the showcase, each of which opens
+  the PDF at its page, and `functions.html`: the usage messages of the kernel in the groups of its comments (`(* ------------ title *)` before the first message of a group), each
+  with its first example in the manual, after the table *Which function do I need* of the FAQ; `manual/` has the pages made from the LaTeX source of the manual, one for each section
+  (`design/layouts/latex.py` knows the commands that it uses, and stops at a new one). Run the script after changing any of these.
   `.nojekyll` (empty) lets Pages serve the files as they are.
+- The manual and the showcase are also PDFs, for those who want one file to print or to keep: they are always up to date. Beside each PDF, `NAME.sources` has the checksums of what
+  LaTeX read for it, written by its build script, and `sh Development/pdf_sources.sh` (also run by `check_consistency.py`) tells whether one has to be made again.
 - `PacletInfo.wl` — the repository is a paclet (``Needs["FunctionalDiagrams`"]`` after `PacletDirectoryLoad` or
   `PacletInstall`); `Development/build_paclet.wl` builds `build/FunctionalDiagrams-<version>.paclet` for a GitHub release.
   The version is the same in `PacletInfo.wl`, `CITATION.cff` and `$FunctionalDiagramsVersion` (`00_header.wl`).
@@ -105,8 +106,8 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
    `wolfram -script Development/check_showcase.wl` (also after editing the code of the showcase): every block must pass.
 4. Every time something is implemented and works: commit it, then right away document it in the showcase, the manual
    (`cd Documentation && wolfram -script make_examples.wl && ./build_manual.sh`), `Examples.wl` (then regenerate
-   `Examples.nb`), `README.md`, the pages of the wiki that treat it (`wiki/`, then `wolfram -script
-   Development/check_wiki.wl`; every block must pass) and `CHANGELOG.md`, as clearly and linearly as possible and in the right place, so that the
+   `Examples.nb`), `README.md`, the guides that treat it (`Documentation/guides/`, then `wolfram -script
+   Development/check_guides.wl`; every block must pass) and `CHANGELOG.md`, as clearly and linearly as possible and in the right place, so that the
    documents keep a natural, clean order (never appended at the end). Everything is generated by functional derivatives:
    the documents show the derivative that produces an object before any shortcut function.
 5. `python3 Development/check_consistency.py` (also run by GitHub on every push) checks that the package, the notebook,
@@ -350,14 +351,14 @@ Semantic versioning, MAJOR.MINOR.PATCH: the largest change since the last releas
   equation, a statistics, a kind of picture.
 - PATCH: the package does better what its documents already say: a wrong result or a picture corrected, speed, messages.
 
-Changes to the documents alone (README, showcase, manual text, wiki, video, logo) need no release: GitHub Pages serves main. A
+Changes to the documents alone (README, showcase, manual text, guides, video, logo) need no release: GitHub Pages serves main. A
 tag and its paclet never move: a mistake in a release is corrected by the next patch release. A release: the version in
 `00_header.wl`, `PacletInfo.wl`, `CITATION.cff` (with `date-released`), the check of `Tests/RunTests.wl`, the README
 (install line), the manual (title, install line, latest release, the value of
-`$FunctionalDiagramsVersion`, how to cite), the showcase (title, values), `Examples.wl`, `index.html`, the wiki
-(`Installation.md`, `_Footer.md`) and the map of the functions
+`$FunctionalDiagramsVersion`, how to cite), the showcase (title, values), `Examples.wl`, `index.html`, the guide
+`Installation.md` and the map of the functions
 (`git grep` the old number: only `CHANGELOG.md` keeps it; `check_consistency.py` reports any other x.y.z in the README,
-`index.html`, the manual, the showcase, `Examples.wl` and the wiki, and the x.y of the showcase's title); `## Unreleased` of `CHANGELOG.md` becomes `## X.Y.Z (date)`;
+`index.html`, the manual, the showcase, `Examples.wl` and the guides, and the x.y of the showcase's title); `## Unreleased` of `CHANGELOG.md` becomes `## X.Y.Z (date)`;
 everything rebuilt (the site too: `python3 Development/make_site.py`, which takes the version, the date, the install
 line and the number of tests from their sources) and `check_consistency.py` passing, a commit
 "FunctionalDiagrams X.Y.Z"; the paclet built from a clean checkout (`Development/build_paclet.wl`); the GitHub release
@@ -378,4 +379,4 @@ when it exists, with a fallback (as `LightDarkSwitched`, from 14.3, for the pict
   `"LegDirections"`, `"Interactions"`, `"Couplings"`, ...), declaration, channel split, grouping or selection is in the
   code shown or, for a selection of orders, said in the text. A rearrangement of an output comes after the plain output,
   with its own code. Pictures that follow text and no command (exact equations with blobs, left-hand sides) are free.
-  The pages of the wiki follow the same rule, and change with the documents.
+  The guides follow the same rule, and change with the documents.

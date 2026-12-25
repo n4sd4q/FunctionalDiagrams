@@ -9,7 +9,8 @@ if command -v latexmk > /dev/null; then
   latexmk -pdf -interaction=nonstopmode FunctionalDiagrams_Manual.tex > /dev/null 2>&1 || true
 else
   for run in 1 2 3; do
-    pdflatex -interaction=nonstopmode FunctionalDiagrams_Manual.tex > /dev/null || true
+    pdflatex -recorder -interaction=nonstopmode FunctionalDiagrams_Manual.tex > /dev/null || true
   done
 fi
+sh ../Development/pdf_sources.sh --record FunctionalDiagrams_Manual      # what the PDF is made from, to tell when it is out of date
 grep -E "Overfull|undefined|Missing|Error" FunctionalDiagrams_Manual.log || echo "no warnings"

@@ -202,7 +202,7 @@ and for the Feynman diagrams that it generates. It has five layers.
   The engine differentiates such expressions with respect to commuting and anticommuting sources, with the product and
   chain rules, the Grassmann signs and rules declared for objects that depend on the sources implicitly; it integrates
   the delta functions that the derivatives produce, and it brings every term to a canonical form, in which terms that
-  differ only by the names of their integration variables are recognized as equal and combined.
+  differ only by the names of their integration variables are recognised as equal and combined.
 \item \textbf{Generating functionals and diagrams} (sections~\ref{sec:fields}--\ref{sec:classes}). Fields are
   derivatives with respect to their sources; expectation values follow by differentiating a generating functional, and
   for Gaussian functionals by Wick's theorem. Perturbation theory, connected and vacuum diagrams, irreducibility,
@@ -223,11 +223,11 @@ and for the Feynman diagrams that it generates. It has five layers.
   temperature, the diagrams are evaluated in momentum and Matsubara frequency: momenta and frequencies are routed through
   the lines, the frequency sums are carried out by residues, the result is continued to real frequency, and its imaginary
   part is checked against the finite-temperature cutting rules. At zero temperature, in Euclidean space, the loop
-  integrals of the diagrams are evaluated in dimensional regularization and expanded in $\varepsilon$, and the
-  renormalization constants and renormalization-group functions follow (the $\overline{\rm MS}$ renormalization of
+  integrals of the diagrams are evaluated in dimensional regularisation and expanded in $\varepsilon$, and the
+  renormalisation constants and renormalisation-group functions follow (the $\overline{\rm MS}$ renormalisation of
   $\phi^4$ theory to two loops). In QED at one loop, the diagrams with spinor and Lorentz indices become products and
   traces of Dirac matrices in $d$ dimensions, their loop integrals are done by Feynman parameters, and the electron
-  self-energy, the vacuum polarization and the vertex give the renormalization constants, $\beta(e)$ and the form
+  self-energy, the vacuum polarisation and the vertex give the renormalisation constants, $\beta(e)$ and the form
   factors of the vertex.
 \end{itemize}
 
@@ -237,7 +237,7 @@ $W=\log Z$, $\Gamma[\bar\phi]$, $\Gamma[\bar\phi,G]$, $\Phi[G]$, $\Phi[\mathcal 
 \fnref{SelfEnergy}, \fnref{IrreducibleVertex}, \fnref{PerturbativeFullVertex}, \fnref{PerturbativeDensityVertex} or the option
 \opt{Channel} are shortcuts for such derivatives, and this manual shows the derivative first and the shortcut as the
 check. In particular, weights are never put in by hand: symmetry factors and fermionic signs come out of the algebra, and
-the package only has to recognize when two terms are the same diagram.
+the package only has to recognise when two terms are the same diagram.
 
 \subsection{Requirements and installation}\label{sec:install}
 
@@ -300,8 +300,8 @@ latest release and the line that installs its paclet, as a string; when the rele
 When the release cannot be read it gives \pkg{\$Failed}, with the message \pkg{FunctionalDiagramsUpdateCheck::latest}.
 
 The repository, \url{https://github.com/n4sd4q/FunctionalDiagrams}, holds the source, the releases and the issues;
-the wiki, \url{https://github.com/n4sd4q/FunctionalDiagrams/wiki}, practical guides and a FAQ; the website,
-\url{https://n4sd4q.github.io/FunctionalDiagrams/}, the two PDFs, the map of the functions and the demo video.
+the website, \url{https://n4sd4q.github.io/FunctionalDiagrams/}, this manual as pages with a search, practical guides
+with a FAQ, the showcase and the map of the functions.
 
 \subsection{A first session}
 
@@ -328,7 +328,7 @@ evaluated step by step.
   integrals of products of functions, which can be translated into any representation; for translation-invariant systems
   at finite temperature the package does it itself (section~\ref{sec:matsubara}), with the frequency sums carried out and
   the momentum integrals left symbolic; at zero temperature it evaluates the loop integrals that reduce to nested
-  one-loop ones in dimensional regularization (section~\ref{sec:dimreg}), and the one-loop diagrams of QED, with their
+  one-loop ones in dimensional regularisation (section~\ref{sec:dimreg}), and the one-loop diagrams of QED, with their
   Dirac algebra (section~\ref{sec:qed}). It is not a program for the numerical evaluation of Feynman integrals.
 \item Expectation values can be computed in any generating functional, by differentiation. Perturbation theory is
   fastest around a Gaussian free generating functional (any number of bosonic and fermionic fields), by Wick's theorem;
@@ -409,7 +409,7 @@ automatically against integration variables:
 \exformula{delta_integrated}
 Between two labels that are not integrated over it is used to simplify: $\delta(a,b)\,f(a,b)=\delta(a,b)\,f(a,a)$, the
 labels of a group joined by delta functions being replaced by the first of them in canonical order. Diagrams with
-external points joined by delta functions (the vertices of amputated functions) are thereby recognized as equal.
+external points joined by delta functions (the vertices of amputated functions) are thereby recognised as equal.
 \excode{delta_external}
 \exformula{delta_external}
 With discrete values declared (\fnref{DeclareDiscreteIndexValues}), \pkg{DeltaFunction[up, up]} is 1 and
@@ -492,7 +492,7 @@ density--density interactions, totally symmetric vertices. The canonical form ta
 \end{function}
 Makes the heads totally antisymmetric: the arguments are sorted with the sign of the permutation, and a function with a
 repeated argument vanishes. In a pattern or a rule write \pkg{h[\_\_]}, never \pkg{h[\_, \_]}, which evaluates to 0. The
-derivative with respect to an antisymmetric kernel is antisymmetrized (\fnref{FunctionalDerivative}), and the kernel of the
+derivative with respect to an antisymmetric kernel is antisymmetrised (\fnref{FunctionalDerivative}), and the kernel of the
 inverse of an antisymmetric operator, \pkg{OperatorKernel[h\^{}-1]}, is antisymmetric: so is the propagator of a superfield,
 the Nambu matrix of $(\psi,\bar\psi)$ (\fnref{SuperfieldComponents}).
 \excode{antisymmetric}
@@ -732,7 +732,7 @@ instance).
 \paragraph{Derivatives with respect to two-index objects} The propagator need not be declared as a source:
 \pkg{FunctionalDerivative[F, G[x, y]]}, with \pkg{G} any kernel of two labels that is not a source --- a propagator, a
 self-energy, an interaction $V$, the propagator in a background --- treats every $G(a,b)$ in \pkg{F} as an independent
-variable ($\delta G(a,b)/\delta G(x,y)=\delta(a,x)\,\delta(b,y)$, symmetrized for a symmetric \pkg{G}, antisymmetrized,
+variable ($\delta G(a,b)/\delta G(x,y)=\delta(a,x)\,\delta(b,y)$, symmetrised for a symmetric \pkg{G}, antisymmetrised,
 $\frac12\bigl(\delta(a,x)\,\delta(b,y)-\delta(a,y)\,\delta(b,x)\bigr)$, for an antisymmetric one). So
 $\Sigma(x,y)=\delta\Phi/\delta G(y,x)$ and $\Gamma^0(x_1,x_2;x_3,x_4)=\delta^2\Phi/\delta G(x_4,x_3)\,\delta G(x_2,x_1)$ are
 plain derivatives, and $\delta\Phi/\delta V$ opens an interaction line. \pkg{F} may contain the traces and kernels of
@@ -1026,7 +1026,7 @@ the simplest:
 \syntax{IrreducibleDiagrams[expr, \{\{x1, \dots\}, \{y1, \dots\}\}, n, \{G, \dots\}]}
 \end{function}
 The other terms: no cut of $n$ or fewer lines separates the two groups. The proper part of the density
-correlation, minus the polarization $P$ of Hedin's equations (section~\ref{sec:exact}), is
+correlation, minus the polarisation $P$ of Hedin's equations (section~\ref{sec:exact}), is
 \pkg{IrreducibleDiagrams[chi, \{\{a\}, \{b\}\}, 1, \{V\}]}.
 
 \begin{function}{TwoParticleReducibleQ}
@@ -1118,7 +1118,7 @@ interaction = 1/2 IntegralOver[V[x, y] psibar[x] ** psibar[y] ** psi[y] ** psi[x
 \item Real bosons (option \pkg{"Statistics" -> "Boson"}): $G=\langle\phi\phi\rangle$, $G=G_0+G_0\Sigma G$, $\Phi$ is the
   two-particle-irreducible part $\Gamma_2$ of the effective action, $\Sigma(x,y)=-2\,\delta\Phi/\delta G(x,y)$ and
   $\Gamma^0(x_1,x_2,x_3,x_4)=-2\,\delta\Sigma(x_1,x_2)/\delta G(x_3,x_4)$, the derivatives with respect to the symmetric $G$
-  being symmetrized.
+  being symmetrised.
 \item Complex bosons (option \pkg{"Statistics" -> "ComplexBoson"}): the propagator $G=\langle\phi\phi^*\rangle$ is
   directed, $G=G_0+G_0\Sigma G$, $\Sigma(x,y)=-\delta\Phi/\delta G(y,x)$ and
   $\Gamma^0(x_1,x_2;x_3,x_4)=\delta\Sigma(x_1,x_2)/\delta G(x_4,x_3)$. The channels and the parquet functions are for
@@ -1157,9 +1157,9 @@ the electron gas to second order is the first example of this section.
 \syntax{SelfEnergy[Phi, G, \{x, y\}, "Statistics" -> "Boson"]}
 \end{function}
 The self-energy $\Sigma(x,y)$ from the functional \pkg{Phi}. For fermions (the default) it is $\delta\Phi/\delta G(y,x)$;
-for real bosons $-2\,\delta\Phi/\delta G(x,y)$, symmetrized; for complex bosons, with the option
+for real bosons $-2\,\delta\Phi/\delta G(x,y)$, symmetrised; for complex bosons, with the option
 \pkg{"Statistics" -> "ComplexBoson"}, $-\delta\Phi/\delta G(y,x)$; for a superfield (\pkg{"Statistics" -> "Superfield"}, an
-antisymmetric propagator, see \fnref{SuperfieldComponents}) $-2\,\delta\Phi/\delta\mathcal G(x,y)$, antisymmetrized.
+antisymmetric propagator, see \fnref{SuperfieldComponents}) $-2\,\delta\Phi/\delta\mathcal G(x,y)$, antisymmetrised.
 \pkg{"Statistics" -> "Boson"} with a propagator that is not
 declared symmetric gives a message (section~\ref{sec:troubleshooting}), and so does the default on a propagator declared
 symmetric or antisymmetric (\pkg{statisticsdefault}: the fermionic formula on the $\Gamma_2$ of a real boson gives
@@ -1174,7 +1174,7 @@ $-\frac12$ of its self-energy). It is the derivative of the examples above, $\de
 \end{function}
 The vertex irreducible in the particle--hole channel $(x_1x_2|x_3x_4)$, the kernel of the Bethe--Salpeter equation:
 $\Gamma^0(x_1,x_2;x_3,x_4)=\delta\Sigma(x_1,x_2)/\delta G(x_4,x_3)=\delta^2\Phi/\delta G(x_4,x_3)\,\delta G(x_2,x_1)$ for fermions,
-$-2\,\delta\Sigma(x_1,x_2)/\delta G(x_3,x_4)$ for real bosons and superfields (antisymmetrized). With \opt{Channel} the kernels
+$-2\,\delta\Sigma(x_1,x_2)/\delta G(x_3,x_4)$ for real bosons and superfields (antisymmetrised). With \opt{Channel} the kernels
 of the other channels come from the same functional: \pkg{"s"}, \pkg{"t"}, \pkg{"u"} or \pkg{All} for real bosons and
 superfields, $\Gamma_t(a,b,c,d)=\pm\Gamma_s(a,c,b,d)$, $\Gamma_u(a,b,c,d)=\Gamma_s(a,d,b,c)$ (the sign $-$ for superfields);
 \pkg{"TransverseParticleHole"} for fermions, $-\Gamma^0(x_3,x_2;x_1,x_4)$; the particle--particle kernel of fermions is a
@@ -1717,7 +1717,7 @@ the channel \pkg{"t"} projected in the normal state, the particle--particle kern
 \section{Exact equations}\label{sec:exact}
 
 The full objects of many-body theory --- $G$, $\Sigma$, the vertices $\Gamma^0$ and $F$, the vertex $\Lambda$ of the
-density, the polarization $P$ and the screened interaction $W$ --- obey exact equations. \fnref{ExactEquation} writes them
+density, the polarisation $P$ and the screened interaction $W$ --- obey exact equations. \fnref{ExactEquation} writes them
 with the indices contracted and the signs of the conventions of section~\ref{sec:conventions}; the objects are heads (for
 example blobs declared by \fnref{DeclareBlob}, to draw the equation) or functions of their labels (\fnref{LabelFunction}
 of a perturbative series, to check the equation order by order with \fnref{CheckEquation}).
@@ -2527,7 +2527,7 @@ differences (\pkg{\$Failed} for a term to which the cutting rules do not apply),
 \extext{check_cutting_rules}
 
 % ------------------------------------------------------------------ 17
-\section{Evaluation: dimensional regularization}\label{sec:dimreg}
+\section{Evaluation: dimensional regularisation}\label{sec:dimreg}
 
 At zero temperature, in Euclidean space, the diagrams of a translation-invariant theory are integrals over loop
 momenta. In $d=4-2\varepsilon$ dimensions their ultraviolet divergences become poles in
@@ -2537,8 +2537,8 @@ $\varepsilon$~\cite{tHooftVeltman1972,BolliniGiambiagi1972}, which minimal subtr
 them, in closed form in $d$, when their loops can be done one after the other as one-loop integrals; \fnref{EpsilonExpand}
 and \fnref{PolePart} expand the results in $\varepsilon$. For the counterterms of a massless theory,
 \fnref{InfraredRearrangedIntegral} lets one momentum flow through each diagram so that no infrared divergence appears,
-and \fnref{BetaFunctionFromZ} and \fnref{AnomalousDimensionFromZ} give the renormalization-group functions from the
-renormalization constants. The renormalization of $\phi^4$ theory to two loops (section~\ref{sec:dimreg-phi4}) uses all
+and \fnref{BetaFunctionFromZ} and \fnref{AnomalousDimensionFromZ} give the renormalisation-group functions from the
+renormalisation constants. The renormalisation of $\phi^4$ theory to two loops (section~\ref{sec:dimreg-phi4}) uses all
 of them.
 
 \subsection{Conventions}\label{sec:dimreg-conventions}
@@ -2566,7 +2566,7 @@ of them.
   add up to zero), and a line carries its momentum from its second label to its first, written with a positive first
   term (the lines are even). External momenta are symbols, their squares \pkg{p\^{}2}; the square of a combination is
   \fnref{MomentumSquared}\pkg{[q]}.
-\item \textbf{Renormalization.} $\phi_B=Z_\phi^{1/2}\phi$, $m_B^2=Z_{m^2}m^2/Z_\phi$ and
+\item \textbf{Renormalisation.} $\phi_B=Z_\phi^{1/2}\phi$, $m_B^2=Z_{m^2}m^2/Z_\phi$ and
   $\lambda_B=\mu^{2\varepsilon}(e^{\gamma_E}/4\pi)^{\varepsilon}Z_\lambda\lambda$; $\beta=\mu\,d\lambda/d\mu$,
   $\gamma_\phi=\frac12\mu\,d\log Z_\phi/d\mu$ and $\gamma_{m^2}=\mu\,d\log m^2/d\mu$, as
   in~\cite{PeskinSchroeder,ZinnJustin2002,KleinertSchulteFrohlinde2001}.
@@ -2759,7 +2759,7 @@ other external momenta zero: the pairs of labels are tried in order until the te
 without infrared divergences and without logarithmically divergent scaleless integrals. In $\overline{\rm MS}$ the
 counterterms of a logarithmically divergent function, once its subdivergences are subtracted, are polynomial in the
 external momenta and in the masses, that is constants, and can be computed at any momenta and masses that avoid infrared
-divergences: this is the infrared rearrangement of the multiloop calculations of renormalization-group
+divergences: this is the infrared rearrangement of the multiloop calculations of renormalisation-group
 functions~\cite{ChetyrkinTkachov1981,KleinertSchulteFrohlinde2001}. Each term is routed by itself; the one-loop
 subdiagrams of a term and the counterterms that subtract them, which come from the one-loop terms with $\lambda\to\lambda
 Z_\lambda$, are then at the same momenta. A part of a term with a massless tadpole, which is only power divergent, is 0:
@@ -2793,7 +2793,7 @@ $\partial\Sigma/\partial m^2$ is minus the insertion in $\Sigma$, logarithmicall
 \begin{function}{BetaFunctionFromZ}
 \syntax{BetaFunctionFromZ[Z, g, eps, n, options]}
 \end{function}
-The beta function $\beta(g)=\mu\,dg/d\mu$ at $\varepsilon=0$, to order $g^n$, of a coupling renormalized as
+The beta function $\beta(g)=\mu\,dg/d\mu$ at $\varepsilon=0$, to order $g^n$, of a coupling renormalised as
 $g_B=\mu^{2\varepsilon}Zg$ (in $\overline{\rm MS}$, with the factor $(e^{\gamma_E}/4\pi)^\varepsilon$ of the measure): from
 $\mu\,dg_B/d\mu=0$, the beta function in $d$ dimensions is $\beta_\varepsilon=-2\varepsilon g/(1+g\,\partial_g\log Z)$, and
 $\beta=\beta_\varepsilon+2\varepsilon g$ is expanded in $g$. The limit $\varepsilon\to0$ must exist, which checks the higher
@@ -2808,7 +2808,7 @@ $\mu\,d\log Z/d\mu=\beta_\varepsilon\,\partial_g\log Z$ at $\varepsilon=0$, to o
 $=-s\varepsilon g+\beta(g)$ the beta function in $d=4-2\varepsilon$; \pkg{AnomalousDimensionFromZ::pole} and \pkg{\$Failed} if
 the limit does not exist. For a field $\phi_B=Z_\phi^{1/2}\phi$, $\gamma_\phi=\frac12\mu\,d\log Z_\phi/d\mu$.
 
-\subsection{The renormalization of \texorpdfstring{\smash{$\phi^4$}}{phi4} theory to two loops}\label{sec:dimreg-phi4}
+\subsection{The renormalisation of \texorpdfstring{\smash{$\phi^4$}}{phi4} theory to two loops}\label{sec:dimreg-phi4}
 
 The bare functions are the package's diagrams of the examples above, massless and with the infrared rearrangement: the
 self-energy with $p$ through $a$ and $b$, the vertex $\Gamma^{(4)}$ to order $\lambda^3$, and $\partial\Sigma/\partial m^2$
@@ -2816,7 +2816,7 @@ with the momentum entering at the insertion $u$. The pole part of $\partial\Sigm
 of $16\pi^2$) has a non-local term, $\log(p^2/\mu^2)/\varepsilon$, which the counterterm diagrams cancel:
 \excode{dimreg_bare}
 \exformula{dimreg_bare}
-The renormalized functions
+The renormalised functions
 \[
 \Gamma_R^{(2)}=Z_\phi\bigl(p^2-\Sigma_B\bigr),\qquad \Gamma_R^{(4)}=Z_\phi^2\,\Gamma_B^{(4)},\qquad
 \frac{\partial\Gamma_R^{(2)}}{\partial m^2}=Z_{m^2}\Bigl(1-\frac{\partial\Sigma_B}{\partial m_B^2}\Bigr)
@@ -2835,8 +2835,8 @@ that is, $Z_\phi=1-\frac{\lambda^2\kappa^2}{24\varepsilon}$, $Z_{m^2}=1+\frac{\l
 \bigl(\frac{1}{2\varepsilon^2}-\frac{1}{4\varepsilon}\bigr)$ and
 \excode{dimreg_z_lambda}
 \exformula{dimreg_z_lambda}
-The double poles follow from the single ones (\pkg{zl[2] = zl[1]\^{}2}), as the renormalization group requires, and
-the renormalization-group functions are
+The double poles follow from the single ones (\pkg{zl[2] = zl[1]\^{}2}), as the renormalisation group requires, and
+the renormalisation-group functions are
 \excode{dimreg_beta}
 \exformula{dimreg_beta}
 \excode{dimreg_gamma_phi}
@@ -2849,7 +2849,7 @@ textbooks~\cite{PeskinSchroeder,ZinnJustin2002,KleinertSchulteFrohlinde2001}, th
 In $d=4-\epsilon$ ($\epsilon=2\varepsilon$), at the fixed point of $-\epsilon\lambda+\beta(\lambda)$, they give the
 exponents of the Ising universality class to order $\epsilon^2$~\cite{WilsonFisher1972}, $\eta=\epsilon^2/54$ and
 $\nu=\frac12+\frac{\epsilon}{12}+\frac{7\epsilon^2}{162}$; the showcase computes them.
-The test suite checks the same constants, the absence of poles in the three renormalized functions, the consistency of
+The test suite checks the same constants, the absence of poles in the three renormalised functions, the consistency of
 the double poles, and the one-loop mass counterterm against the massive tadpole.
 
 \subsection{Limits, and what would come next}
@@ -2898,7 +2898,7 @@ that an open line becomes a product of Dirac matrices and a closed loop a trace.
 algebra in $d$ dimensions, \fnref{IntegrateOneLoop} the loop integral by Feynman parameters, exactly in $d$;
 \fnref{ReduceParameterIntegrals} and \fnref{ExpandParameterIntegrals} do the integrals over the Feynman parameters in
 closed form where they can and expand in $\varepsilon$, and \fnref{VertexFormFactors} splits a vertex into its form
-factors. The electron self-energy, the vacuum polarization and the vertex at one loop (section~\ref{sec:qed-results})
+factors. The electron self-energy, the vacuum polarisation and the vertex at one loop (section~\ref{sec:qed-results})
 use all of them; \pkg{Tests/QEDOneLoop.wl} is the same computation as a script, which takes about ten seconds.
 
 \subsection{Conventions}\label{sec:qed-conventions}
@@ -2939,11 +2939,11 @@ use all of them; \pkg{Tests/QEDOneLoop.wl} is the same computation as a script, 
   add up to zero), and a line \pkg{S[x, y]} carries its momentum from $y$ to $x$, along the arrow of the electron. A
   momentum is a linear combination of momentum names --- symbols, or objects such as \pkg{p[1]} and \pkg{LoopMomentum[i]}
   --- with coefficients that are numbers or polynomials in the Feynman parameters.
-\item \textbf{Renormalization}, as in~\cite[section~10.3]{PeskinSchroeder}: $\psi_0=Z_2^{1/2}\psi$, $A_0=Z_3^{1/2}A$,
+\item \textbf{Renormalisation}, as in~\cite[section~10.3]{PeskinSchroeder}: $\psi_0=Z_2^{1/2}\psi$, $A_0=Z_3^{1/2}A$,
   $m_0=Z_mm$, $e_0=\mu^\varepsilon Z_1Z_2^{-1}Z_3^{-1/2}e$ (with the factor $(e^{\gamma_E}/4\pi)^{\varepsilon/2}$ of the measure),
   $\delta_i=Z_i-1$. The self-energy is $\Sigma=m\,A(p^2)+\slashed p\,B(p^2)$, and the counterterm adds
   $i(\slashed p\,\delta_2-\delta_m)$ to $-i\Sigma$, with $\delta_m=Z_2m_0-m$: in $\overline{\rm MS}$, $\delta_2$ is the pole
-  of $B$, $\delta_m$ minus $m$ times the pole of $A$, and $Z_m-1=\delta_m/m-\delta_2$. The vacuum polarization is
+  of $B$, $\delta_m$ minus $m$ times the pole of $A$, and $Z_m-1=\delta_m/m-\delta_2$. The vacuum polarisation is
   $\Pi^{\mu\nu}=(q^2g^{\mu\nu}-q^\mu q^\nu)\,\Pi(q^2)$ and $\delta_3$ the pole of $\Pi$. Between on-shell spinors,
   $\bar u(p_2)\Gamma^\mu u(p_1)=\bar u(p_2)\bigl(\gamma^\mu F_1+\frac{i\sigma^{\mu\nu}q_\nu}{2m}F_2+q^\mu F_3\bigr)u(p_1)$,
   with $q=p_2-p_1$ and $\sigma^{\mu\nu}=\frac i2[\gamma^\mu,\gamma^\nu]$.
@@ -3057,7 +3057,7 @@ one-particle-irreducible parts of the connected functions with their legs remove
 line is written $S$, the photon $D$ and the vertex $V$),
 \excode{qed_theory}
 \exboth{qed_theory}
-the vacuum polarization $i\Pi^{\mu\nu}$, whose closed fermion loop gives it the sign $-1$, and the vertex correction
+the vacuum polarisation $i\Pi^{\mu\nu}$, whose closed fermion loop gives it the sign $-1$, and the vertex correction
 $ie\,\delta\Gamma^\mu$, of order $e^3$:
 \excode{qed_polarization}
 \exboth{qed_polarization}
@@ -3088,7 +3088,7 @@ external momenta not given as \pkg{label -> momentum}; \pkg{::factor}, \pkg{::gr
 \fnref{DiagramLoopIntegral}; \pkg{::loops}, more than one loop; \pkg{::spinor}, spinor indices that do not form fermion
 lines, or more than one open line (the four-fermion amplitudes, M{\o}ller and Bhabha scattering).
 
-The tree-level vertex, $ie\gamma^\mu$, the self-energy in a general gauge, and the vacuum polarization:
+The tree-level vertex, $ie\gamma^\mu$, the self-energy in a general gauge, and the vacuum polarisation:
 \excode{qed_tree_vertex}
 \exformula{qed_tree_vertex}
 \excode{qed_sigma_integrand}
@@ -3174,7 +3174,7 @@ Does the Feynman-parameter integrals of \pkg{expr} where possible, exactly in $d
 non-polynomial factors depend on one parameter only, after the delta function is used, and polynomially on the others
 (the vertex at $q^2=0$), is integrated over the others; a \fnref{ParameterIntegral} of powers of monomials
 $c\,x^a(1-x)^b$, with exponents that do not depend on $x$ (on shell), is a product of Gamma functions, so that infrared divergences appear as poles in $\varepsilon$:
-the dimensional regularization of the infrared. A power $c^a$ of a coefficient is taken at $c-i0$ when $c$ is a negative
+the dimensional regularisation of the infrared. A power $c^a$ of a coefficient is taken at $c-i0$ when $c$ is a negative
 number; for a symbolic $c$, $c^a$ is the principal power, which is right for $c>0$, below thresholds. The other integrals
 stay, and those with the same variables and the same factor in front are combined (\fnref{CombineParameterIntegrals}).
 \excode{qed_reduce}
@@ -3213,7 +3213,7 @@ comes from the corner $x_1=1$, where $\Delta=(x_2+x_3)^2$ vanishes:
 \end{function}
 The derivative of \pkg{expr} with respect to $v$, with the integrands of its \fnref{ParameterIntegral} and
 \fnref{SimplexIntegral} objects differentiated under the integral sign (\pkg{D} itself would apply the chain rule to the
-inert heads); for instance $d\Sigma/dp^2$, for the wave-function renormalization (section~\ref{sec:qed-results}).
+inert heads); for instance $d\Sigma/dp^2$, for the wave-function renormalisation (section~\ref{sec:qed-results}).
 
 \begin{function}{VertexFormFactors}
 \syntax{VertexFormFactors[vertex, mu, \{p1, p2, m\}]}
@@ -3225,7 +3225,7 @@ $\bar u(p_2)(p_1+p_2)^\mu u(p_1)=\bar u(p_2)(2m\gamma^\mu-i\sigma^{\mu\nu}q_\nu)
 $F_1=A+m(B_1+B_2)$, $F_2=-m(B_1+B_2)$ and $F_3=(B_2-B_1)/2$. A part of another form gives \pkg{VertexFormFactors::rest} and
 \pkg{\$Failed}.
 
-\subsection{The electron self-energy, the vacuum polarization and the vertex}\label{sec:qed-results}
+\subsection{The electron self-energy, the vacuum polarisation and the vertex}\label{sec:qed-results}
 
 \paragraph{Self-energy} The integral of the self-energy above, $\Sigma=i\times(-i\Sigma)$, has the pole, in units of
 $e^2/(16\pi^2\varepsilon)=\alpha/(4\pi\varepsilon)$,
@@ -3252,7 +3252,7 @@ $\log\lambda^2$:
 $\delta Z_2=-\frac{\alpha}{4\pi}\bigl(\frac1\varepsilon+4+\log\frac{\mu^2}{m^2}+2\log\frac{\lambda^2}{m^2}\bigr)$, up to terms that vanish
 with $\lambda$.
 
-\paragraph{Vacuum polarization} $\Pi^{\mu\nu}=g^{\mu\nu}\Pi_g+q^\mu q^\nu\Pi_{qq}$ does not depend on $\xi$ (there is no internal
+\paragraph{Vacuum polarisation} $\Pi^{\mu\nu}=g^{\mu\nu}\Pi_g+q^\mu q^\nu\Pi_{qq}$ does not depend on $\xi$ (there is no internal
 photon), and it is transverse, $\Pi_g+q^2\Pi_{qq}=0$, exactly in $d$: the integrand of $\Pi_g+q^2\Pi_{qq}$ vanishes
 identically, as \pkg{FullSimplify} finds.
 \excode{qed_transverse}
@@ -3265,7 +3265,7 @@ and, with $Z_1=Z_2$ (checked below), $e_0=\mu^\varepsilon Z_3^{-1/2}e$ gives the
 \fnref{BetaFunctionFromZ} with \opt{ScalePower} \pkg{-> 1}:
 \excode{qed_beta}
 \exformula{qed_beta}
-The renormalized $\hat\Pi(q^2)=\Pi(q^2)-\Pi(0)$ of~\cite[section~7.5]{PeskinSchroeder} is finite and independent of $\mu$ (the two $\log\mu^2$ cancel, since
+The renormalised $\hat\Pi(q^2)=\Pi(q^2)-\Pi(0)$ of~\cite[section~7.5]{PeskinSchroeder} is finite and independent of $\mu$ (the two $\log\mu^2$ cancel, since
 $\int_0^1x(1-x)\,dx=\frac16$),
 \excode{qed_pi_hat}
 \exformula{qed_pi_hat}
@@ -3285,7 +3285,7 @@ electron at one loop.
 \exformula{qed_form_factors}
 $F_3$ vanishes, as the Ward identity requires (at $q^2=0$ in closed form, at $q^2\ne0$ its integrand is odd under the
 exchange of the parameters of the two electron lines), and $F_1(0)-1=-\delta Z_2$, the infrared divergences again
-regulated dimensionally, so that $F_1(0)=1$ after renormalization, exactly~\cite{Ward1950}:
+regulated dimensionally, so that $F_1(0)=1$ after renormalisation, exactly~\cite{Ward1950}:
 \excode{qed_ward_identity}
 \extext{qed_ward_identity}
 With a photon mass, which regulates the infrared, the pole of $F_1(0)$ is the ultraviolet one, $\xi\alpha/(4\pi\varepsilon)=-\delta_2$:
@@ -3327,13 +3327,13 @@ fresh symbols.
 
 \paragraph{Differentiation} The derivative of a term is the sum over its commuting factors (product rule, with the chain
 rule inside them) and over its odd factors (with the Grassmann sign). Derivatives of source atoms give delta functions,
-integrated at once against the integration variables; delta functions between external labels are normalized so that
+integrated at once against the integration variables; delta functions between external labels are normalised so that
 every group of labels joined by delta functions is represented by its first label.
 
 \paragraph{Canonical form} A canonical renaming of the integration variables is computed by colour refinement: every
-variable starts with the same colour, and is then characterized by the multiset of factors it appears in, the other
+variable starts with the same colour, and is then characterised by the multiset of factors it appears in, the other
 variables being replaced by their colours, iteratively until the partition is stable. Ties are broken by
-individualization, branching over the members of the first non-trivial colour class, as in graph-isomorphism
+individualisation, branching over the members of the first non-trivial colour class, as in graph-isomorphism
 algorithms~\cite{McKayPiperno2014}.
 Before branching, the transpositions within the class are tested: if all of them map the term to itself (with sign
 $+1$) a single branch suffices; if one maps it to minus itself, the term vanishes. Among the renamings found, the one
@@ -3364,7 +3364,7 @@ propagating lines between the two external time vertices are grouped into chains
 each chain is expanded in partial fractions of its frequency, and each pole puts the chain on shell with its factor of
 emission or absorption (section~\ref{sec:cutting}).
 
-\paragraph{Dimensional regularization} The momenta are routed as for the Matsubara sums, every line becoming a
+\paragraph{Dimensional regularisation} The momenta are routed as for the Matsubara sums, every line becoming a
 \pkg{ScalarPropagator}. The integrand of a loop integral is expanded into products of propagators, and in each product
 the loops are integrated one at a time, by a loop momentum that appears in at most two different propagators (after a
 change of variables, if needed); each step is a closed form in $d$ (tadpoles, G-functions with a new massless line of
@@ -3381,7 +3381,7 @@ vertices replaced by delta functions between their labels, and builds the fermio
 matrix\}, one for every electron line and vertex: an open line is followed from the label that is not a column, a
 closed loop from any of its pieces. The Dirac algebra rewrites products by linearity and contracts an index by
 $\gamma^\mu X\slashed a\gamma_\mu=2\slashed aX-(\gamma^\mu X\gamma_\mu)\slashed a$; traces are expanded recursively along their
-first element and memoized during one call; in a spinor chain $\slashed p{}_1$ is moved to the right and $\slashed p{}_2$ to
+first element and memoised during one call; in a spinor chain $\slashed p{}_1$ is moved to the right and $\slashed p{}_2$ to
 the left by anticommutation. Compound momenta, the loop momentum and the Feynman parameters are replaced by symbols
 during the algebra. \fnref{IntegrateOneLoop} groups the terms of a numerator by their denominators, introduces the Feynman
 parameters, shifts the loop momentum, reduces the tensor numerators by the sum over the pairings of their indices and
@@ -3399,8 +3399,8 @@ $\Gamma^0$ and 94 of the full vertex $F$; the Green function has 8162 at fifth o
 \section{Compatibility, tests and troubleshooting}\label{sec:troubleshooting}
 
 A problem (a wrong result, a picture badly drawn, a message not understood) is best reported in an issue,
-\url{https://github.com/n4sd4q/FunctionalDiagrams/issues}; the FAQ of the wiki,
-\url{https://github.com/n4sd4q/FunctionalDiagrams/wiki/FAQ}, answers the common questions.
+\url{https://github.com/n4sd4q/FunctionalDiagrams/issues}; the FAQ of the website,
+\url{https://n4sd4q.github.io/FunctionalDiagrams/guides/faq.html}, answers the common questions.
 
 \paragraph{Compatibility} The package runs in Mathematica~12.1 or later (for the paclet manager that loads it). The
 test suite is \pkg{Tests/RunTests.wl}:
@@ -3418,15 +3418,15 @@ for fermions and bosons, the tree expansion, the closed loops, the pictures (arr
 brute-force sums of their integrands, with poles of first to third order), the Lindhard function at finite and zero
 temperature, the second-order self-energy and the self-energy of electrons and phonons in the form of the textbooks, the
 agreement of the residues with the cutting rules, and the messages and \pkg{\$Failed} of divergent sums and invalid
-arguments; and dimensional regularization: the loop integrals of the diagrams, tadpoles, bubbles and G-functions against
+arguments; and dimensional regularisation: the loop integrals of the diagrams, tadpoles, bubbles and G-functions against
 numerical integrals in non-integer dimensions, the Laurent expansion against \pkg{Series}, the massive
 bubbles against their Feynman-parameter integrals, the massless sunset against its computation in position space, the
 two-loop four-point diagrams and their routings, the messages of infrared and scaleless divergences, and the
-$\overline{\rm MS}$ renormalization of $\phi^4$ theory to two loops ($Z$ factors, $\beta$, $\gamma_\phi$, $\gamma_{m^2}$, the
+$\overline{\rm MS}$ renormalisation of $\phi^4$ theory to two loops ($Z$ factors, $\beta$, $\gamma_\phi$, $\gamma_{m^2}$, the
 Wilson--Fisher exponents); and QED at one loop: the Dirac algebra, the traces and the spinor chains against explicit
 Dirac matrices in $d=4$ and $d=6$ and explicit spinors, the one-loop integrals against direct numerical integration and
 against independent references, the infrared subtraction and the prescription $\Delta-i0$ above threshold, the refused
-input, and the self-energy, the vacuum polarization and the vertex against Peskin and Schroeder (section~\ref{sec:qed-results});
+input, and the self-energy, the vacuum polarisation and the vertex against Peskin and Schroeder (section~\ref{sec:qed-results});
 and the Hubbard--Stratonovich transformation and the integration of a Gaussian field; and, from
 \pkg{Tests/EffectiveActions.wl} and \pkg{Tests/Superfields.wl}, the algebra of operators and their traces, the 2PI and 1PI
 effective actions (their pieces, their stationary points and values, their derivatives with respect to the propagator, the
@@ -3468,7 +3468,7 @@ zero-dimensional theory.
 \item \pkg{FunctionalDiagrams::vertexlabels}: a list of labels of the wrong length in \fnref{SelfEnergy},
   \fnref{IrreducibleVertex} or \fnref{PerturbativeFullVertex}; the result is \pkg{\$Failed}.
 \item \pkg{FunctionalDiagrams::rulesymmetry}: a rule \pkg{G0 -> G} with \pkg{G0} symmetric (antisymmetric) and \pkg{G} not:
-  declare \pkg{G} too, or its terms with the labels exchanged are not recognized as equal.
+  declare \pkg{G} too, or its terms with the labels exchanged are not recognised as equal.
 \item \pkg{FunctionalDiagrams::fieldarity}: a field with another number of arguments than its source in the generating
   functional (\pkg{psi[x]} when $Z_0$ holds \pkg{eta[x, s]}): its expectation values vanish.
 \item \pkg{FunctionalDiagrams::opdotpower}: \pkg{A\^{}-1 . B}, which Mathematica reads as \pkg{A\^{}(-(1 . B))}; it is taken as
@@ -3525,7 +3525,7 @@ zero-dimensional theory.
 \item \pkg{CuttingRuleImaginaryPart::class}: a diagram to which the cutting rules of section~\ref{sec:cutting} do not
   apply. \pkg{CuttingRuleImaginaryPart::frequency}: a frequency that does not enter the diagram at one external point and
   leave it at another. The result is \pkg{\$Failed}.
-\item In dimensional regularization (section~\ref{sec:dimreg}), the messages of \fnref{EvaluateMatsubara} for invalid
+\item In dimensional regularisation (section~\ref{sec:dimreg}), the messages of \fnref{EvaluateMatsubara} for invalid
   input, with the result \pkg{\$Failed}: \pkg{DiagramLoopIntegral::rule}, \pkg{::external}, \pkg{::factor},
   \pkg{::grassmann}, \pkg{::conservation}, \pkg{::loopnames} and \pkg{::loops}; \pkg{IntegrateLoops::irreducible} and \pkg{::numerator}, an integral that is
   left unevaluated; \pkg{IntegrateLoops::ir}, \pkg{::scaleless}, \pkg{::zero}, an infrared divergence, a logarithmically

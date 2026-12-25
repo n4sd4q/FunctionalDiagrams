@@ -4,13 +4,13 @@ FunctionalDiagrams.wl is the concatenation of Development/src, Examples.nb is ge
 name has a usage message and an entry in the manual; one version is stated in the package, PacletInfo.wl, CITATION.cff,
 the install line of the README, the title of the manual and the check of the tests, and every version written in the
 README, index.html, the manual, the showcase (its title: major and minor) and the guided tour is that one; the map of the functions
-(Documentation/function_map.*) is drawn from the current public names and version; index.html, the landing page of
-GitHub Pages, is what Development/make_site.py writes from its template and the current sources; the pages of the wiki
-(wiki/) state that version, use only names of the package that exist, and link pages, images and files that exist (their
-code is run by Development/check_wiki.wl, which needs Mathematica), as do the README, index.html, SECURITY.md,
-CONTRIBUTING.md and the links of the issue forms (pages and headings of the wiki, files of the repository, headings of the
-README); the code blocks of the showcase are read by Development/showcase_blocks.py and the pictures and formulas shown
-after them exist (Development/check_showcase.wl runs them). Run from any folder:
+(Documentation/function_map.*) is drawn from the current public names and version; the website of GitHub Pages is what
+Development/make_site.py writes from its sources; the manual and the showcase in PDF are made from the sources that are here
+(Development/pdf_sources.sh); the guides (Documentation/guides/) state that version, use only names of the package that
+exist, and link pages, images and files that exist (their code is run by Development/check_guides.wl, which needs
+Mathematica), as do the README, index.html, SECURITY.md, CONTRIBUTING.md and the links of the issue forms (files of the
+repository, headings of the README); the code blocks of the showcase are read by Development/showcase_blocks.py and the
+pictures and formulas shown after them exist (Development/check_showcase.wl runs them). Run from any folder:
 python3 Development/check_consistency.py"""
 import json, os, re, subprocess, sys, tempfile, unicodedata
 
@@ -37,6 +37,11 @@ made = subprocess.run([sys.executable, os.path.join(root, 'Development', 'make_s
                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
 if made.returncode:
     problems.append('Development/make_site.py: ' + (made.stderr.strip().splitlines() or ['?'])[-1])
+
+# the PDFs of the manual and of the showcase, made from the sources that are here
+made = subprocess.run(['sh', os.path.join(root, 'Development', 'pdf_sources.sh')], stdout=subprocess.PIPE, text=True)
+if made.returncode:
+    problems.append(made.stdout.strip())
 
 # public names, usage messages, manual
 package = open(os.path.join(root, 'FunctionalDiagrams.wl'), encoding='utf-8').read()
@@ -74,7 +79,7 @@ if len(set(versions.values())) > 1:
 version = versions['FunctionalDiagrams.wl']
 
 # every number x.y.z written in the documents (the README, the landing page, the manual, the showcase, the guided tour,
-# and the wiki below) is the version of the package; CHANGELOG.md, the history, is not read, and two-part numbers (12.1,
+# and the guides below) is the version of the package; CHANGELOG.md, the history, is not read, and two-part numbers (12.1,
 # 14.3) are not versions. A number of that form that is not a version of the package (the version of another program,
 # a part of a DOI) goes in not_versions, under the file that writes it
 version_number = re.compile(r'(?<![\d.])v?(\d+\.\d+\.\d+)(?![\d.])')
@@ -124,7 +129,7 @@ for name in ('function_map.svg', 'function_map.html'):
     if stale:
         problems.append('Documentation/%s is not drawn from function_map.json: run Development/make_function_map.py' % name)
 
-# the pages of the wiki (wiki/, published by .github/workflows/wiki.yml; Development/check_wiki.wl runs their code): the
+# the guides (Documentation/guides/, the source of those of the website; Development/check_guides.wl runs their code): the
 # version wherever it is written, the names of the package in their code, the links to pages, images and files
 def code_tokens(text):
     """the tokens of Wolfram Language code (symbols and single characters), outside strings and comments"""
@@ -161,10 +166,10 @@ def slug(heading):
                    if c in '-_ ' or unicodedata.category(c)[0] in 'LM' or unicodedata.category(c) == 'Nd')
     return kept.replace(' ', '-')
 
-wiki = os.path.join(root, 'wiki')
-if os.path.isdir(wiki):
-    pages = {f[:-3]: open(os.path.join(wiki, f), encoding='utf-8').read() for f in sorted(os.listdir(wiki)) if f.endswith('.md')}
-    images = set(os.listdir(os.path.join(wiki, 'images'))) if os.path.isdir(os.path.join(wiki, 'images')) else set()
+guides = os.path.join(root, 'Documentation', 'guides')
+if os.path.isdir(guides):
+    pages = {f: open(os.path.join(guides, f), encoding='utf-8').read() for f in sorted(os.listdir(guides)) if f.endswith('.md')}
+    images = set(os.listdir(os.path.join(guides, 'images'))) if os.path.isdir(os.path.join(guides, 'images')) else set()
     anchors = {name: {slug(h) for h in re.findall(r'^#+ (.*)$', re.sub(r'```.*?```', '', text, flags=re.S), re.M)}
                for name, text in pages.items()}
     # the symbols of the package's code (outside its strings and comments) are the built-in ones it uses; these few
@@ -195,7 +200,7 @@ if os.path.isdir(wiki):
             found.add(snippet.strip())
         return found
     for name, text in pages.items():
-        where = 'wiki/%s.md' % name
+        where = 'Documentation/guides/' + name
         for v in other_versions(where, text):
             problems.append('%s states the version %s, not %s' % (where, v, version))
         symbols = set()
@@ -204,12 +209,12 @@ if os.path.isdir(wiki):
         for s in sorted(symbols):
             if (s[0].isupper() or s[0] == '$') and s not in known and s not in defined:
                 problems.append('%s: %s is neither a public name of the package nor a name the pages declare '
-                                '(a built-in symbol used only in the wiki goes in the list of check_consistency.py)'
+                                '(a built-in symbol used only in the guides goes in the list of check_consistency.py)'
                                 % (where, s))
         for image, target in re.findall(r'(!?)\[[^\]]*\]\(([^)\s]+)\)', re.sub(r'```.*?```', '', text, flags=re.S)):
             if image:
                 if not (target.startswith('images/') and target[len('images/'):] in images):
-                    problems.append('%s shows %s, which is not in wiki/images' % (where, target))
+                    problems.append('%s shows %s, which is not in its images' % (where, target))
                 continue
             repo_file = re.match(r'https://(?:github\.com/n4sd4q/FunctionalDiagrams/(?:blob|tree)/main|'
                                  r'n4sd4q\.github\.io/FunctionalDiagrams)/([^#?]+)', target)
@@ -220,34 +225,27 @@ if os.path.isdir(wiki):
                 page, _, anchor = target.partition('#')
                 page = page or name
                 if page not in pages:
-                    problems.append('%s links the page %s, which is not in wiki/' % (where, page))
+                    problems.append('%s links %s, which is not one of the guides' % (where, page))
                 elif anchor and anchor not in anchors[page]:
-                    problems.append('%s links %s, which is not a heading of wiki/%s.md' % (where, target, page))
+                    problems.append('%s links %s, which is not a heading of %s' % (where, target, page))
     used = set(re.findall(r'\]\(images/([^)\s]+)\)', '\n'.join(pages.values())))
     for image in sorted(images - used):
-        problems.append('wiki/images/%s is not shown by any page' % image)
-    listed = set(re.findall(r'\]\(([A-Z][A-Za-z-]*)\)', pages.get('_Sidebar', '')))
-    for name in sorted(set(pages) - listed - {'_Sidebar', '_Footer'}):
-        problems.append('wiki/%s.md is not in wiki/_Sidebar.md' % name)
+        problems.append('Documentation/guides/images/%s is not shown by any page' % image)
+    listed = set(re.findall(r'^  - \[[^\]]+\]\(([\w-]+\.md)\):', pages['README.md'], re.M))
+    for name in sorted(set(pages) - listed - {'README.md'}):
+        problems.append('Documentation/guides/README.md does not list %s' % name)
 
-# the links of the README, the landing page, the community files and the issue forms: a page of the wiki and its heading,
-# a file of the repository (on GitHub or on GitHub Pages, or relative), a heading of the README
+# the links of the README, the landing page, the community files and the issue forms: a file of the repository (on GitHub or
+# on GitHub Pages, or relative), a heading of the README
 readme_anchors = {slug(h) for h in re.findall(r'^#+ (.*)$', re.sub(r'```.*?```', '', readme, flags=re.S), re.M)}
 for name in ('README.md', 'index.html', 'SECURITY.md', 'CONTRIBUTING.md', os.path.join('.github', 'ISSUE_TEMPLATE', 'config.yml')):
     if not os.path.exists(os.path.join(root, name)):
         continue
     text = re.sub(r'```.*?```', '', open(os.path.join(root, name), encoding='utf-8').read(), flags=re.S)
     for target in sorted({''.join(t) for t in re.findall(r'\]\(([^)\s]+)\)|(?:href|src)="([^"]+)"|^\s*url:\s*(\S+)', text, re.M)}):
-        wiki_page = re.match(r'https://github\.com/n4sd4q/FunctionalDiagrams/wiki(?:/([^#?]*))?(?:#(.*))?$', target)
         repo_file = re.match(r'https://(?:github\.com/n4sd4q/FunctionalDiagrams/(?:blob|tree)/main/|'
                              r'n4sd4q\.github\.io/FunctionalDiagrams/)([^#?]*)', target)
-        if wiki_page and os.path.isdir(wiki):
-            page, anchor = wiki_page.group(1) or 'Home', wiki_page.group(2)
-            if page not in pages:
-                problems.append('%s links the wiki page %s, which is not in wiki/' % (name, page))
-            elif anchor and anchor not in anchors[page]:
-                problems.append('%s links %s, which is not a heading of wiki/%s.md' % (name, target, page))
-        elif repo_file or not re.match(r'[a-z]+:|#', target):
+        if repo_file or not re.match(r'[a-z]+:|#', target):
             path = repo_file.group(1) if repo_file else target.partition('#')[0].partition('?')[0]
             sister = re.match(r'\.\./([^/]+)/', path)          # the site of another package, served next to this one: checked only if its repository is there too
             if sister and not os.path.isdir(os.path.join(root, '..', sister.group(1))):
@@ -277,6 +275,6 @@ for block in showcase:
                 problems.append('Showcase/FunctionalDiagrams_Showcase.tex, line %d: figures/%s is missing (run make_figures.wl '
                                 'and assemble.py)' % (item['line'], alternatives[0]))
 
-print('\n'.join(problems) if problems else 'consistent: package, notebook, site, %d public names documented, wiki, showcase'
+print('\n'.join(problems) if problems else 'consistent: package, notebook, site, %d public names documented, guides, showcase, PDFs'
       % len(public))
 sys.exit(1 if problems else 0)

@@ -25,13 +25,13 @@ sup, sub { font-size: 0.7em; line-height: 0; }
 .bar nav { display: flex; align-items: center; gap: 28px; max-width: 1184px; height: 60px; margin: 0 auto; padding: 0 32px; }
 .bar a { color: inherit; text-decoration: none; white-space: nowrap; }
 .bar a:hover, .bar [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.name { display: flex; align-items: center; gap: 12px; margin-right: auto; font-size: 24px; }
+.name { display: flex; flex-wrap: wrap; column-gap: 12px; flex: 1 1 0; min-width: 38px; height: 38px; overflow: hidden; font-size: 24px; line-height: 38px; }      /* the logo alone where the name has no room */
 .name svg { flex: none; width: 38px; height: 38px; }
 .bar :focus-visible { outline-color: #fff; }
 
 /* ---------- the index and the text ---------- */
 .frame { display: grid; grid-template-columns: 232px minmax(0, 760px); gap: 72px; max-width: 1184px; margin: 0 auto; padding: 0 32px 96px; }
-aside { position: sticky; top: 60px; align-self: start; max-height: calc(100vh - 60px); padding: 44px 12px 32px 0; overflow-y: auto; font-size: 16px; line-height: 24px; }
+aside { position: sticky; top: 60px; align-self: start; max-height: calc(100vh - 60px); padding: 44px 12px 32px 0; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; font-size: 16px; line-height: 24px; }
 aside h2 { margin: 24px 0 4px; font: 400 16px/24px Text, Palatino, serif; color: var(--grey); }
 aside h2 a { color: inherit; text-decoration: none; }
 aside ul { margin: 0; padding: 0; list-style: none; }
@@ -44,6 +44,10 @@ aside li li a { color: var(--grey); }
 .names li { display: inline; }
 .names li a { display: inline-block; font: 13px/22px Code, Menlo, monospace; }
 .names li a::after { content: "\00a0\00a0"; }
+aside .calls { margin: 0 0 8px 12px; }
+.calls li { padding-left: 12px; text-indent: -12px; line-height: 18px; }
+.calls a { font: 13px/18px Code, Menlo, monospace; }
+.pdfs { font-size: 15px; }
 .search input { width: 100%; padding: 8px 0; border: 0; border-bottom: 1px solid var(--grey); border-radius: 0; background: none; color: inherit; font: 17px/24px Text, Palatino, serif; }
 .search input::placeholder { color: var(--grey); opacity: 1; }
 .search input:focus { outline: none; border-color: var(--main); box-shadow: 0 1px 0 var(--main); }
@@ -64,7 +68,7 @@ main li ul { margin: 4px 0; }
 /* ---------- code, and under it what it gives ---------- */
 .code { position: relative; margin: 20px 0 12px; background: var(--code); }
 .code pre { margin: 0; padding: 16px 20px; overflow-x: auto; font-size: 14.5px; line-height: 23px; }
-.code code { font-size: inherit; }
+pre code { font-size: inherit; }
 .code i { color: var(--grey); font-style: normal; }
 .code button { position: absolute; right: 8px; top: 8px; min-width: 64px; padding: 4px 10px; border: 1px solid var(--rule); background: var(--white); color: var(--grey); font: 14px/20px Text, Palatino, serif; cursor: pointer; opacity: 0; }
 .code:hover button, .code button:focus-visible { opacity: 1; }
@@ -74,8 +78,31 @@ main li ul { margin: 4px 0; }
 .out svg, .math svg { display: block; max-width: none; }
 .math { margin: 20px 0 24px; padding: 4px 20px; overflow-x: auto; }
 pre.out, pre.shell { font-size: 14.5px; line-height: 23px; }
+pre.line { white-space: pre-wrap; overflow-wrap: anywhere; }                     /* an output written as input: a long line goes on in the next */
 pre.shell { margin: 20px 0; padding: 16px 20px; overflow-x: auto; background: var(--code); }
 figure img { display: block; height: auto; }
+blockquote { margin: 0 0 16px; padding-left: 20px; }
+summary { margin: 16px 0; cursor: pointer; }
+.letters { position: absolute; width: 0; height: 0; overflow: hidden; }      /* the outlines that the formulas of the page use */
+.f { max-width: none; fill: currentColor; overflow: visible; }
+.diagrams { padding-top: 12px; line-height: 40px; overflow: visible; }           /* a sum of diagrams fills its lines as the words of a text do */
+.diagrams svg { display: inline-block; max-width: 100%; }
+
+/* ---------- the manual ---------- */
+.number { margin-right: 0.6em; color: var(--grey); }
+.call { font: 16px/26px Code, Menlo, monospace; }
+main .call { margin: 44px 0 12px; font: 16px/26px Code, Menlo, monospace; }
+main h2 + .call { margin-top: 24px; }
+.call a { display: block; padding-left: 32px; text-indent: -32px; color: var(--grey); }
+.call b { color: var(--black); font-weight: 400; }
+.contents { padding: 0; list-style: none; }
+main .contents > li { margin: 0 0 12px; }
+.contents > li > span:last-child { display: block; color: var(--grey); font-size: 16px; line-height: 24px; }
+.contents > li > span:last-child a { color: inherit; text-decoration: none; }
+.contents > li > span:last-child a:hover { text-decoration: underline; }
+.contents .at { float: right; margin-left: 16px; color: var(--grey); }
+.references { padding-left: 32px; }
+.references li { margin: 6px 0; }
 
 /* ---------- tables: rules above, under the head and below ---------- */
 .scroll { overflow-x: auto; }
@@ -89,6 +116,7 @@ tbody tr:first-child td { padding-top: 10px; }
 .entry { margin: 0 0 28px; }
 .entry h3 { margin: 0 0 4px; font: 17px/28px Code, Menlo, monospace; }
 .entry p { margin: 0 0 8px; }
+.entry .more { float: right; font: 15px/28px Text, Palatino, serif; color: var(--main); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 .entry:target h3 a { text-decoration: underline; }
 .function { color: inherit; text-decoration-color: var(--main); }                 /* a function named in a guide */
 .near { display: flex; justify-content: space-between; gap: 24px; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--rule); }
@@ -110,7 +138,6 @@ tbody tr:first-child td { padding-top: 10px; }
 @media (max-width: 640px) {
   body { font-size: 17px; line-height: 26px; }
   .bar nav { gap: 16px; padding: 0 16px; font-size: 16px; }
-  .bar a:nth-of-type(n+4) { display: none; }
   .name { font-size: 20px; }
   .frame { padding: 0 16px 64px; }
   h1 { font-size: 36px; line-height: 42px; }
@@ -118,7 +145,8 @@ tbody tr:first-child td { padding-top: 10px; }
   .code pre { padding: 12px 14px; font-size: 13px; line-height: 20px; }
   .out, .math { padding: 4px 14px; }
 }
-@media (max-width: 420px) {                                 /* the longest name and the two links side by side */
-  .name { font-size: 18px; }
-  .name svg, .name img { display: none; }
+@media (max-width: 480px) {                                 /* the parts of the documentation; GitHub is in the front page */
+  .bar a:last-child { display: none; }
+  .name { column-gap: 8px; min-width: 32px; font-size: 17px; }
+  .name svg { width: 32px; height: 38px; }
 }

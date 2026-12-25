@@ -3,7 +3,7 @@
 make_function_map.wl): Documentation/function_map.svg (a white card with a hairline edge and rounded corners, legible on
 light and dark pages alike: the picture of the README) and Documentation/function_map.html (interactive, one
 self-contained file, light and dark, with a bar in the style of the site linking back to it: the landing page of GitHub
-Pages, the PDFs, the wiki and the repository, whose addresses come from PacletInfo.wl through make_site.py).
+Pages and the repository, whose addresses come from PacletInfo.wl through make_site.py).
 
 The map shows the idea of the package: you write a functional and its functional derivatives are the diagrams. A name
 is placed by its role in a calculation, read from top to bottom as six stages: 1 declare the symbols, 2 write a
@@ -1245,9 +1245,9 @@ aside h3 svg { flex: none; }
     <a class="home" href="../">{{MARK}}FunctionalDiagrams <span>{{VERSION}}</span></a>
     <nav aria-label="FunctionalDiagrams">
       <a href="../">Home</a>
-      <a href="../Showcase/FunctionalDiagrams_Showcase.pdf">Showcase</a>
-      <a href="FunctionalDiagrams_Manual.pdf">Manual</a>
-      <a href="{{REPO}}/wiki">Wiki</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="../manual/index.html">Manual</a>
+      <a href="../guides/functions.html">Functions</a>
       <a href="{{REPO}}">GitHub</a>
     </nav>
   </div>

@@ -66,19 +66,19 @@ showcase (`assemble.py`).
 sources, that `../Examples.nb` is generated from `../Examples.wl`, that every public function has a usage message
 and an entry in the manual, that the version is the same everywhere, that the README states the tests of the last run, that the map of the functions is drawn from the current public names and version, that every version
 x.y.z written in the README, `../index.html`, the manual, the showcase (its title: x.y) and the guided tour is that
-version (numbers of that form that are not versions of the package go in its list `not_versions`), that the pages of
-the wiki state that version, use only names of the package that exist and link pages, images and files that exist,
-that the links of the README, `../index.html`, `../SECURITY.md`, `../CONTRIBUTING.md` and the issue forms reach a page
-and a heading of the wiki, a file of the repository or a heading of the README, and that the pictures and formulas shown
+version (numbers of that form that are not versions of the package go in its list `not_versions`), that the
+guides state that version, use only names of the package that exist and link pages, images and files that exist,
+that the links of the README, `../index.html`, `../SECURITY.md`, `../CONTRIBUTING.md` and the issue forms reach a
+file of the repository or a heading of the README, that the manual and the showcase in PDF are made from the sources that are here
+(`pdf_sources.sh`), and that the pictures and formulas shown
 after the code blocks of the showcase are in `../Showcase/figures`. GitHub runs it on every push
 (`../.github/workflows/consistency.yml`).
 
-The pages of the GitHub wiki are written in `../wiki/` (`Home.md`, `_Sidebar.md`, `_Footer.md`, one `Page-Name.md` per
-page, pictures in `images/`) and published by `../.github/workflows/wiki.yml`, which mirrors the folder into the wiki
-repository on every push to main that changes it. `wolfram -script check_wiki.wl` runs the code of every page, each in
+The guides of the website are written in `../Documentation/guides/`, in Markdown: `README.md` lists them, one `Page-Name.md` for each, pictures in `images/`.
+`wolfram -script check_guides.wl` runs the code of every page, each in
 a fresh kernel (the pages at the same time): every block must give exactly what the page shows after it, a text block
 or a picture; `--images` redraws the pictures whose code changed (pdflatex, pdftocairo), as SVG on a white card. The
-comment at the top of `check_wiki.wl` gives the rules of a page.
+comment at the top of `check_guides.wl` gives the rules of a page.
 
 `PacletInfo.wl` (at the root) makes the repository a paclet; `wolfram -script build_paclet.wl` builds
 `../build/FunctionalDiagrams-<version>.paclet` (the package, the showcase, the manual, the guided tour, the license

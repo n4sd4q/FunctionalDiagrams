@@ -1,7 +1,8 @@
-"""Writes the website of the package: index.html, the front page, and guides/, with the guides, the list of the functions and the search
+"""Writes the website of the package: index.html, the front page, guides/, with the guides, the list of the functions and the search, and manual/
 (GitHub Pages serves the main branch). The pages are made by the repository of the common site, https://github.com/n4sd4q/n4sd4q.github.io,
 design/layouts/publish.py, which must be in a folder next to this one. The words and the examples of the front page are there, in
-design/layouts/content/functionaldiagrams/; the guides are the pages of wiki/, the functions the usage messages of the kernel, their examples
+design/layouts/content/functionaldiagrams/; the guides are the pages of Documentation/guides/, the manual
+is the LaTeX source of its PDF, the functions are the usage messages of the kernel, their examples
 those of the manual.
 
     python3 Development/make_site.py            # writes them

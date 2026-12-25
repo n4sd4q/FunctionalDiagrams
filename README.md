@@ -21,8 +21,8 @@
   <a href="#installation"><b>Installation</b></a>&nbsp;·
   <a href="https://n4sd4q.github.io/FunctionalDiagrams/"><b>Website</b></a>&nbsp;·
   <a href="https://n4sd4q.github.io/FunctionalDiagrams/guides/"><b>Guides</b></a>&nbsp;·
+  <a href="https://n4sd4q.github.io/FunctionalDiagrams/manual/"><b>Manual</b></a>&nbsp;·
   <a href="https://n4sd4q.github.io/FunctionalDiagrams/guides/functions.html"><b>Functions</b></a>&nbsp;·
-  <a href="https://n4sd4q.github.io/FunctionalDiagrams/Documentation/FunctionalDiagrams_Manual.pdf"><b>Manual</b></a>&nbsp;·
   <a href="https://n4sd4q.github.io/FunctionalDiagrams/Showcase/FunctionalDiagrams_Showcase.pdf"><b>Showcase</b></a>&nbsp;·
   <a href="Examples.wl"><b>Guided&nbsp;tour</b></a>
 </p>
@@ -66,10 +66,10 @@ problems: the guide on [Installation](https://n4sd4q.github.io/FunctionalDiagram
 | Document | Contents |
 |---|---|
 | [Guided tour](Examples.wl) | where to start: a notebook to run, in the paclet or [to download](https://n4sd4q.github.io/FunctionalDiagrams/Examples.nb) |
-| [Guides](https://n4sd4q.github.io/FunctionalDiagrams/guides/) | one subject each: declaring a theory, reading the weights, exact equations, evaluation, disorder, other theories (Bose gas, magnons, anharmonic phonons, flow equations), pictures, the conventions; a FAQ (also as a [wiki](https://github.com/n4sd4q/FunctionalDiagrams/wiki)) |
-| [Manual](https://n4sd4q.github.io/FunctionalDiagrams/Documentation/FunctionalDiagrams_Manual.pdf) (PDF) | every function, option and convention |
+| [Guides](https://n4sd4q.github.io/FunctionalDiagrams/guides/) | one subject each: declaring a theory, reading the weights, exact equations, evaluation, disorder, other theories (Bose gas, magnons, anharmonic phonons, flow equations), pictures, the conventions; a FAQ |
+| [Manual](https://n4sd4q.github.io/FunctionalDiagrams/manual/) | every function, option and convention, with examples; also in one file, a [PDF](https://n4sd4q.github.io/FunctionalDiagrams/Documentation/FunctionalDiagrams_Manual.pdf) |
 | [Functions](https://n4sd4q.github.io/FunctionalDiagrams/guides/functions.html) | the list of the functions, by task, with a search; their [map](https://n4sd4q.github.io/FunctionalDiagrams/Documentation/function_map.html) by role in a calculation |
-| [Showcase](https://n4sd4q.github.io/FunctionalDiagrams/Showcase/FunctionalDiagrams_Showcase.pdf) (PDF) | many-body theory step by step, from Wick's theorem to the parquet and Hedin equations, with superconductivity, phonons and disorder; φ⁴ theory and QED in the second part |
+| [Showcase](https://n4sd4q.github.io/FunctionalDiagrams/Showcase/FunctionalDiagrams_Showcase.pdf) | a PDF of 107 pages, with its [chapters](https://n4sd4q.github.io/FunctionalDiagrams/guides/showcase.html): many-body theory step by step, from Wick's theorem to the parquet and Hedin equations, with superconductivity, phonons and disorder; φ⁴ theory and QED in the second part |
 | [Website](https://n4sd4q.github.io/FunctionalDiagrams/) | the package on one page, with more examples |
 | [Changelog](CHANGELOG.md) | what changed in each version |
 
@@ -90,7 +90,7 @@ part of the showcase applies the same functions to field theory: φ⁴ theory to
 exponents, QED at one loop, and the diagrams of QCD.
 
 <details>
-<summary>The functions, by task</summary>
+<summary>In detail, with the names of the main functions</summary>
 
 **Diagrams from a generating functional**
 - functional derivatives with bosonic and Grassmann sources, chain rule, implicit dependence; a canonical form in which

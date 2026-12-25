@@ -55,7 +55,7 @@ $FunctionalDiagramsVersion
 (*Exact equations: the vertex of the density, Hedin's equations, and the 2PI functional of G and of the screened interaction W given by a Hubbard–Stratonovich field, whose first term is the GW approximation (section 10).*)
 
 (* ::Item:: *)
-(*The same tools elsewhere: linear response and Matsubara sums, phonons and disorder, dimensional regularization, QED and QCD (section 11); pictures and formulas for a paper, and new objects (sections 12 and 13).*)
+(*The same tools elsewhere: linear response and Matsubara sums, phonons and disorder, dimensional regularisation, QED and QCD (section 11); pictures and formulas for a paper, and new objects (sections 12 and 13).*)
 
 (* ::Text:: *)
 (*Every step is shown on two examples: φ^4 theory, a real scalar field with a local quartic interaction (the textbook example of quantum field theory), and the electron gas, fermions with a two-body interaction V (the textbook example of many-body theory). φ^4 theory is worked out to third order in λ; the electron gas, which has many more diagrams, to second order in V, so that the tour stays fast (the showcase, Showcase/FunctionalDiagrams_Showcase.pdf, has it to third order). Every object is a functional derivative of a functional that you write, Z, W = log Z, Γ[φ̄], Γ[φ̄, G] or Φ[G]; functions such as SelfEnergy or PerturbativeFullVertex are shortcuts for these derivatives, and the tour uses them as checks.*)
@@ -372,7 +372,7 @@ SimplifyDiagrams[DysonSeries[selfEnergyPerturbative /. {x -> s1, y -> s2}, {s1, 
 
 skeletonSelfEnergy = SkeletonDiagrams[selfEnergyPerturbative, {x, y}, {BareGreenFunction}];
 DiagramPlot[skeletonSelfEnergy, {x, y}]
-(* Hartree and Fock; the second-order exchange and the polarization bubble *)
+(* Hartree and Fock; the second-order exchange and the polarisation bubble *)
 
 (* ::Section:: *)
 (*6. The 1PI effective action and the tree expansion*)
@@ -488,7 +488,7 @@ SimplifyDiagrams[IntegralOver[irreducibleVertex rotationOfG, {x3, x4}]
 (*φ^4 theory*)
 
 (* ::Text:: *)
-(*For real bosons the same function gives Γ2[G], the 2PI part of the effective action (the figure eight, the melon and one diagram at λ^3), and Σ(a, b) = −2 δΓ2/δG(a, b), the derivative with respect to the symmetric G being symmetrized (the shortcut SelfEnergy takes the option "Statistics" -> "Boson"). Again Σ[G] is the skeleton part of the perturbative Σ:*)
+(*For real bosons the same function gives Γ2[G], the 2PI part of the effective action (the figure eight, the melon and one diagram at λ^3), and Σ(a, b) = −2 δΓ2/δG(a, b), the derivative with respect to the symmetric G being symmetrised (the shortcut SelfEnergy takes the option "Statistics" -> "Boson"). Again Σ[G] is the skeleton part of the perturbative Σ:*)
 
 gamma2 = LuttingerWardFunctional[FreeBosonGeneratingFunctional, Phi4Vertex, 3,
     FreePropagator -> DressedPropagator];
@@ -763,7 +763,7 @@ objects = {"G" -> DressedGreenFunction, "V" -> InteractionPotential,
 (* {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}} *)
 
 (* ::Text:: *)
-(*Hedin's equations separate from the vertex the chains of bubbles that screen the interaction: with the proper vertex Λ̃, the polarization P = L₀Λ̃ (the pair of lines closed on Λ̃) and the screened interaction W = V + V P W, the self-energy is Σ = Σ_Hartree − G W Λ̃ (ExactEquation["Hedin", ...]; the showcase checks the four equations to third order). Λ̃ and P are Hedin's derivatives with respect to the total potential U_tot = U + V⟨ρ⟩: Λ̃ = −δG⁻¹/δU_tot and P = δ⟨ρ⟩/δU_tot, the vertex Λ and the density response without the chains joined by one interaction line, which IrreducibleDiagrams removes by cutting interaction lines (section 11). Replacing Λ̃ by the bare vertex gives the GW approximation. W is drawn as a double wavy line:*)
+(*Hedin's equations separate from the vertex the chains of bubbles that screen the interaction: with the proper vertex Λ̃, the polarisation P = L₀Λ̃ (the pair of lines closed on Λ̃) and the screened interaction W = V + V P W, the self-energy is Σ = Σ_Hartree − G W Λ̃ (ExactEquation["Hedin", ...]; the showcase checks the four equations to third order). Λ̃ and P are Hedin's derivatives with respect to the total potential U_tot = U + V⟨ρ⟩: Λ̃ = −δG⁻¹/δU_tot and P = δ⟨ρ⟩/δU_tot, the vertex Λ and the density response without the chains joined by one interaction line, which IrreducibleDiagrams removes by cutting interaction lines (section 11). Replacing Λ̃ by the bare vertex gives the GW approximation. W is drawn as a double wavy line:*)
 
 DeclareSymmetric[ScreenedW]; DeclareInteractionLine[ScreenedW, "DoubleWavy"];
 gw = ExactEquation["Hedin", {"G" -> DressedGreenFunction, "V" -> InteractionPotential,
@@ -808,7 +808,7 @@ FunctionalDerivative[OrderPart[phiGW, ScreenedW, 1], DressedGreenFunction[y, x]]
 (*Linear response*)
 
 (* ::Text:: *)
-(*The density response is a derivative: with the potential U of section 10, χ(a, b) = δ⟨ρ(a)⟩/δU(b) = δG(a, a)/δU(b), and ⟨ρ(a) ρ(b)⟩c = −χ. To first order: the bubble, the self-energy insertions, the vertex correction and the first RPA term. The density ρ(x) = ψ̄(x) ψ(x) is a composite operator, and ConnectedCorrelationFunction computes the same function as the connected four-point function with the fields taken pairwise at the same point. IrreducibleDiagrams, cutting interaction lines instead of propagators, keeps the proper polarization.*)
+(*The density response is a derivative: with the potential U of section 10, χ(a, b) = δ⟨ρ(a)⟩/δU(b) = δG(a, a)/δU(b), and ⟨ρ(a) ρ(b)⟩c = −χ. To first order: the bubble, the self-energy insertions, the vertex correction and the first RPA term. The density ρ(x) = ψ̄(x) ψ(x) is a composite operator, and ConnectedCorrelationFunction computes the same function as the connected four-point function with the fields taken pairwise at the same point. IrreducibleDiagrams, cutting interaction lines instead of propagators, keeps the proper polarisation.*)
 
 densityCorrelation = -FunctionalDerivative[OrderPart[greenFunction, InteractionPotential,
     {0, 1}] /. {x -> a, y -> a}, LocalPotential[b]];
@@ -926,7 +926,7 @@ SimplifyDiagrams[disorderSelfEnergy - OrderPart[OrderPart[disorderSelfEnergyG, D
 (* 0 *)
 
 (* ::Subsection:: *)
-(*Dimensional regularization: φ^4 theory at one loop*)
+(*Dimensional regularisation: φ^4 theory at one loop*)
 
 (* ::Text:: *)
 (*At zero temperature the same routing gives Euclidean loop integrals, which IntegrateLoops evaluates in d = 4 − 2ε dimensions, every loop with the MS-bar measure μ^(2ε) (e^γ/4π)^ε ∫d^dk/(2π)^d (μ is RenormalizationScale), and EpsilonExpand expands in ε. The massless bubble is a G-function; in units of 1/(16π²):*)
@@ -981,7 +981,7 @@ vertexCorrection = -I/e IntegrateOneLoop[QEDIntegrand[qedOnePI[{electron[x1],
 formFactors = VertexFormFactors[DiracSimplify[SpinorChain[{p2, m}, vertexCorrection,
     {p1, m}]] /. ScalarProduct[p1, p2] -> m^2 - q2/2, mu, {p1, p2, m}];
 ExpandParameterIntegrals[formFactors[[2]] /. q2 -> 0, eps, 0]
-(* e^2/(8 Pi^2) = alpha/(2 Pi); Tests/QEDOneLoop.wl goes on to the vacuum polarization,
+(* e^2/(8 Pi^2) = alpha/(2 Pi); Tests/QEDOneLoop.wl goes on to the vacuum polarisation,
    beta(e) = e^3/(12 Pi^2), and the Ward identity Z1 = Z2 *)
 
 (* ::Subsection:: *)
