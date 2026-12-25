@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/n4sd4q/FunctionalDiagrams/releases/latest"><img src="https://img.shields.io/github/v/release/n4sd4q/FunctionalDiagrams?label=release&color=18587E" alt="latest release"></a>
   <img src="https://img.shields.io/badge/Mathematica-12.1%2B-18587E" alt="Mathematica 12.1 or later">
-  <a href="Tests/RunTests.out"><img src="https://img.shields.io/badge/tests-899%20passed-2E7D32" alt="899 tests passed"></a>
+  <a href="Tests/RunTests.out"><img src="https://img.shields.io/badge/tests-917%20passed-2E7D32" alt="917 tests passed"></a>
   <a href="https://github.com/n4sd4q/FunctionalDiagrams/actions/workflows/consistency.yml"><img src="https://github.com/n4sd4q/FunctionalDiagrams/actions/workflows/consistency.yml/badge.svg" alt="consistency check"></a>
   <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-18587E" alt="GNU GPL v3 or later">
 </p>
@@ -238,7 +238,7 @@ sums are compared with a direct summation over the frequencies and with the cutt
 integration in non-integer dimension, and both with textbook results; the density response to second order in *U*, from the forty-five
 diagrams of its proper part and their frequency sums, with the exact diagonalisation of the Hubbard model on two sites. To fifth order the self-energy has as many diagrams as
 their enumeration requires ([Kugler, 2018](https://doi.org/10.1103/PhysRevE.98.023303)). The code printed in the showcase, in the guides and on
-this page gives what is shown after it; the test suite (`Tests/RunTests.wl`, 899 tests) passes.
+this page gives what is shown after it; the test suite (`Tests/RunTests.wl`, 917 tests) passes.
 
 ## Related software
 
