@@ -67,6 +67,30 @@ u  MomentumSum[-----------------------------------------------------, {p}]
 It is the first step of the T-matrix. At Q = 0 and zero total frequency the summand is tanh(ξ/2T)/2ξ, and the sum over
 the momenta diverges as the logarithm of 1/T when the temperature goes to zero: the Cooper instability.
 
+## Superconducting fluctuations
+
+Above the critical temperature of a superconductor the Cooper pairs fluctuate, and contribute to the response of the metal. With an attraction g the propagator of a pair is the sum of the ladder,
+L = 1/(1/g − G↑G↓), and the contribution to the free energy is Tr ln(1/g − G↑G↓). Its second derivative with respect to a potential that acts on the electrons is the response; the
+derivative of L, which is L times that of G↑G↓ times L, is declared once:
+
+```mathematica
+DeclareDirectedPropagator[Gup, Gdn, G]; DeclareLineStyle[L, "Wavy"]; DeclareSource[Aup, Adn];
+DeclareFunctionalDerivative[Gup[x_, y_], Aup[z_], Gup[x, z] Gup[z, y]];
+DeclareFunctionalDerivative[Gdn[x_, y_], Adn[z_], Gdn[x, z] Gdn[z, y]];
+DeclareFunctionalDerivative[L[x_, y_], Aup[z_],
+  IntegralOver[L[x, u] Gup[u, z] Gup[z, v] Gdn[u, v] L[v, y], {u, v}]];
+DeclareFunctionalDerivative[L[x_, y_], Adn[z_],
+  IntegralOver[L[x, u] Gup[u, v] Gdn[u, z] Gdn[z, v] L[v, y], {u, v}]];
+first = -IntegralOver[L[y, x] FunctionalDerivative[Gup[x, y] Gdn[x, y], Aup[a]], {x, y}];
+{same, other} = FunctionalDerivative[first, #[b]] & /@ {Aup, Adn} /. {Gup -> G, Gdn -> G};
+DiagramPlot[SimplifyDiagrams[same + other], {a, b}]
+```
+
+![Four diagrams with wavy pair propagators: one of Maki and Thompson, two of the density of states, one of Aslamazov and Larkin with weight two](images/pp_fluctuations.svg)
+
+The response of the density: the diagrams of Maki and Thompson, of the density of states and of Aslamazov and Larkin, with their weights. In the response of the spin, `same - other`, the last ones cancel and the first
+changes sign ([Randeria and Varlamov, 1994](https://doi.org/10.1103/PhysRevB.50.10401)). With the velocity at the points a and b these are the diagrams of the fluctuation conductivity.
+
 ## Bosons
 
 The channels of a real boson are s (a b | c d), t (a c | b d) and u (a d | b c), with a, b, c, d at the corners in this

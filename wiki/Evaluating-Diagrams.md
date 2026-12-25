@@ -50,7 +50,7 @@ EvaluateMatsubara[bubble, {b -> {q, I nu}, a -> {-q, -I nu}}, rules,
                           I nu + xi[p] - xi[p + q]
 ```
 
-This is **minus** the Lindhard function χ₀ of the textbooks: the package's ⟨ρρ⟩_c has the sign of a correlation
+This is **minus** the Lindhard function *P* of the textbooks, the response of the density to a potential: the package's ⟨ρρ⟩_c has the sign of a correlation
 function ([Conventions](Conventions#matsubara-frequencies)). `AnalyticContinuation`, `RetardedImaginaryPart` and
 `ZeroTemperatureLimit` continue the result to real frequency and take its limits; `CheckCuttingRules` compares the
 imaginary part with the cutting rules at finite temperature. The manual, section *Evaluation: Matsubara sums*, has the
@@ -83,20 +83,53 @@ EvaluateMatsubara[chain, {b -> {q, I nu}, a -> {-q, -I nu}}, rules,
                                       (I nu - xi[k] + xi[k - q]) (I nu + xi[p] - xi[p + q])
 ```
 
-Write now χ₀ for the bubble with the sign that it has here, positive at ν = 0. The chains of all orders are the geometric
-series of the random-phase approximation, $\chi=\chi_0/(1+v_q\chi_0)$, and $\varepsilon=1+v_q\chi_0$ is the dielectric
+With *P* for minus the bubble, the response is $P+Pv_qP+\cdots$. The chains of all orders are the geometric
+series of the random-phase approximation, $\chi=P/(1-v_qP)$, and $\varepsilon=1-v_qP$ is the dielectric
 function. In three dimensions at zero temperature, with the momenta in units of $k_F$, the energies in units of the Fermi
-energy and χ₀ in units of the density of states, what is left of the sum over p is an integral over its component along q:
+energy and *P* in units of the density of states, what is left of the sum over p is an integral over its component along q:
 
 ```mathematica
 primitive[s_] = Integrate[(1 - s^2) (1/(z - q^2 - 2 q s) - 1/(z + q^2 - 2 q s)), s];
-lindhard[q_, z_] = -(primitive[1] - primitive[-1])/2;
-loss[q_, omega_, rs_] := -Im[1/(1 + 4 rs/(Pi (9 Pi/4)^(1/3))/q^2 lindhard[q, omega + 0.03 I])];
+lindhard[q_, z_] = (primitive[1] - primitive[-1])/2;
+loss[q_, omega_, rs_] := -Im[1/(1 - 4 rs/(Pi (9 Pi/4)^(1/3))/q^2 lindhard[q, omega + 0.03 I])];
 ```
 
 The loss function −Im 1/ε, here for $r_s=3$, shows the particle–hole continuum and, above it, the plasmon:
 
 ![Loss function in the plane of momentum and energy: a bright line, the plasmon, above the particle-hole continuum, which it meets near the Fermi momentum](images/plasmon.svg)
+
+### The Stoner criterion
+
+In the Hubbard model the kernel of the magnetic channel is −*U* at first order: the derivative of the self-energy with respect to the propagator of the same spin, minus that with respect to the other one.
+`BetheSalpeterLadder` joins two kernels by a pair of propagators, which carries the momentum q and the frequency ν:
+
+```mathematica
+DeclareGrassmannSource[etaUp, etabarUp, etaDn, etabarDn];
+DeclareField[up, etabarUp]; DeclareField[upbar, etaUp, -1];
+DeclareField[dn, etabarDn]; DeclareField[dnbar, etaDn, -1];
+DeclareDirectedPropagator[Gup, Gdn, G]; DeclareCoupling[U];
+Zspin = Exp[-IntegralOver[Gup[x, y] etabarUp[x] ** etaUp[y] +
+     Gdn[x, y] etabarDn[x] ** etaDn[y], {x, y}]];
+hubbard = U IntegralOver[upbar[z] ** up[z] ** dnbar[z] ** dn[z], {z}];
+SigmaUp = FunctionalDerivative[
+   LuttingerWardFunctional[Zspin, hubbard, 1, {Gup -> Gup, Gdn -> Gdn}], Gup[x2, x1]];
+GammaM = FunctionalDerivative[SigmaUp, Gup[x4, x3]] - FunctionalDerivative[SigmaUp, Gdn[x4, x3]];
+rung = BetheSalpeterLadder[GammaM, GammaM, {x1, x2, x3, x4}, "ParticleHole", G];
+DeclareMatsubaraFrequency[{w1, w2}, "Fermion"];
+pair = {x2 -> {k, I w1}, x1 -> {-k - q, -I w1 - I nu},
+   x4 -> {kp + q, I w2 + I nu}, x3 -> {-kp, -I w2}};
+EvaluateMatsubara[rung, pair, {G -> {"Fermion", xi}}, "LoopMomenta" -> {p}]
+```
+
+```text
+ 2             FermiFunction[xi[p]] - FermiFunction[xi[p + q]]
+U  MomentumSum[-----------------------------------------------, {p}]
+                          I nu + xi[p] - xi[p + q]
+```
+
+It is $-U^2\chi_0(q,i\nu)$, with $\chi_0=\sum_p(n_p-n_{p+q})/(\xi_{p+q}-\xi_p-i\nu)$ the susceptibility of the free electrons for one spin. The ladder is again a geometric series, and the susceptibility of the
+spin is enhanced, $\chi_0/(1-U\chi_0)$: it diverges where $U\chi_0(q,0)=1$, the criterion of Stoner. Before that point its spectrum has strongly damped spin waves, the paramagnons
+([Doniach and Engelsberg, 1966](https://doi.org/10.1103/PhysRevLett.17.750)).
 
 ## Dimensional regularisation
 
