@@ -8,7 +8,7 @@ the sections below work out the last four.
 | Hubbard model, a field for each spin | ψ↑, ψ̄↑, ψ↓, ψ̄↓ | G↑, G↓ | U ∫ ψ̄↑ψ↑ψ̄↓ψ↓ | the irreducible vertex in the density and magnetic channels | [website](https://n4sd4q.github.io/FunctionalDiagrams/#density-and-magnetic-channels-of-the-hubbard-model) |
 | electrons and phonons | ψ, ψ̄, a real φ | G₀, and D₀, symmetric | g ∫ φψ̄ψ | Migdal's self-energy | [Declaring a theory](Declaring-a-Theory), [website](https://n4sd4q.github.io/FunctionalDiagrams/#electrons-and-phonons) |
 | static disorder | ψ, ψ̄, a random potential U | G₀, and the correlator W of U | ∫ Uψ̄ψ, closed loops dropped | the Born self-energy and the crossed diagram | [Disorder](Disorder) |
-| superconductors | the Nambu field (ψ, ψ̄) | one antisymmetric propagator, with the blocks G, F, F̄ | ½ ∫ V ψ̄ψ̄ψψ | the gap Δ and the pairing vertex | [website](https://n4sd4q.github.io/FunctionalDiagrams/#superconductivity-the-gap-and-the-pairing-vertex) |
+| superconductors | the Nambu field (ψ, ψ̄) | one antisymmetric propagator, with the blocks G, F, F̄ | ½ ∫ V ψ̄ψ̄ψψ | the gap Δ and the pairing vertex | [website](https://n4sd4q.github.io/FunctionalDiagrams/#pairing-from-a-repulsion) |
 | Bose gas with a condensate | a complex φ around the condensate Ψ | G₀, directed | ½ ∫ V ψ̄ψ̄ψψ with ψ = Ψ + φ | Beliaev's self-energies | [below](#the-bose-gas-with-a-condensate) |
 | magnons of a ferromagnet | a complex a | G₀, directed | Dyson's, −½ ∑ Jᵢⱼ (āᵢāⱼaⱼaᵢ − āᵢāⱼaⱼaⱼ) | the magnon energies at finite temperature | [below](#magnons-of-a-ferromagnet) |
 | anharmonic phonons | a real displacement u | D₀, symmetric | ∫ (g₃u³/3! + g₄u⁴/4!) | the decay rate and the shift of a phonon | [below](#an-anharmonic-phonon) |
