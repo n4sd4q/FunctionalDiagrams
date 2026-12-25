@@ -98,6 +98,41 @@ The loss function −Im 1/ε, here for $r_s=3$, shows the particle–hole contin
 
 ![Loss function in the plane of momentum and energy: a bright line, the plasmon, above the particle-hole continuum, which it meets near the Fermi momentum](images/plasmon.svg)
 
+### Beyond the bubble
+
+The formula $\chi=P/(1-v_qP)$ is exact when *P* is the whole proper part of the response, what does not fall apart when an interaction line is cut. The random-phase approximation keeps
+its first term, the bubble; at $\nu=0$ and small q this is minus the density of states at the Fermi level, and $\varepsilon=1+k_{\rm TF}^2/q^2$ is the screening of Thomas and Fermi. The next
+orders have the self-energies on the lines of the bubble and the vertex corrections:
+
+```mathematica
+proper[n_] := IrreducibleDiagrams[
+   -ConnectedCorrelationFunction[Z0, {psibar[a], psi[a], psibar[b], psi[b]},
+     interaction, {n}], {{a}, {b}}, 1, {V}];
+Table[Length[DiagramTerms[proper[n]]], {n, 0, 2}]
+```
+
+```text
+{1, 5, 39}
+```
+
+For a static interaction the sums over the frequencies are done at these orders too, by the same call. At first order the vertex correction is the only diagram without a self-energy:
+
+```mathematica
+vertex = EvaluateMatsubara[SkeletonDiagrams[proper[1], {a, b}, {G0}],
+   {b -> {q, I nu}, a -> {-q, -I nu}}, rules,
+   "SpinDegeneracy" -> 2, "LoopMomenta" -> {p, k}];
+vertex /. MomentumSum[f_, loops_] :> MomentumSum[Factor[f], loops]
+```
+
+```text
+               (FermiFunction[xi[p]] - FermiFunction[xi[p - q]]) (FermiFunction[xi[k]] - FermiFunction[xi[k + q]]) v[k - p + q]
+-2 MomentumSum[----------------------------------------------------------------------------------------------------------------, {p, k}]
+                                          (nu + I xi[p] - I xi[p - q]) (nu - I xi[k] + I xi[k + q])
+```
+
+Two pairs of a particle and a hole, one for each vertex of the density, exchange the interaction. All the 39 diagrams of the second order come out in the same way, with the Bose function of a pair among their
+occupation factors. What the bubble $P_0$ leaves out is often written as a local-field factor $G(q,\nu)$, defined by $1/P=1/P_0+v_qG$.
+
 ### The Stoner criterion
 
 In the Hubbard model the kernel of the magnetic channel is −*U* at first order: the derivative of the self-energy with respect to the propagator of the same spin, minus that with respect to the other one.

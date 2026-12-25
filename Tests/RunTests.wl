@@ -127,6 +127,12 @@ checkZero["irreducible vertex symmetric under exchange of the pairs", irreducibl
 sigma12 = SelfEnergy[luttingerWard, G, {x1, x2}];
 Do[checkZero["homogeneity, order " <> ToString[m], IntegralOver[G[x4, x3] OrderPart[irreducibleVertex, V, m], {x3, x4}] - (2 m - 1) OrderPart[sigma12, V, m]], {m, 1, 2}];
 checkZero["Ward identity of charge conservation", IntegralOver[irreducibleVertex (theta[x4] - theta[x3]) G[x4, x3], {x3, x4}] - (theta[x1] - theta[x2]) sigma12];
+(* no diagram is missing at higher orders: the numbers of the skeleton self-energy known by counting alone, F. B. Kugler, Phys. Rev. E 98, 023303 (2018), Table II
+   (times 2^n); those of the irreducible vertex are (2 n - 1) times as many, one for each line of Sigma *)
+Module[{sigma4 = SelfEnergy[LuttingerWardFunctional[Zf, CoulombVertex, 4, G0 -> G], G, {x1, x2}], vertex4},
+  vertex4 = FunctionalDerivative[sigma4, G[x4, x3]];
+  check["skeleton self-energy to fourth order: the numbers of diagrams of the literature", Table[Length[DiagramTerms[OrderPart[sigma4, V, m]]], {m, 4}], {2, 2, 10, 82}];
+  check["irreducible vertex to fourth order: 2 n - 1 diagrams for each one of Sigma", Table[Length[DiagramTerms[OrderPart[vertex4, V, m]]], {m, 4}], {2, 6, 50, 574}]];
 
 (* ------------------------------------------------------------------------- *)
 section["full vertex, Bethe-Salpeter equation, parquet"];
@@ -1027,6 +1033,42 @@ check["bubble with a Fock insertion: delta' in the imaginary part", ! FreeQ[Reta
 selfEnergyPerturbative2 = AmputateExternalLegs[ParticleIrreducibleDiagrams[greenFunction2, 1, {x, y}, {BareGreenFunction}], {x, y}, {BareGreenFunction}];
 check["perturbative self-energy at second order: cutting rules", CheckCuttingRules[selfEnergyPerturbative2, twoPoint, gasRules, w -> omega,
    "SpinDegeneracy" -> 2], 0];
+
+(* the response of the density to second order against exact diagonalisation, on the smallest lattice: the Hubbard model on two sites, whose momenta are
+   0 and Pi, away from half filling. P is the proper part of -<rho rho>_c, what does not fall apart when an interaction line is cut; the response
+   P/(1 - U P) must have the coefficients of 1, U and U^2 of the exact one, from the sixteen states of the model *)
+section["Matsubara sums: the response of the Hubbard dimer"];
+properPart = Table[If[order == 0, #, IrreducibleDiagrams[#, {{a}, {b}}, 1, {InteractionPotential}]] &[-ConnectedCorrelationFunction[
+      FreeFermionGeneratingFunctional, {psibar[a], psi[a], psibar[b], psi[b]}, CoulombVertex, {order}]], {order, 0, 2}];
+check["proper part of the density response: numbers of diagrams", Length[DiagramTerms[#]] & /@ properPart, {1, 5, 39}];
+properSums = Table[EvaluateMatsubara[term, bubbleExternals, gasRules, "SpinDegeneracy" -> 2], {part, properPart}, {term, DiagramTerms[part]}];
+dimer = <|"T" -> 3/10, "mu" -> 7/20, "digits" -> 60, "displaced" -> 10^-8|>;
+(* the sums over the two momenta (in units of Pi). Lines of different momenta can have the same energy, and single terms then have a zero in the
+   denominator, which cancels in their sum: every line gets an energy displaced by a small amount of its own, the square root of a prime, so that no
+   sum of them vanishes *)
+dimerValue[sums_, momentum_, frequency_] := sums /. MomentumSum[f_, loops_List] :> Module[{lines = Union[Cases[f, xi[s_] :> s, Infinity]], displaced},
+     displaced = AssociationThread[lines -> dimer["displaced"] Sqrt[Prime[Range[Length[lines]]]]];
+     Mean[Table[With[{at = Append[Thread[loops -> values], q -> momentum]},
+        N[f /. xi[s_] :> -Cos[Pi (s /. at)] - dimer["mu"] + displaced[s] /. {FermiFunction -> Function[e, 1/(Exp[e/dimer["T"]] + 1)],
+           BoseFunction -> Function[e, 1/(Exp[e/dimer["T"]] - 1)], nu -> frequency}, dimer["digits"]]], {values, Tuples[{0, 1}, Length[loops]]}]]] /. v[_] -> 1;
+(* the exact response: the four modes (site, spin) by Jordan and Wigner; the ring of two sites has the bond twice, so that the band is -cos k *)
+dimerDestroy[mode_] := KroneckerProduct @@ Join[Table[{{1, 0}, {0, -1}}, {mode - 1}], {{{0, 1}, {0, 0}}}, Table[IdentityMatrix[2], {4 - mode}]];
+dimerNumber[mode_] := Transpose[dimerDestroy[mode]] . dimerDestroy[mode];
+dimerMatrix[strength_] := -Sum[# + Transpose[#] &[Transpose[dimerDestroy[mode]] . dimerDestroy[mode + 2]], {mode, 2}] -
+   dimer["mu"] Sum[dimerNumber[mode], {mode, 4}] + strength (dimerNumber[1] . dimerNumber[2] + dimerNumber[3] . dimerNumber[4]);
+dimerResponse[strength_, momentum_, frequency_] := Module[{energies, states, density, weights},
+   {energies, states} = Eigensystem[N[dimerMatrix[strength], dimer["digits"]]]; states = Orthogonalize[states];
+   density = states . ((dimerNumber[1] + dimerNumber[2] + (-1)^momentum (dimerNumber[3] + dimerNumber[4]))/Sqrt[2]) . Transpose[states];
+   weights = Exp[-energies/dimer["T"]]/Total[Exp[-energies/dimer["T"]]];
+   -Sum[density[[i, j]]^2 (weights[[i]] - weights[[j]])/(energies[[j]] - energies[[i]] - I frequency), {i, 16}, {j, 16}]];
+dimerDifferences[momentum_, frequency_] := Module[{p0, p1, p2, step = 10^-4, points, exact},
+   {p0, p1, p2} = Total[dimerValue[#, momentum, frequency]] & /@ properSums;
+   points = Table[{j step, dimerResponse[j step, momentum, frequency]}, {j, -3, 3}];
+   exact = Take[CoefficientList[Expand[InterpolatingPolynomial[points, strength]], strength], 3];
+   Abs[{p0, p1 + p0^2, p2 + 2 p0 p1 + p0^3} - exact]];
+checkSmall["density response of the Hubbard dimer to second order in U: exact diagonalisation", Max[dimerDifferences[1, 2 Pi dimer["T"]]], 10^-6];
+checkSmall["density response at q = 0 and a finite frequency: zero at every order, the charge is conserved",
+  Max[Abs[Total[dimerValue[#, 0, 2 Pi dimer["T"]]] & /@ properSums]], 10^-6];
 
 (* three loops: the third-order skeleton self-energy; the frequency sums done in the opposite order give the same result *)
 section["Matsubara sums: third order"];

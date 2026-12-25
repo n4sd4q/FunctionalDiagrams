@@ -12,6 +12,8 @@ Changes to the documents alone need no release; they are listed under the next v
 ## Unreleased
 
 - The usage messages, the manual and the showcase use the British spelling in -ise, as the website does.
+- Guides: higher orders of Φ, Σ and Γ⁰ (*Orders and simplification*), the polarisation beyond the bubble (*Evaluating diagrams*).
+- Tests: the density response to second order in the interaction agrees with the exact diagonalisation of the Hubbard model on two sites.
 
 ## 2.7.1 (2026-12-24)
 
