@@ -16,7 +16,7 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
   (Feynman integrals in dimensional regularization: loop integrals of the diagrams, one-loop integrals in closed form,
   Laurent expansion in ε, infrared rearrangement, renormalization-group functions from Z factors), `10_qed` (QED at one
   loop: Dirac algebra in d, `QEDIntegrand`, `IntegrateOneLoop`, Feynman-parameter integrals, form factors), `11_effective_actions` (the 1PI and 2PI
-  effective actions, traces, Potthoff's functionals, zero dimensions; 09, 10 and 11 are concatenated before 08), `08_footer` (`$publicNames`, load-time checks, the banner and the update check of a notebook session, end of the
+  effective actions, traces, Potthoff's functionals, zero dimensions), `12_einsum` (diagrams as Einstein sums, `DiagramEinsum`; 09 to 12 are concatenated before 08), `08_footer` (`$publicNames`, load-time checks, the banner and the update check of a notebook session, end of the
   package).
 - `Examples.wl` — the guided tour as a script. `Examples.nb` is generated from it:
   `python3 Development/make_notebook.py Examples.wl Examples.nb`. Edit the `.wl`, never the `.nb`.

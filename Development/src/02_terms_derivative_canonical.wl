@@ -463,7 +463,7 @@ canonicalTermListAt[terms_List, depth_] := Module[{keys = MapIndexed[copyKey[#1,
 Scan[Function[f, f[expressions_List, arguments___] := (f[#, arguments] & /@ expressions)],
   {FunctionalDerivative, SimplifyDiagrams, DiagramTerms, OrderPart, ConnectedDiagrams, DropVacuumBubbles, DropClosedLoops,
    ParticleIrreducibleDiagrams, SkeletonDiagrams, AmputateExternalLegs, ReducibleDiagrams, IrreducibleDiagrams, EvaluateMatsubara,
-   DiagramIntegrand, DiagramPlot, DiagramToTikZ, ExpressionToLaTeX}];
+   DiagramIntegrand, DiagramEinsum, DiagramPlot, DiagramToTikZ, ExpressionToLaTeX}];
 
 (* "MaximumOrder" -> {x, n}: only the orders 0 to n in x of the result (OrderPart[result, x, Range[0, n]]), the terms of
    higher order dropped after each derivative. This needs derivatives that never lower the order of a term: x a coupling,
