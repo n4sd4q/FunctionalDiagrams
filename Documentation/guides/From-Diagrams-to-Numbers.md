@@ -1,5 +1,5 @@
-A conserving approximation is a functional Φ[G] cut at some order: the self-energy is its derivative, Σ = δΦ/δG, and Dyson's equation is solved together with it ([Baym, 1962](https://doi.org/10.1103/PhysRev.127.1391)). The
-functional and the derivative are the work of this package. What is left is arithmetic: every diagram is a sum, over its internal points, of a product of matrices G, that is an Einstein sum, and
+A conserving approximation takes some of the diagrams of a functional Φ[G], for instance those up to some order: the self-energy is the derivative, Σ = δΦ/δG, and Dyson's equation is solved together with it
+([Baym, 1962](https://doi.org/10.1103/PhysRev.127.1391)). The functional and the derivative are the work of this package. What is left is arithmetic: every diagram is a sum, over its internal points, of a product of matrices G, that is an Einstein sum, and
 [Summa](https://n4sd4q.github.io/Summa/) evaluates it, contracting the lines in a good order. On a small cluster there is also the exact answer to compare with, by [FermiWick](https://n4sd4q.github.io/FermiWick/).
 
 The example is the Hubbard model on a ring of six sites, at half filling and at the temperature *T* = *t*/2: how far do the second and the fourth order go? The three packages are independent, and are installed apart.
@@ -9,6 +9,7 @@ The example is the Hubbard model on a ring of six sites, at half filling and at 
 A field for each spin, and a local interaction:
 
 ```mathematica
+Needs["FunctionalDiagrams`"]
 DeclareGrassmannSource[eu, eub, ed, edb]; DeclareDirectedPropagator[Gup, Gdn];
 DeclareField[up, eub]; DeclareField[upbar, eu, -1];
 DeclareField[dn, edb]; DeclareField[dnbar, ed, -1];
@@ -83,15 +84,15 @@ double[u_, order_, times_] := Module[
     new = LinearSolve[IdentityMatrix[sites times] - step^2 g0 . s, g0];
     change = Max[Abs[new - g]]; g = (new + g)/2];
    1/4 + step Total[s[[1]] g[[All, 1]]]/u];
-occupancy[u_, order_] := 2 double[u, order, 48] - double[u, order, 24];
+occupancy[u_, order_] := ({1, -6, 8}/3) . (double[u, order, #] & /@ {12, 24, 48});
 Table[Round[occupancy[u, order], 0.001], {order, {2, 4}}, {u, {1., 2., 4.}}]
 ```
 
 ```text
-{{0.215, 0.187, 0.15}, {0.214, 0.18, 0.133}}
+{{0.215, 0.186, 0.149}, {0.214, 0.179, 0.132}}
 ```
 
-(The points at equal times give an error of first order in the step, which `occupancy` takes away with two steps. The third order gives nothing at half filling, where Σ is even in *U*.)
+(The points at equal times give errors in powers of the step, from the first on; `occupancy` takes away the first two, with three steps. The third order gives nothing at half filling, where Σ is even in *U*.)
 
 ### The exact answer
 
@@ -109,9 +110,9 @@ Round[Table[ThermalExpectation[DOp[1], ring[u], FockSpace[Range[6]], 1/2],
 {0.214, 0.176, 0.099}
 ```
 
-(Both packages have a function `MeanField`, and `Quiet` silences the message about it.)
+(FermiWick and FunctionalDiagrams both have a function `MeanField`, and `Quiet` silences the message about it.)
 
 ![Double occupancy of a site against U: the second and the fourth order leave the exact curve one after the other, and at strong coupling both stay far above it](images/conserving.svg)
 
-The fourth order takes away three quarters of the error of the second at *U* = *t*, and half of it at *U* = 3*t*. Beyond that both stay far above the exact curve: the electrons localise, one on each site, and these orders do not describe it. At strong coupling the
+The fourth order takes away nine tenths of the error of the second at *U* = *t*, two thirds at 2*t*, half at 3*t*. Beyond that both stay far above the exact curve: the electrons localise, one on each site, and these orders do not describe it. At strong coupling the
 expansion in G can even converge to a solution that is not the physical one ([Kozik, Ferrero and Georges, 2015](https://doi.org/10.1103/PhysRevLett.114.156402)).
