@@ -17,9 +17,8 @@ Z0 = Exp[-IntegralOver[Gup[x, y] eub[x] ** eu[y], {x, y}] -
     IntegralOver[Gdn[x, y] edb[x] ** ed[y], {x, y}]];
 hubbard = U IntegralOver[upbar[z] ** up[z] ** dnbar[z] ** dn[z], {z}];
 phi = LuttingerWardFunctional[Z0, hubbard, 4, {Gup -> Gup, Gdn -> Gdn}];
-sigma = Table[DiagramTerms[OrderPart[SelfEnergy[phi, Gup, {x, y}], U, n]],
-   {n, 2, 4}];
-Length /@ sigma
+sigma = Table[OrderPart[SelfEnergy[phi, Gup, {x, y}], U, n], {n, 2, 4}];
+Length /@ DiagramTerms[sigma]
 ```
 
 ```text
@@ -30,30 +29,29 @@ The first order is the Hartree term, a shift of the levels that at half filling 
 
 ### A diagram is an Einstein sum
 
-The points of a diagram are the indices, and its lines the tensors, matrices in site and time. Summa takes any labels, so that those of the diagram can stay as they are. A diagram is read as its weight, its lines and the number of its internal points:
+The points of a diagram are the indices, and its lines the tensors, matrices in site and time. `DiagramEinsum` writes each diagram in this form, given the external labels:
 
 ```mathematica
-read[term_] := Module[{f = term /. IntegralOver[a_, _] :> a /. U -> 1, lines},
-   lines = Cases[{f}, h : (Gup | Gdn)[__] :> h, {0, Infinity}];
-   lines = Flatten[Table[ConstantArray[List @@ h, Exponent[f, h]], {h, Union[lines]}], 1];
-   {f /. (Gup | Gdn)[__] -> 1, lines,
-    Length[Complement[Union @@ lines, {x, y}]]}];
-rules = Map[read, sigma, {2}];
-rules[[1, 1]]
+rules = DiagramEinsum[sigma, {x, y}];
+InputForm[rules[[1, 1]]]
 ```
 
 ```text
-{-1, {{x, y}, {y, x}, {x, y}}, 0}
+<|"Weight" -> -U^2, "Rule" -> {{x, y}, {y, x}, {x, y}} -> {x, y}, "Lines" -> {Gdn, Gdn, Gup}, "Internal" -> {}|>
 ```
 
+`"Rule"` has the labels of each line, in the order of its arguments, and those of the result; `"Lines"` the propagators in the same order; `"Internal"` the integrated labels, of which the second order has none; `"Weight"` the coefficient, with the power of *U*.
+
+[Summa](https://n4sd4q.github.io/Summa/) takes such a rule as it is, with a matrix for each line. The two spins have the same propagator, a matrix `g`.
 The ring and the time are uniform, and it is enough to have the point `y` at the first site and at the time zero: the lines that reach it become vectors. Every internal point has a sum over the sites and an integral over the time, here a sum with the step `step`:
 
 ```mathematica
 Needs["Summa`"]
-column[{weight_, lines_, inner_}, g_, step_] := weight step^inner Einsum[
-    (DeleteCases[#, y] & /@ lines) -> {x},
-    Sequence @@ (Which[Last[#] === y, g[[All, 1]], First[#] === y, g[[1]],
-         True, g] & /@ lines)];
+column[d_, g_, step_, u_] := With[{lines = d["Rule"][[1]]},
+   (d["Weight"] /. U -> u) step^Length[d["Internal"]] Einsum[
+     (DeleteCases[#, y] & /@ lines) -> {x},
+     Sequence @@ (Which[Last[#] === y, g[[All, 1]], First[#] === y, g[[1]],
+          True, g] & /@ lines)]];
 ```
 
 ### Dyson's equation on the ring
@@ -79,8 +77,8 @@ double[u_, order_, times_] := Module[
      {r, 0, sites - 1}, {m, 1 - times, times - 1}];
    g = g0 = uniform[table[[#1, #2 + times]] &, times];
    While[change > 10^-7,
-    s = fill[Sum[u^(n + 1) Total[column[#, g, step] & /@ rules[[n]]],
-       {n, order - 1}]];
+    s = fill[Total[column[#, g, step, u] & /@
+        Flatten[Take[rules, order - 1]]]];
     new = LinearSolve[IdentityMatrix[sites times] - step^2 g0 . s, g0];
     change = Max[Abs[new - g]]; g = (new + g)/2];
    1/4 + step Total[s[[1]] g[[All, 1]]]/u];
