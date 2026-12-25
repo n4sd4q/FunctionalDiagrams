@@ -1146,9 +1146,11 @@ For real bosons $\Sigma(x,y)=-2\,\delta\Phi/\delta G(x,y)$ and $\Gamma_s(a,b,c,d
 
 \begin{function}{LuttingerWardFunctional}
 \syntax{LuttingerWardFunctional[Z0, interaction, n, G0 -> G]}
+\syntax{LuttingerWardFunctional[Z0, interaction, \{k\}, G0 -> G]}
 \end{function}
 The Luttinger--Ward functional to order $n$: minus the sum of the two-particle-irreducible connected vacuum diagrams,
-with the bare propagator \pkg{G0} replaced by the dressed one \pkg{G}. Takes the options \opt{Method} and
+with the bare propagator \pkg{G0} replaced by the dressed one \pkg{G}. With \pkg{\{k\}} it has the diagrams of order $k$ alone,
+and so have its derivatives, the self-energy and the irreducible vertex; with \pkg{\{kmin, kmax\}} those of the orders between the two. Takes the options \opt{Method} and
 \opt{CouplingOrder} of \fnref{ConnectedVacuumDiagrams}. The functional of
 the electron gas to second order is the first example of this section.
 

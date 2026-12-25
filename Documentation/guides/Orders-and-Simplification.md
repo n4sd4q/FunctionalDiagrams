@@ -29,7 +29,8 @@ Table[Length[DiagramTerms[OrderPart[f, V, k]]], {f, {Phi4, Sigma4, Gamma4}}, {k,
 ```
 
 These are the skeleton diagrams, with the full propagator *G*, each with its sign and its symmetry factor;
-`DiagramPlot[OrderPart[Sigma4, V, 3], {x, y}]` draws the ten of the self-energy at third order. A single diagram, or a class of
+`DiagramPlot[OrderPart[Sigma4, V, 3], {x, y}]` draws the ten of the self-energy at third order. With `{3}` in place of 4 the functional
+has the third order alone, and so have its derivatives. A single diagram, or a class of
 them, is an expression like any other: its derivative is the vertex consistent with it.
 
 The number of diagrams grows factorially, and sets the limit in practice: at fifth order Φ, Σ and Γ⁰ have 118, 898 and 8082. For the self-energy these are the

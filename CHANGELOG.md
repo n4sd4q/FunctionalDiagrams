@@ -12,6 +12,7 @@ Changes to the documents alone need no release; they are listed under the next v
 ## Unreleased
 
 - The usage messages, the manual and the showcase use the British spelling in -ise, as the website does.
+- The usage message and the manual say that `LuttingerWardFunctional` takes the order as `n`, `{k}` or `{kmin, kmax}`, as `PerturbativeCorrelationFunction`: with `{k}` Φ, Σ and Γ⁰ have the diagrams of order k alone.
 - Guides: higher orders of Φ, Σ and Γ⁰ (*Orders and simplification*), the polarisation beyond the bubble (*Evaluating diagrams*).
 - Tests: the density response to second order in the interaction agrees with the exact diagonalisation of the Hubbard model on two sites.
 

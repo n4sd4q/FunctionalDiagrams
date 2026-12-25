@@ -48,8 +48,7 @@ statements[code_String] := Module[{buffer = "", out = {}},
 
 (* ---------------------------------------------------------------- the panels *)
 (* the panels of the README (readme_gallery.tex without the panel of the social preview), each a list of sums, each sum a
-   list of bands {order, figure}: the order as {coupling, power}, "V^2" -> {"V", 2}, "\\lambda" -> {"lambda", 1}; a figure
-   NAME_alone is NAME without the sign before its first term (Showcase/assemble.py) *)
+   list of bands {order, figure}: the order as {coupling, power}, "V^2" -> {"V", 2}, "\\lambda" -> {"lambda", 1} *)
 gallery = ReadString[FileNameJoin[{$root, "Development", "readme_gallery.tex"}]];
 readmePart = First[StringCases[gallery, "\\ifdefined\\socialpreviewpanel" ~~ Shortest[___] ~~ "\n\\else\n" ~~ rest___ :> rest, 1]];
 orderOf[label_String] := Module[{base, power},
@@ -59,7 +58,7 @@ orderOf[label_String] := Module[{base, power},
    {StringDelete[base, "\\"], ToExpression[power]}];
 panelTexts = StringCases[readmePart, "\\begin{panel}" ~~ body : Shortest[___] ~~ "\\end{panel}" :> body];
 panels = Table[
-   Table[{orderOf[#1], StringDelete[#2, "_alone" ~~ EndOfString]} & @@@ StringCases[sum, "\\orderrow{" ~~ order : Except["}"] .. ~~ "}{\\fig{" ~~ name : Except["}"] .. ~~ "}}" :> {order, name}],
+   Table[{orderOf[#1], #2} & @@@ StringCases[sum, "\\orderrow{" ~~ order : Except["}"] .. ~~ "}{\\fig{" ~~ name : Except["}"] .. ~~ "}}" :> {order, name}],
     {sum, Rest[StringSplit[panel, "\\ordersum"]]}],
    {panel, panelTexts}];
 (* the name of the formula of a panel that is one formula *)

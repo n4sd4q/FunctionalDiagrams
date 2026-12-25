@@ -119,6 +119,7 @@ luttingerWard = LuttingerWardFunctional[Zf, CoulombVertex, 2, G0 -> G];
 checkZero["Luttinger-Ward functional", luttingerWard - (-1/2 IntegralOver[G[z1, z2] G[z2, z1] V[z1, z2], {z1, z2}] +
      1/2 IntegralOver[G[z1, z1] G[z2, z2] V[z1, z2], {z1, z2}] - 1/4 IntegralOver[G[z1, z2] G[z2, z1] G[z3, z4] G[z4, z3] V[z1, z3] V[z2, z4], {z1, z2, z3, z4}] +
      1/4 IntegralOver[G[z1, z3] G[z2, z1] G[z3, z4] G[z4, z2] V[z1, z4] V[z2, z3], {z1, z2, z3, z4}])];
+check["Luttinger-Ward functional: {2} is the second order alone", LuttingerWardFunctional[Zf, CoulombVertex, {2}, G0 -> G], OrderPart[luttingerWard, V, 2]];
 selfEnergy = SelfEnergy[luttingerWard, G, {a, b}];
 checkZero["Sigma = dPhi/dG = skeleton self-energy", (selfEnergy /. G -> G0) - skeletonSelfEnergy];
 irreducibleVertex = IrreducibleVertex[luttingerWard, G, {x1, x2, x3, x4}];

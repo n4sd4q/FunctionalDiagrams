@@ -13,7 +13,7 @@ trap 'rm -rf "$build"' EXIT
 # wavy lines and the lines scaled with it, and labels in \footnotesize: diagrams about twice the height of the text.
 mkdir "$build/figures"
 for name in $(grep -o '\\fig{[^}]*}' readme_gallery.tex | sed 's/\\fig{\(.*\)}/\1/' | sort -u); do
-  unit=0.58; case $name in *_3|*_3_alone) unit=0.38 ;; esac      # a whole third order: many diagrams, smaller
+  unit=0.58; case $name in *_third_3) unit=0.38 ;; esac      # a whole third order: many diagrams, smaller
   UNIT=$unit perl -pe 'BEGIN { $unit = $ENV{UNIT}; $lines = 1.4; $f = 1 }
     if (/x=([0-9.]+)cm, y=([0-9.]+)cm/) { $f = $unit / $1; s/x=[0-9.]+cm, y=[0-9.]+cm/sprintf("x=%.3fcm, y=%.3fcm", $unit, $unit)/e }
     s/(amplitude|segment length)=([0-9.]+)mm/sprintf("%s=%.3fmm", $1, $2 * $f)/ge;
