@@ -140,7 +140,7 @@ fixed density to one expression. With $f_p=n_p-n_{p+q}$ and $D_p=\xi_p-\xi_{p+q}
 
 $P_1(q)=\sum_{p,k}f_p\,f_k\,v_{p-k}(1/D_p-1/D_k)^2.$
 
-The square removes the singularity of the Coulomb interaction at p = k. The local-field factor of first order, $G=-P_1/(v_qP_0^2)$, is a function of $q/k_{\rm F}$ alone, the same at every density
+The sums are over the momenta, and both directions of the spin are counted. The square removes the singularity of the Coulomb interaction at p = k. The local-field factor of first order, $G=-P_1/(v_qP_0^2)$, is a function of $q/k_{\rm F}$ alone, the same at every density
 ([Engel and Vosko, 1990](https://doi.org/10.1103/PhysRevB.42.4940); [Qian, 2015](https://arxiv.org/abs/1506.08342), writes $P_1$ as one integral). At small q it is $q^2/4k_{\rm F}^2$, the correction of the
 exchange to the compressibility, $\kappa_0/\kappa=1-\alpha r_s/\pi$ with $\alpha=(4/9\pi)^{1/3}$; at large q it tends to 1/3. The dielectric function is then $\varepsilon=1-v_qP_0/(1+v_qGP_0)$, and $1/\varepsilon$
 is the fraction of a static potential that is left after screening:
