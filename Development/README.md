@@ -29,11 +29,10 @@ python3 make_notebook.py ../Examples.wl ../Examples.nb
 The logo (`../Logo/`) is drawn by `python3 make_logo.py ../Logo` (it needs `cairosvg` or `rsvg-convert` for the PDF files).
 
 The pictures of `../README.md`, `../Documentation/readme_1.svg`, `readme_2.svg`, ... (`readme_gallery.tex`, one panel per
-page; the outputs of `DiagramPlot` have a second version for narrow windows, `readme_N_narrow.svg`), and the social preview of the
-repository, `../Logo/social_preview.png` (`social_preview.tex`, with a panel that `readme_gallery.tex` gives when
-`\socialpreviewpanel` is defined), are drawn from the figures and formulas of the showcase
-by `./make_readme_figure.sh` (after `Showcase/make_figures.wl`, `Showcase/assemble.py` and `make_logo.py`; it needs
-pdflatex, perl and pdftocairo). Their ink follows the light and the dark theme (`readme_pictures.py --theme`).
+page; the outputs of `DiagramPlot` have a second version for narrow windows, `readme_N_narrow.svg`) are drawn from the figures and formulas of the showcase
+by `./make_readme_figure.sh` (after `Showcase/make_figures.wl` and `Showcase/assemble.py`; it needs
+pdflatex, perl and pdftocairo). The picture that GitHub shows with a link, `../Logo/social_preview.png`, is made by the repository of the common site
+(`design/layouts/social.py`). The ink of the pictures of the README follows the light and the dark theme (`readme_pictures.py --theme`).
 The README uses plain `<img>` elements, one file per picture: the GitHub mobile apps do not show `<picture>`.
 `wolfram -script check_readme.wl` runs the code of the README, the opening and the examples, in a fresh kernel and checks
 that it gives what is shown after it: every `DiagramPlot` the same orders as the rows of its panel and, in each, the same weights

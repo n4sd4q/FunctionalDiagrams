@@ -1,8 +1,6 @@
 #!/bin/bash
 # Draw the pictures of README.md from the figures of the showcase (run Showcase/make_figures.wl first): the panels
-# Documentation/readme_1.svg, readme_2.svg, ... (readme_gallery.tex) and the social preview of the repository,
-# Logo/social_preview.png (social_preview.tex, with the panel that readme_gallery.tex gives when \socialpreviewpanel is
-# defined; it needs the logo, python3 make_logo.py ../Logo). The formulas of the panels are read from
+# Documentation/readme_1.svg, readme_2.svg, ... (readme_gallery.tex). The formulas of the panels are read from
 # ../Showcase/figures/formula_*.tex, and a sum of one order shown on its own, \fig{NAME_m_alone}, is written by
 # Showcase/assemble.py. Needs pdflatex, perl and pdftocairo (poppler). Run from any folder.
 set -e
@@ -38,10 +36,3 @@ for n in 1 2; do
 done
 python3 readme_pictures.py --theme ../Documentation/readme_[0-9]*.svg
 echo "Documentation/readme_1.svg ... readme_$pages.svg written"
-typeset_gallery social_panel "\def\socialpreviewpanel{}"
-pdflatex -interaction=nonstopmode -halt-on-error -output-directory "$build" -jobname social_preview \
-  "\def\panelpdf{$build/social_panel.pdf}\input{social_preview.tex}" > /dev/null ||
-  { tail -20 "$build/social_preview.log"; exit 1; }
-pdftocairo -png -r 144 -singlefile "$build/social_preview.pdf" "$build/social_preview"
-mv "$build/social_preview.png" ../Logo/social_preview.png
-echo "Logo/social_preview.png written"

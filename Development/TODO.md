@@ -200,7 +200,6 @@ free energy.
 
 ## Distribution
 
-- Upload `Logo/social_preview.png` in the GitHub settings (Social preview); it can only be done by hand.
 - A DOI for the releases (Zenodo), when wanted: switch the repository on at zenodo.org before a release, then add the
   DOI to `CITATION.cff` and a badge to the README.
 - For every release: the steps in the section Versions of `CLAUDE.md`.

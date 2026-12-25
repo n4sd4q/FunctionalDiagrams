@@ -4,8 +4,7 @@
 % them; the formulas are those the showcase computes (\formula). One panel, one theme: the outputs of the examples, then exact
 % equations, screening, superconductivity, disorder, and the electrons with phonons of the examples. The outputs of the examples are drawn as DiagramPlot draws
 % them, whole, one band per order (as the showcase prints a sum order by order). Every panel has the same width, so that
-% the README shows them all at the same scale; the titles are captions in README.md. Compiled with \socialpreviewpanel
-% defined, the document is instead the one panel of the social preview (social_preview.tex).
+% the README shows them all at the same scale; the titles are captions in README.md.
 \documentclass[multi=panel,border={1pt 6pt}]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage[sc]{mathpazo}
@@ -60,17 +59,6 @@
   \begin{minipage}[t]{\dimexpr\orderwidth-\firstwidth\relax}\settowidth{\lhswidth}{$\displaystyle #2={}$}%
   \setlength{\bandwidth}{\dimexpr\orderwidth-\firstwidth-\lhswidth\relax}#3\end{minipage}\fi}
 \begin{document}
-\ifdefined\socialpreviewpanel
-% the panel of the social preview: Phi[G] and its derivatives up to second order, the rest as + ... (a picture, not the
-% output of a command)
-\begin{panel}
-\begin{rows}
-$\Phi[G]={}$ & \fig{luttinger_ward_1}\diagramgap\fig{luttinger_ward_2}\rest\rowgap
-$\Sigma=\dfrac{\delta\Phi}{\delta G}={}$ & \fig{self_energy_1}\diagramgap\fig{self_energy_2}\rest\rowgap
-$\Gamma^0=\dfrac{\delta\Sigma}{\delta G}={}$ & \fig{irreducible_vertex_1}\diagramgap\fig{irreducible_vertex_2}\rest
-\end{rows}
-\end{panel}
-\else
 % 1: the higher orders of README.md: Phi, Sigma and Gamma0 at third order, the diagrams smaller than in the other panels
 % (make_readme_figure.sh), without the letters at the ends
 \begin{panel}
@@ -148,5 +136,4 @@ $\Sigma=\dfrac{\delta\Phi}{\delta\overline G}={}$ & \fig{disorder_sigma_g_1}\dia
 \orderrow{g^4}{\fig{sigma_gd_4}}}}
 \end{orderpanel}
 \end{panel}
-\fi
 \end{document}

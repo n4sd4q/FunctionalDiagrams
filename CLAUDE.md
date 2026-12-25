@@ -53,7 +53,8 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
   skipped, and part of an output shown (some orders) is listed, the text saying so.
 - `Logo/` — the logo (SVG and PDF: the badge, which reads on light and dark pages; a white version, set on the accent in the title
   pages of the manual and the showcase; `_small.svg` for 16–32 px), drawn by `Development/make_logo.py`; the social preview
-  `social_preview.png` is built by `Development/make_readme_figure.sh`.
+  `social_preview.png`, which GitHub shows with a link (uploaded by hand in the settings), is made by the repository of the common site:
+  `python3 design/layouts/social.py design/layouts/content/functionaldiagrams OUT.png`.
 - `Media/` — the demo video `demo.mp4` (1920×1080, 60 fps, H.264, under a minute), its looping preview `demo_preview.webp`
   (960×540) and its poster `demo_poster.png`, made by
   `python3 Development/make_demo_video.py`: the session of the README, whose code, outputs and pictures it reads, as a
@@ -114,8 +115,7 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
    the site and the documentation of the public names are up to date: after a change to the README, the tests, the PDFs
    or the version, `python3 Development/make_site.py` writes `index.html` again (look at it in a browser, light and
    dark, wide and at 375 px, when the common look changes); `Development/make_readme_figure.sh` redraws the pictures of
-   the README (`Development/readme_gallery.tex`) and the social preview from the figures of the showcase (the social
-   preview keeps a panel of its own, `\socialpreviewpanel`: the PNG is uploaded by hand, so it must not change unasked);
+   the README (`Development/readme_gallery.tex`) from the figures of the showcase;
    `wolfram -script Development/check_readme.wl` runs the code of the README (the opening and the examples, one session) and
    checks that it gives what is shown after it, diagrams, formula and number (run it when the example, its panels or the
    figures change). The README uses plain `<img>` elements, one file for each picture, whose ink follows the light and the

@@ -47,10 +47,10 @@ statements[code_String] := Module[{buffer = "", out = {}},
    out];
 
 (* ---------------------------------------------------------------- the panels *)
-(* the panels of the README (readme_gallery.tex without the panel of the social preview), each a list of sums, each sum a
+(* the panels of the README (readme_gallery.tex), each a list of sums, each sum a
    list of bands {order, figure}: the order as {coupling, power}, "V^2" -> {"V", 2}, "\\lambda" -> {"lambda", 1} *)
 gallery = ReadString[FileNameJoin[{$root, "Development", "readme_gallery.tex"}]];
-readmePart = First[StringCases[gallery, "\\ifdefined\\socialpreviewpanel" ~~ Shortest[___] ~~ "\n\\else\n" ~~ rest___ :> rest, 1]];
+readmePart = First[StringCases[gallery, "\\begin{document}" ~~ rest___ :> rest, 1]];
 orderOf[label_String] := Module[{base, power},
    {base, power} = First[StringCases[StringTrim[label],
       {b : Except["^"] .. ~~ "^{" ~~ p : DigitCharacter .. ~~ "}" :> {b, p}, b : Except["^"] .. ~~ "^" ~~ p : DigitCharacter :> {b, p},
