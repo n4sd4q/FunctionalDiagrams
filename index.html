@@ -162,11 +162,11 @@ figcaption { padding-top: 14px; font-size: var(--small); line-height: 1.4; }
 
 /* ---------- the foot: the author, then a block for each relative, in its own colour ---------- */
 .family p { padding: 0 var(--edge) 40px; }
-.family a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; padding: 24px var(--edge) 26px; text-decoration: none; }
+.family .wrap > a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; padding: 24px var(--edge) 26px; text-decoration: none; }
 .family svg { width: 56px; height: 56px; }
 .family b { display: block; font: 800 28px/1 Titling, Georgia, serif; }
-.family a:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
-.family a:focus-visible { outline-offset: -9px; }
+.family .wrap > a:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+.family .wrap > a:focus-visible { outline-offset: -9px; }
 .who span { display: block; margin-top: 7px; font-size: var(--small); line-height: 1.35; }
 
 @media (min-width: 600px) { .more { display: block; } }
@@ -295,7 +295,7 @@ figcaption { padding-top: 14px; font-size: var(--small); line-height: 1.4; }
 
   .family .wrap { display: flex; flex-wrap: wrap; }
   .family p { flex: 1 0 100%; padding-bottom: 0.52rem; }
-  .family a { flex: 1 1 0; gap: 0.22rem; padding-block: 0.34rem 0.38rem; }
+  .family .wrap > a { flex: 1 1 0; gap: 0.22rem; padding-block: 0.34rem 0.38rem; }
   .family svg { width: 0.76rem; height: 0.76rem; }
   .family b { font-size: max(24px, 0.34rem); }
 }
