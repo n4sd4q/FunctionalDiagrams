@@ -515,6 +515,7 @@ html { overflow-anchor: none; }                          /* when a shorter examp
 Phi = LuttingerWardFunctional[Z0, interaction, {n}, G0 <span class="arrow">-&gt;</span> G]
 Sigma = FunctionalDerivative[Phi, G[y, x]]
 Gamma0 = FunctionalDerivative[Sigma, G[x4, x3]]</code></pre><details class="whole"><summary>Complete input</summary><div class="copyable"><pre><code>Needs["FunctionalDiagrams`"]
+(* every complete input of this page is for a new session: the others give other meanings to the same names, as n *)
 (* fermions with a two-body interaction V between their densities *)
 DeclareGrassmannSource[eta, etabar]; DeclareField[psi, etabar]; DeclareField[psibar, eta, -1];
 DeclareSymmetric[V]; DeclareInteractionLine[V]; DeclareDirectedPropagator[G0, G];

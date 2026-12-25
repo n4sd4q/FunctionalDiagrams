@@ -295,7 +295,7 @@
 <g><title>TwoParticleReducibleQ: TwoParticleReducibleQ[term, {{x1, x2}, {x3, x4}}, {G, ...}] is True if cutting two or fewer lines G separates the external labels x1, x2 from x3, x4.</title>
 <rect class="box" x="266.5" y="976.1" width="152.3" height="19" rx="5" fill="#f1e4ef" stroke="#d2a8ca" stroke-width="1"/>
 <text x="272.5" y="990.1" font-size="12.5" fill="#1f2328">TwoParticleReducibleQ</text></g>
-<g><title>ReducibleDiagrams: ReducibleDiagrams[expr, {{x1, ...}, {y1, ...}}, n, {G, ...}] keeps the terms in which cutting n or fewer lines G separates the external labels x1, ... from y1, ... For instance ReducibleDiagrams[chi, {{a}, {b}}, 1, {V}] keeps the diagrams of a response function that fall apart when a single interaction line is cut (the RPA-reducible ones).</title>
+<g><title>ReducibleDiagrams: ReducibleDiagrams[expr, {{x1, ...}, {y1, ...}}, n, {G, ...}] keeps the terms in which cutting n or fewer lines G separates the external labels x1, ... from y1, ... For instance ReducibleDiagrams[chi, {{a}, {b}}, 1, {V}] keeps the diagrams of a response function in which the cut of a single interaction line separates a from b (the RPA-reducible ones).</title>
 <rect class="box" x="266.5" y="998.1" width="133.1" height="19" rx="5" fill="#f1e4ef" stroke="#d2a8ca" stroke-width="1"/>
 <text x="272.5" y="1012.1" font-size="12.5" fill="#1f2328">ReducibleDiagrams</text></g>
 <g><title>IrreducibleDiagrams: IrreducibleDiagrams[expr, {{x1, ...}, {y1, ...}}, n, {G, ...}] keeps the terms in which no cut of n or fewer lines G separates the external labels x1, ... from y1, ..., e.g. the proper polarisation IrreducibleDiagrams[chi, {{a}, {b}}, 1, {V}].</title>

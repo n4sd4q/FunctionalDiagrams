@@ -130,8 +130,8 @@ vertex /. MomentumSum[f_, loops_] :> MomentumSum[Factor[f], loops]
                                           (nu + I xi[p] - I xi[p - q]) (nu - I xi[k] + I xi[k + q])
 ```
 
-Two pairs of a particle and a hole, one for each vertex of the density, exchange the interaction. All the 39 diagrams of the second order come out in the same way; in four of them, the bubble with the
-self-energy of second order on one of its lines, the occupation factors have the Bose function of a particle–hole pair. What the bubble $P_0$ leaves out is often written as a local-field factor $G(q,\nu)$, defined by $1/P=1/P_0+v_qG$.
+The particle and the hole created at one vertex of the density interact once before they meet again at the other. All the 39 diagrams of the second order come out in the same way; in four of them, the
+bubble with a skeleton self-energy of second order, direct or exchange, on one of its lines, the occupation factors have the Bose function of a particle–hole pair. What the bubble $P_0$ leaves out is often written as a local-field factor $G(q,\nu)$, defined by $1/P=1/P_0+v_qG$.
 
 ### The Stoner criterion
 

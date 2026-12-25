@@ -82,4 +82,4 @@ order. `"MaximumOrder" -> {V, 2}` keeps the products of two series from growing 
   ([Conventions](Conventions.md#self-energy-and-vertices)); `"Channel"` chooses the channel of `"BetheSalpeter"`.
 - `"Statistics" -> "Boson"` gives the equations of a real boson (φ⁴ theory).
 - The showcase checks the Dyson, Bethe–Salpeter, parquet, Schwinger–Dyson and vertex equations for the electron gas and
-  φ⁴ theory, and Hedin's equations for the electron gas, to third order, and draws them.
+  φ⁴ theory to third order, and Hedin's equations for the electron gas (that of *P* to second), and draws them.
