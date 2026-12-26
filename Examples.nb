@@ -531,6 +531,12 @@ Cell["selfEnergy2 = OrderPart[selfEnergy, InteractionPotential, 2];
 CheckCuttingRules[selfEnergy2, {y -> {k, I w}, x -> {-k, -I w}}, gasRules, w -> omega,
     \"SpinDegeneracy\" -> 2]
 (* 0 *)", "Input"],
+Cell[TextData[{"On a small cluster or on a grid of times each line is a matrix, and a diagram is a contraction of matrices, an Einstein sum over its internal points. ", StyleBox["DiagramEinsum", FontFamily -> "Source Code Pro", FontWeight -> "Bold", FontColor -> RGBColor[0.15, 0.2, 0.45]], " writes each term in this form; for the second-order exchange diagram of section 5:"}], "Text"],
+Cell["First[DiagramEinsum[OrderPart[skeletonSelfEnergy, InteractionPotential, 2], {x, y}]]
+(* <|Weight -> 1, Rule -> {{x, z2}, {z1, y}, {z2, z1}, {x, z1}, {y, z2}} -> {x, y},
+     Lines -> {BareGreenFunction, BareGreenFunction, BareGreenFunction,
+       InteractionPotential, InteractionPotential}, Internal -> {z1, z2}|> *)", "Input"],
+Cell["Rule has the labels of each line, in the order of Lines. To evaluate the diagram, put a matrix in the place of each line, contract them by the rule (with Einsum of the package Summa, for instance), and multiply by the weight and by the step of the grid for each internal label.", "Text"],
 Cell["Electrons and phonons", "Subsection"],
 Cell[TextData[{"Electrons coupled to a phonon field, g ", "\:222b", " ", "\:03c6(z)", " ", Cell[BoxData[OverscriptBox["\:03c8", "_"]]], "(z) ", "\:03c8(z):", " the free generating functional is the product of the fermionic and the bosonic one, and phonon lines are dashed. The self-energy is a derivative, as in section 7: the 2PI functional ", "\:03a6[G,", " D] of the full electron and phonon propagators is ", StyleBox["LuttingerWardFunctional", FontFamily -> "Source Code Pro", FontWeight -> "Bold", FontColor -> RGBColor[0.15, 0.2, 0.45]], " with two replacement rules (as ", "\:03a6[G,", " W] in section 10), and its first diagram gives Migdal's self-energy ", "\:03a3", " = ", "\:03b4\:03a6/\:03b4G", " = ", "g\:00b2", " G D (the phonon line is ", "\[LeftAngleBracket]\:03c6\:03c6\[RightAngleBracket],", " minus the D of the textbooks):"}], "Text"],
 Cell["DeclareSource[Jphonon]; DeclareField[phonon, Jphonon];

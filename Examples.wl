@@ -845,6 +845,17 @@ CheckCuttingRules[selfEnergy2, {y -> {k, I w}, x -> {-k, -I w}}, gasRules, w -> 
     "SpinDegeneracy" -> 2]
 (* 0 *)
 
+(* ::Text:: *)
+(*On a small cluster or on a grid of times each line is a matrix, and a diagram is a contraction of matrices, an Einstein sum over its internal points. DiagramEinsum writes each term in this form; for the second-order exchange diagram of section 5:*)
+
+First[DiagramEinsum[OrderPart[skeletonSelfEnergy, InteractionPotential, 2], {x, y}]]
+(* <|Weight -> 1, Rule -> {{x, z2}, {z1, y}, {z2, z1}, {x, z1}, {y, z2}} -> {x, y},
+     Lines -> {BareGreenFunction, BareGreenFunction, BareGreenFunction,
+       InteractionPotential, InteractionPotential}, Internal -> {z1, z2}|> *)
+
+(* ::Text:: *)
+(*Rule has the labels of each line, in the order of Lines. To evaluate the diagram, put a matrix in the place of each line, contract them by the rule (with Einsum of the package Summa, for instance), and multiply by the weight and by the step of the grid for each internal label.*)
+
 (* ::Subsection:: *)
 (*Electrons and phonons*)
 
