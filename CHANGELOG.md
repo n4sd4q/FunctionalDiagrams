@@ -11,6 +11,8 @@ Changes to the documents alone need no release; they are listed under the next v
 
 ## Unreleased
 
+- `DiagramEinsum[diagrams, {x, y, ...}]` writes each term of a sum of diagrams as an Einstein sum, for its evaluation on a grid: the weight, the labels of the lines, in the form
+  `{{x, z}, {z, y}} -> {x, y}` of `Einsum` of the package [Summa](https://n4sd4q.github.io/Summa/), the heads of the lines and the integrated labels. The guide *From diagrams to numbers* uses it.
 - The usage messages, the manual and the showcase use the British spelling in -ise, as the website does.
 - The usage message and the manual say that `LuttingerWardFunctional` takes the order as `n`, `{k}` or `{kmin, kmax}`, as `PerturbativeCorrelationFunction`: with `{k}` Φ, Σ and Γ⁰ have the diagrams of order k alone.
 - Guides: higher orders of Φ, Σ and Γ⁰ (*Orders and simplification*), the polarisation beyond the bubble (*Evaluating diagrams*).

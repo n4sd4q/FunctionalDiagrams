@@ -85,7 +85,7 @@
     CheckParquetEquations,DysonSeries,ConnectedFunctionFromVertices,FullPropagator,VertexFunction,MeanField,
     ExternalSource,DrawDiagram,DiagramPlot,DiagramToTikZ,ExpressionToLaTeX,PerturbativeDensityVertex,LabelFunction,
     ExactEquation,CheckEquation,FermiFunction,BoseFunction,DeclareMatsubaraFrequency,MatsubaraSum,LoopMomentum,
-    LoopFrequency,MomentumSum,DiagramIntegrand,EvaluateMatsubara,AnalyticContinuation,RetardedImaginaryPart,EnergyDelta,
+    LoopFrequency,MomentumSum,DiagramEinsum,DiagramIntegrand,EvaluateMatsubara,AnalyticContinuation,RetardedImaginaryPart,EnergyDelta,
     CuttingRuleImaginaryPart,CheckCuttingRules,ZeroTemperatureLimit,HubbardStratonovich,IntegrateOutField,
     DiagramLoopIntegral,LoopIntegral,ScalarPropagator,MomentumSquared,RenormalizationScale,IntegrateLoops,TadpoleIntegral,
     GFunction,BubbleIntegral,EpsilonExpand,PolePart,FeynmanParameterIntegral,FeynmanParameter,InfraredRearrangedIntegral,
@@ -2528,6 +2528,31 @@ differences (\pkg{\$Failed} for a term to which the cutting rules do not apply),
 \excode{check_cutting_rules}
 \extext{check_cutting_rules}
 
+\section{Evaluation: Einstein sums on a grid}\label{sec:einsum}
+
+On a finite set of points, such as the sites of a cluster with a grid in imaginary time, a line $G_0(x,y)$ is a matrix, and a
+diagram is a sum, over its internal points, of a product of such arrays: an Einstein sum.
+
+\begin{function}{DiagramEinsum}
+\syntax{DiagramEinsum[diagrams, \{x, y, \dots\}]}
+\end{function}
+Writes each term of a sum of diagrams with the external labels \pkg{x}, \pkg{y}, \dots{} (\pkg{\{\}} for a vacuum diagram) as an
+Einstein sum: a list of associations, one per term, with four keys. \opt{Lines} are the heads of the factors that depend on labels:
+propagators, interaction lines, vertices, couplings that depend on a point, delta functions, blobs; a power is a repeated factor.
+\opt{Rule} is \pkg{\{\{x, z\}, \{z, y\}, \dots\} -> \{x, y, \dots\}}: the labels of each line, in the order of its arguments, and the
+external labels. \opt{Internal} are the integrated labels, and \opt{Weight} is the coefficient of the term in the expression, with its
+couplings (not the weight written beside a picture, section~\ref{sec:weights}). The Hartree and Fock terms of the
+self-energy:
+\excode{diagram_einsum}
+\extext{diagram_einsum}
+The rule is an argument of \pkg{Einsum} of the package Summa (\url{https://n4sd4q.github.io/Summa/}), followed by the arrays of the
+lines in their order. With a matrix \pkg{g} for $G$, \pkg{g[[i, j]]} being $G(x_i,x_j)$, and a grid of step $h$, the value of a term is
+the contraction multiplied by its weight and by $h^n$, where $n$ is the number of internal labels; $\delta(x-y)$ is the identity matrix
+divided by $h$. The value of a propagator at equal times, on the diagonal of
+\pkg{g}, has to be chosen as for the convergence factors of section~\ref{sec:matsubara-conventions}. A term that is not an
+Einstein sum gives a message and \pkg{\$Failed} (section~\ref{sec:troubleshooting}). A list of expressions gives the list of
+their results.
+
 % ------------------------------------------------------------------ 17
 \section{Evaluation: dimensional regularisation}\label{sec:dimreg}
 
@@ -3521,6 +3546,10 @@ zero-dimensional theory.
   frequency without statistics; \pkg{::external}, an external point that is not \pkg{label -> \{momentum, I w\}};
   \pkg{::loopnames}, \pkg{::loops}, a value of \opt{LoopMomenta} that is not a list, or that gives fewer names than
   loops; \pkg{::convergence}, a value of \opt{ConvergenceFactor} other than 1, $-1$ and 0.
+\item Invalid input of \fnref{DiagramEinsum}, with the result \pkg{\$Failed}: \pkg{DiagramEinsum::externals}, external labels
+  that are not a list of different labels; \pkg{::label}, a label that is neither external nor integrated; \pkg{::absent},
+  \pkg{::free}, an external or an integrated label that is in no line of a term; \pkg{::grassmann}, a term with Grassmann sources
+  or fields; \pkg{::factor}, a factor that is neither a line nor a constant, such as $1/G(x,y)$.
 \item \pkg{EvaluateMatsubara::conv}: a frequency sum that depends on the convergence factor, with no line at equal times
   to give one; the symmetric sum is taken. \pkg{EvaluateMatsubara::diverge}: a frequency sum that diverges (a boson line
   that does not vanish at large frequency); the result is \pkg{\$Failed}.

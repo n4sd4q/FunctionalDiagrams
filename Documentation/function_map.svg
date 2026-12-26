@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1561" viewBox="0 0 800 1561" font-family="-apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Noto Sans&#x27;, Helvetica, Arial, sans-serif" role="img" aria-labelledby="map-title map-desc">
-<title id="map-title">FunctionalDiagrams: map of the public functions</title><desc id="map-desc">The 133 public names of the package in 14 groups, and the 553 dependencies between them, by their role in a calculation: 1 declare the symbols, 2 write a functional, 3 differentiate it (FunctionalDerivative, the hub, with the names built on it), then 4 classify and check, 5 draw and 6 evaluate the diagrams. A name indented under another is built on it; &quot;uses&quot; lists the other names it uses (version 2.7.1).</desc>
-<rect x="0.5" y="0.5" width="799" height="1560" rx="14" fill="#ffffff" stroke="#d1d9e0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1597" viewBox="0 0 800 1597" font-family="-apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, &#x27;Noto Sans&#x27;, Helvetica, Arial, sans-serif" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">FunctionalDiagrams: map of the public functions</title><desc id="map-desc">The 134 public names of the package in 15 groups, and the 557 dependencies between them, by their role in a calculation: 1 declare the symbols, 2 write a functional, 3 differentiate it (FunctionalDerivative, the hub, with the names built on it), then 4 classify and check, 5 draw and 6 evaluate the diagrams. A name indented under another is built on it; &quot;uses&quot; lists the other names it uses (version 2.7.1).</desc>
+<rect x="0.5" y="0.5" width="799" height="1596" rx="14" fill="#ffffff" stroke="#d1d9e0"/>
 <text x="18" y="39" font-size="23" font-weight="700" fill="#1f2328">FunctionalDiagrams<tspan dx="7" font-weight="400" fill="#59636e">·</tspan><tspan dx="7" font-weight="400" fill="#59636e">map of the public functions</tspan></text>
-<text x="782" y="38" font-size="11.5" text-anchor="end" fill="#5f6872">133 public names · 553 dependencies</text>
+<text x="782" y="38" font-size="11.5" text-anchor="end" fill="#5f6872">134 public names · 557 dependencies</text>
 <text x="18" y="62" font-size="13.2"><tspan font-weight="600" fill="#1f2328">You write a functional (Z, W = log Z, an effective action, Φ): its functional derivatives are the diagrams.</tspan></text>
-<text x="18" y="79.5" font-size="13.2"><tspan fill="#59636e">The others declare the symbols and classify, draw and evaluate the diagrams: all 133 public names, by their role.</tspan></text>
+<text x="18" y="79.5" font-size="13.2"><tspan fill="#59636e">The others declare the symbols and classify, draw and evaluate the diagrams: all 134 public names, by their role.</tspan></text>
 <rect x="18" y="94" width="328" height="307" rx="10" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
 <circle cx="43" cy="115" r="13.5" fill="#1d5b92"/>
 <text x="43" y="120.5" font-size="15.5" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
@@ -73,19 +73,19 @@
 <rect x="370" y="149" width="381.2" height="22" rx="5" fill="#ffffff" stroke="#d1d9e0"/>
 <text x="377" y="163" font-family="ui-monospace, SFMono-Regular, &#x27;SF Mono&#x27;, Menlo, Consolas, &#x27;Liberation Mono&#x27;, monospace" font-size="10" xml:space="preserve"  style="white-space:pre"><tspan fill="#1f2328">Z0 = Exp[-</tspan><tspan font-weight="700" fill="#1d5b92">IntegralOver</tspan><tspan fill="#1f2328">[G0[x, y] etabar[x] </tspan><tspan font-weight="700" fill="#1d5b92">**</tspan><tspan fill="#1f2328"> eta[y], {x, y}]]</tspan></text>
 <text x="370" y="184" font-size="10.8" fill="#5f6872">then W = log Z, Γ (1PI, 2PI), Φ: see stage 3</text>
-<text x="370" y="203" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#1d5b92">NOTATION<tspan dx="6" font-weight="400" letter-spacing="0" fill="#59636e">· read by 54 of the 96 functions</tspan></text>
+<text x="370" y="203" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#1d5b92">NOTATION<tspan dx="6" font-weight="400" letter-spacing="0" fill="#59636e">· read by 55 of the 97 functions</tspan></text>
 <g><title>IntegralOver: IntegralOver[f, {x, y, ...}] is the integral (or sum) of f over the integration variables x, y, ... (space, time, spin and any other label they stand for). Integration variables must be symbols; IntegralOver[f, x] is IntegralOver[f, {x}].</title>
 <rect class="box" x="370" y="212" width="94.9" height="16" rx="5" fill="#ffffff" stroke="#3f74a2" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="375" y="224" font-size="11" fill="#424a53">IntegralOver<tspan dx="3.2" font-size="10" fill="#5f6872">49</tspan></text></g>
+<text x="375" y="224" font-size="11" fill="#424a53">IntegralOver<tspan dx="3.2" font-size="10" fill="#5f6872">50</tspan></text></g>
 <g><title>DeltaFunction: DeltaFunction[x, y] is the delta function δ(x - y) of two labels. It is symmetric and is integrated automatically against IntegralOver variables.</title>
-<rect class="box" x="469.9" y="212" width="101.1" height="16" rx="5" fill="#ffffff" stroke="#3f74a2" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="474.9" y="224" font-size="11" fill="#424a53">DeltaFunction<tspan dx="3.2" font-size="10" fill="#5f6872">50</tspan></text></g>
+<rect class="box" x="469.9" y="212" width="100.8" height="16" rx="5" fill="#ffffff" stroke="#3f74a2" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="474.9" y="224" font-size="11" fill="#424a53">DeltaFunction<tspan dx="3.2" font-size="10" fill="#5f6872">51</tspan></text></g>
 <g><title>GrassmannProduct: GrassmannProduct[a, b, ...] is the ordered product of Grassmann-odd factors. Products entered with ** (NonCommutativeMultiply) are converted to it.</title>
-<rect class="box" x="576" y="212" width="130" height="16" rx="5" fill="#ffffff" stroke="#3f74a2" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="581" y="224" font-size="11" fill="#424a53">GrassmannProduct<tspan dx="3.2" font-size="10" fill="#5f6872">49</tspan></text></g>
+<rect class="box" x="575.7" y="212" width="130" height="16" rx="5" fill="#ffffff" stroke="#3f74a2" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="580.7" y="224" font-size="11" fill="#424a53">GrassmannProduct<tspan dx="3.2" font-size="10" fill="#5f6872">50</tspan></text></g>
 <g><title>DummyVariable: DummyVariable[depth, k] is the k-th canonical integration variable at nesting depth depth; it is displayed as z_k (w_k, u_k, ... inside nested integrals).</title>
 <rect class="box" x="370" y="234" width="113.2" height="16" rx="5" fill="#ffffff" stroke="#3f74a2" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="375" y="246" font-size="11" fill="#424a53">DummyVariable<tspan dx="3.2" font-size="10" fill="#5f6872">48</tspan></text></g>
+<text x="375" y="246" font-size="11" fill="#424a53">DummyVariable<tspan dx="3.2" font-size="10" fill="#5f6872">49</tspan></text></g>
 <text x="370" y="267" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#676d76">TRACES, LEGENDRE TRANSFORMS<tspan dx="6" font-weight="400" letter-spacing="0" fill="#59636e"></tspan></text>
 <g><title>TraceLog: TraceLog[A] is Tr ln A, for an operator A: kernels (symbols h standing for h[x, y], or LabelFunction objects), numbers (times the identity), sums, coefficients times operators, products A . B (Dot), integer powers and inverses A^-1 (Inverse[A] is read as A^-1). Write A^(-1) . B: Mathematica reads A^-1 . B as A^(-(1 . B)), which is taken as A^(-1) . B with the message opdotpower. A source enters an operator through a kernel: a LabelFunction (the one-loop action 1/2 TraceLog[D0^-1 + LabelFunction[lambda/2 phibar[u]^2 DeltaFunction[u, v], {u, v}]] is differentiated with respect to phibar) or a head with a declared derivative; a source outside any kernel gives the message opsource. A single symbol is a kernel; in a product with Times the factor that contains a declared kernel (DeclareDirectedPropagator, DeclareSymmetric, a source, the variable of the derivative) is the operator and the others are coefficients (lambda S with S declared); when this cannot be told (lambda S with neither declared) a message is given and the result is $Failed. The kernel of A . B is Integral A(x, u) B(u, y) and Tr(A . B) = Integral A(x, y) B(y, x). FunctionalDerivative differentiates it (δ Tr ln A = Tr(A^-1 δA)); ExpandTrace expands it around a bare propagator; ZeroDimensionalValue evaluates it in zero dimensions.</title>
 <rect class="box" x="370" y="276" width="58.2" height="16" rx="5" fill="#ffffff" stroke="#9097a1" stroke-width="1" stroke-dasharray="3 2"/>
@@ -352,7 +352,7 @@
 <text x="521" y="1092" font-size="10.5" fill="#5f6872">“uses” leaves out the names of 1 and 2 and the</text>
 <text x="521" y="1106" font-size="10.5" fill="#5f6872">inert heads, read by many functions; the</text>
 <text x="521" y="1120" font-size="10.5" fill="#5f6872">interactive map has every dependency.</text>
-<rect x="18" y="1142" width="764" height="401" rx="10" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
+<rect x="18" y="1142" width="764" height="437" rx="10" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1"/>
 <circle cx="43" cy="1163" r="13.5" fill="#1d5b92"/>
 <text x="43" y="1168.5" font-size="15.5" font-weight="700" text-anchor="middle" fill="#ffffff">6</text>
 <text x="64" y="1170" font-size="20" font-weight="700" fill="#1f2328">Evaluate</text>
@@ -368,186 +368,190 @@
 <rect class="box" x="30" y="1251.5" width="105.5" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
 <text x="36" y="1265.5" font-size="12.5" fill="#1f2328">MatsubaraSum</text></g>
 <g><title>DiagramIntegrand: DiagramIntegrand[diagrams, {x1 -&gt; {k1, I w1}, ...}, rules, options] routes momenta and Matsubara frequencies through each term of diagrams as EvaluateMatsubara does and gives, for each term, {&quot;Weight&quot; -&gt; ..., &quot;Integrand&quot; -&gt; ..., &quot;LoopMomenta&quot; -&gt; ..., &quot;LoopFrequencies&quot; -&gt; ..., &quot;EqualTimeFrequency&quot; -&gt; ...}: the integrand before the frequency sums, a function of I LoopFrequency[i, statistics]; &quot;EqualTimeFrequency&quot; is the sum of the frequencies of the fermion lines at equal times, the exponent Ω of their convergence factor e^(I Ω 0+) for the default &quot;ConvergenceFactor&quot; -&gt; 1 of EvaluateMatsubara (e^(-I Ω 0+) for -1, none for 0) (0 when there is none). Options as in EvaluateMatsubara: &quot;SpinDegeneracy&quot; (in the weight) and &quot;LoopMomenta&quot;.</title>
-<rect class="box" x="30" y="1273.5" width="125.7" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
-<text x="36" y="1287.5" font-size="12.5" fill="#1f2328">DiagramIntegrand</text></g>
+<rect class="box" x="140.5" y="1251.5" width="125.7" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
+<text x="146.5" y="1265.5" font-size="12.5" fill="#1f2328">DiagramIntegrand</text></g>
 <g><title>EvaluateMatsubara: EvaluateMatsubara[diagrams, {x1 -&gt; {k1, I w1}, x2 -&gt; {k2, I w2}, ...}, rules] evaluates diagrams of the package (functions of labels: position, imaginary time, spin) in momentum and Matsubara frequency, for a translation-invariant system: ki and I wi enter the diagram at the external label xi (they add up to zero; the statistics of wi is declared by DeclareMatsubaraFrequency). The rules give the lines: head -&gt; {&quot;Fermion&quot;, xi} (G0(p, I ω) = 1/(I ω - xi[p]) for a line head[x, y] from y to x), head -&gt; {&quot;Instantaneous&quot;, v} (an even interaction v[q], instantaneous), head -&gt; {&quot;Boson&quot;, Function[{q, z}, d]} (a real boson: a propagator even in z = I ν, a rational function such as 2 Ω[q]/(Ω[q]^2 - z^2) for the &lt;ϕ ϕ&gt; of the package), head -&gt; {&quot;ComplexBoson&quot;, e} (a directed boson: 1/(e[q] - I ν) for &lt;ϕ ϕ*&gt;, a magnon or an atom of a Bose gas; or Function[{q, z}, d] for any other directed propagator, such as that of a pair) or head -&gt; {&quot;Static&quot;, w} (the correlator w[q] of a static disorder: a momentum and no frequency along the line). Each loop gives T Sum_n ∫ d^dp/(2π)^d: the frequency sums are done by MatsubaraSum, with the convergence factor e^(I ω 0+) of the lines at equal times (option &quot;ConvergenceFactor&quot;), and the momentum integrals are left as MomentumSum. A function of one external frequency is written in partial fractions of it (the denominators of the textbooks), separately in the parts of a term between the lines that carry that frequency alone (the external legs of a function that is not amputated, the lines between its irreducible parts), which stay as factors. Options: &quot;SpinDegeneracy&quot; -&gt; 1 (a factor (2s + 1) for each closed fermion loop), &quot;LoopMomenta&quot; -&gt; Automatic (LoopMomentum[i]) or a list of names, &quot;ConvergenceFactor&quot; -&gt; 1 (the ordering of a fermion line at equal times, G[x, y] with x and y at the same time: 1 for e^(I ω 0+), G(τ = 0-) = &lt;ψ^† ψ&gt;, n_F(xi) for a line closed on itself; -1 for e^(-I ω 0+), G(0+) = -&lt;ψ ψ^†&gt;, n_F(xi) - 1; 0 for no factor, the symmetric sum, the mean (1/2) &lt;[ψ^†, ψ]&gt;, n_F(xi) - 1/2, natural on a lattice with a particle-hole symmetric interaction, where the difference is a shift of the chemical potential, but divergent in the continuum). Invalid arguments, or a term that cannot be evaluated, give a message and $Failed. Traces of operators are evaluated too (with no external point): TraceLog[A] and OperatorTrace[A], with A built from kernels that have line rules (&quot;Fermion&quot;: 1/(z - xi[k]); &quot;Instantaneous&quot;: v[k], e.g. a static self-energy; &quot;Boson&quot;: f[k, z]), give (2s + 1) MomentumSum[T Sum_n e^(I η ω_n 0+) ln A(k, I ω_n)] and the same with A (its constant part dropped: Tr 1 = 0), per unit of β times the volume, as the vacuum diagrams: with EffectiveAction2PI this is the grand potential Ω/V, e.g. -Tr ln(-G0^-1) = 2 Temperature MomentumSum[Log[1 - FermiFunction[xi[p]]], {p}] for spin 1/2. Option &quot;Limit&quot; -&gt; &quot;Static&quot; sets all external momenta and frequencies to zero (the limit q -&gt; 0 at zero frequency, the thermodynamic response: at q = 0 the double poles give derivatives of n_F), &quot;Dynamic&quot; sets the external momenta to zero and takes the external frequency to zero at the end (zero for the density of a conserving approximation; a message if it diverges).</title>
-<rect class="box" x="30" y="1295.5" width="132" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
-<text x="36" y="1309.5" font-size="12.5" fill="#1f2328">EvaluateMatsubara</text></g>
+<rect class="box" x="30" y="1273.5" width="132" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
+<text x="36" y="1287.5" font-size="12.5" fill="#1f2328">EvaluateMatsubara</text></g>
 <g><title>AnalyticContinuation: AnalyticContinuation[expr, w -&gt; omega] continues I w -&gt; omega + I 0+ after the Matsubara sums (the retarded function): the result is a function of omega, understood as omega + I 0+. The statistical factors must be free of w (declare its statistics with DeclareMatsubaraFrequency before the sums).</title>
-<rect class="box" x="30" y="1317.5" width="141.7" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
-<text x="36" y="1331.5" font-size="12.5" fill="#1f2328">AnalyticContinuation</text></g>
+<rect class="box" x="30" y="1295.5" width="141.7" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
+<text x="36" y="1309.5" font-size="12.5" fill="#1f2328">AnalyticContinuation</text></g>
 <g><title>CheckCuttingRules: CheckCuttingRules[diagrams, externals, rules, w -&gt; omega] compares, term by term and for each EnergyDelta, the imaginary part of the retarded function from the Matsubara sums (EvaluateMatsubara, AnalyticContinuation, RetardedImaginaryPart) with the cutting rules (CuttingRuleImaginaryPart); statistical factors are compared through e^(e/T). It gives 0 if they agree, or the list of the differences ($Failed for a term to which the cutting rules do not apply), and $Failed for a frequency w that does not cross the diagram. Options as in EvaluateMatsubara.</title>
-<rect class="box" x="48" y="1339.5" width="129.7" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
-<text x="54" y="1353.5" font-size="12.5" fill="#1f2328">CheckCuttingRules</text></g>
-<text x="56" y="1367.3" font-size="10.8" font-style="italic"><tspan fill="#5f6872">uses</tspan><tspan dx="3.4" fill="#c23257">RetardedImaginaryPart</tspan></text>
-<path d="M34.5 1349H48" stroke="#8c959f" stroke-width="1.3" fill="none"/>
-<path d="M34.5 1336.5V1349" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<rect class="box" x="48" y="1317.5" width="129.7" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
+<text x="54" y="1331.5" font-size="12.5" fill="#1f2328">CheckCuttingRules</text></g>
+<text x="56" y="1345.3" font-size="10.8" font-style="italic"><tspan fill="#5f6872">uses</tspan><tspan dx="3.4" fill="#c23257">RetardedImaginaryPart</tspan></text>
+<path d="M34.5 1327H48" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<path d="M34.5 1314.5V1327" stroke="#8c959f" stroke-width="1.3" fill="none"/>
 <g><title>RetardedImaginaryPart: RetardedImaginaryPart[expr, omega] is the imaginary part of a retarded function of omega + I 0+ (the result of AnalyticContinuation) with real coefficients: 1/(omega - E + I 0+) -&gt; -π EnergyDelta[omega - E], and poles of order k give derivatives of EnergyDelta. It works inside MomentumSum.</title>
-<rect class="box" x="30" y="1372.8" width="156.7" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
-<text x="36" y="1386.8" font-size="12.5" fill="#1f2328">RetardedImaginaryPart</text></g>
+<rect class="box" x="30" y="1350.8" width="156.7" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
+<text x="36" y="1364.8" font-size="12.5" fill="#1f2328">RetardedImaginaryPart</text></g>
 <g><title>CuttingRuleImaginaryPart: CuttingRuleImaginaryPart[diagrams, externals, rules, w -&gt; omega] is the imaginary part of a retarded two-point function from the cutting rules at finite temperature, computed in imaginary time without Matsubara sums: the cut separates the time vertex where I w enters from the one where it leaves, every cut line is on shell (EnergyDelta) with its factor of emission (1 - n_F, 1 + n_B) or absorption (n_F, n_B), and the factor 1 + e^(-omega/T) (fermions) or 1 - e^(-omega/T) (bosons) adds the inverse process. It is implemented for diagrams whose propagating lines form chains from one external time vertex to the other (bubbles, sunsets, with static insertions such as Hartree and Fock on the lines); other diagrams give CuttingRuleImaginaryPart::class and $Failed, and so does a frequency w that does not enter the diagram at one external point and leave it at another (CuttingRuleImaginaryPart::frequency). Arguments and options as in EvaluateMatsubara.</title>
-<rect class="box" x="30" y="1394.8" width="172.8" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
-<text x="36" y="1408.8" font-size="12.5" fill="#1f2328">CuttingRuleImaginaryPart</text></g>
+<rect class="box" x="30" y="1372.8" width="172.8" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
+<text x="36" y="1386.8" font-size="12.5" fill="#1f2328">CuttingRuleImaginaryPart</text></g>
 <g><title>ZeroTemperatureLimit: ZeroTemperatureLimit[expr] is the limit T -&gt; 0 of the statistical factors: n_F(e) -&gt; UnitStep[-e], n_B(e) -&gt; -UnitStep[-e], and their derivatives give derivatives of EnergyDelta (n_F&#x27;(e) -&gt; -EnergyDelta[e]). n_F(0) = 1/2 at every temperature, while UnitStep[0] = 1: substitute an energy that may vanish before taking the limit. The terms of the sums of logarithms go as Temperature Log[1 - FermiFunction[e]] -&gt; e UnitStep[-e] and Temperature Log[1 + BoseFunction[e]] -&gt; 0.</title>
-<rect class="box" x="30" y="1416.8" width="151" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
-<text x="36" y="1430.8" font-size="12.5" fill="#1f2328">ZeroTemperatureLimit</text></g>
+<rect class="box" x="30" y="1394.8" width="151" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
+<text x="36" y="1408.8" font-size="12.5" fill="#1f2328">ZeroTemperatureLimit</text></g>
 <g><title>FermiFunction: FermiFunction[e] is the Fermi function n_F(e) = 1/(e^(e/T) + 1) (inert; n_F(0) = 1/2). Its derivatives Derivative[k][FermiFunction][e] come from poles of higher order (self-energy insertions on a line).</title>
-<rect class="box" x="30" y="1443.3" width="86.8" height="16" rx="5" fill="#ffffff" stroke="#d55375" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="35" y="1455.3" font-size="11" fill="#424a53">FermiFunction</text></g>
+<rect class="box" x="30" y="1421.3" width="86.8" height="16" rx="5" fill="#ffffff" stroke="#d55375" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="35" y="1433.3" font-size="11" fill="#424a53">FermiFunction</text></g>
 <g><title>BoseFunction: BoseFunction[e] is the Bose function n_B(e) = 1/(e^(e/T) - 1) (inert).</title>
-<rect class="box" x="120.8" y="1443.3" width="83" height="16" rx="5" fill="#ffffff" stroke="#d55375" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="125.8" y="1455.3" font-size="11" fill="#424a53">BoseFunction</text></g>
-<g><title>LoopMomentum: LoopMomentum[i] is the momentum of the i-th loop of a diagram evaluated by EvaluateMatsubara or DiagramLoopIntegral (unless the option &quot;LoopMomenta&quot; -&gt; {p1, p2, ...} gives names); ExpressionToLaTeX writes it p_i, and ℓ_i in QED (in a MinkowskiLoopIntegral, and in Dirac and Lorentz objects outside one).</title>
-<rect class="box" x="30" y="1463.3" width="98.5" height="16" rx="5" fill="#ffffff" stroke="#d55375" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="35" y="1475.3" font-size="11" fill="#424a53">LoopMomentum</text></g>
-<g><title>LoopFrequency: LoopFrequency[i, statistics] is the Matsubara frequency of the i-th loop of a diagram (DiagramIntegrand), written I LoopFrequency[i, statistics] in the integrand.</title>
-<rect class="box" x="132.5" y="1463.3" width="93.2" height="16" rx="5" fill="#ffffff" stroke="#d55375" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="137.5" y="1475.3" font-size="11" fill="#424a53">LoopFrequency</text></g>
-<g><title>MomentumSum: MomentumSum[f, {p1, p2, ...}] is the inert integral over the loop momenta, ∫ d^dp1/(2π)^d ... f (or (1/V) Sum_p f).</title>
-<rect class="box" x="30" y="1483.3" width="96.7" height="16" rx="5" fill="#ffffff" stroke="#d55375" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="35" y="1495.3" font-size="11" fill="#424a53">MomentumSum</text></g>
+<rect class="box" x="120.8" y="1421.3" width="83" height="16" rx="5" fill="#ffffff" stroke="#d55375" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="125.8" y="1433.3" font-size="11" fill="#424a53">BoseFunction</text></g>
 <g><title>EnergyDelta: EnergyDelta[x] is the inert delta function δ(x) of an energy; Derivative[k][EnergyDelta][x] are its derivatives.</title>
-<rect class="box" x="130.7" y="1483.3" width="77.2" height="16" rx="5" fill="#ffffff" stroke="#d55375" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="135.7" y="1495.3" font-size="11" fill="#424a53">EnergyDelta</text></g>
+<rect class="box" x="207.7" y="1421.3" width="77.2" height="16" rx="5" fill="#ffffff" stroke="#d55375" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="212.7" y="1433.3" font-size="11" fill="#424a53">EnergyDelta</text></g>
+<g><title>LoopMomentum: LoopMomentum[i] is the momentum of the i-th loop of a diagram evaluated by EvaluateMatsubara or DiagramLoopIntegral (unless the option &quot;LoopMomenta&quot; -&gt; {p1, p2, ...} gives names); ExpressionToLaTeX writes it p_i, and ℓ_i in QED (in a MinkowskiLoopIntegral, and in Dirac and Lorentz objects outside one).</title>
+<rect class="box" x="30" y="1441.3" width="98.5" height="16" rx="5" fill="#ffffff" stroke="#d55375" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="35" y="1453.3" font-size="11" fill="#424a53">LoopMomentum</text></g>
+<g><title>LoopFrequency: LoopFrequency[i, statistics] is the Matsubara frequency of the i-th loop of a diagram (DiagramIntegrand), written I LoopFrequency[i, statistics] in the integrand.</title>
+<rect class="box" x="132.5" y="1441.3" width="93.2" height="16" rx="5" fill="#ffffff" stroke="#d55375" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="137.5" y="1453.3" font-size="11" fill="#424a53">LoopFrequency</text></g>
+<g><title>MomentumSum: MomentumSum[f, {p1, p2, ...}] is the inert integral over the loop momenta, ∫ d^dp1/(2π)^d ... f (or (1/V) Sum_p f).</title>
+<rect class="box" x="30" y="1461.3" width="96.7" height="16" rx="5" fill="#ffffff" stroke="#d55375" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="35" y="1473.3" font-size="11" fill="#424a53">MomentumSum</text></g>
 <g><title>Temperature: Temperature is the temperature T of the statistical factors, n_F(e) = 1/(e^(e/Temperature) + 1) (FermiFunction) and n_B(e) = 1/(e^(e/Temperature) - 1) (BoseFunction). It appears explicitly only in the sums of logarithms of MatsubaraSum and in the traces Tr ln of EvaluateMatsubara: T Sum_n e^(I ω_n 0+) ln(a - I ω_n) = -Temperature Log[1 - FermiFunction[a]] = T ln(1 + e^(-a/T)), minus the grand potential of one level (Ω = -Tr ln(-G0^-1) per level).</title>
-<rect class="box" x="30" y="1503.3" width="79.4" height="16" rx="5" fill="#ffffff" stroke="#d55375" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="35" y="1515.3" font-size="11" fill="#424a53">Temperature</text></g>
-<text x="264" y="1192" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#a82900">EVALUATION: DIMENSIONAL REGULARISATION<tspan dx="6" font-weight="400" letter-spacing="0" fill="#59636e"></tspan></text>
+<rect class="box" x="130.7" y="1461.3" width="79.4" height="16" rx="5" fill="#ffffff" stroke="#d55375" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="135.7" y="1473.3" font-size="11" fill="#424a53">Temperature</text></g>
+<text x="30" y="1500.3" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#c63359">EINSTEIN SUMS ON A GRID<tspan dx="6" font-weight="400" letter-spacing="0" fill="#59636e"></tspan></text>
+<g><title>DiagramEinsum: DiagramEinsum[diagrams, {x, y, ...}] writes each term of a sum of diagrams with the external labels x, y, ... ({} for a vacuum diagram) as an Einstein sum, for its evaluation on a grid: a list of associations &lt;|&quot;Weight&quot; -&gt; w, &quot;Rule&quot; -&gt; {{x, z}, {z, y}, ...} -&gt; {x, y, ...}, &quot;Lines&quot; -&gt; {G0, V, ...}, &quot;Internal&quot; -&gt; {z, ...}|&gt;. &quot;Lines&quot; are the heads of the factors that depend on labels (propagators, interaction lines, vertices, delta functions; a power is a repeated factor), &quot;Rule&quot; has the labels of each one, in the order of its arguments, and the external labels, &quot;Internal&quot; are the integrated labels, and &quot;Weight&quot; is the coefficient of the term in the expression, with its couplings (not the weight written beside a picture). The rule is an argument of Einsum of the package Summa: with a matrix g, g[[i, j]] = G0[x_i, x_j], for each head and a step h of the grid, a self-energy is the sum of #Weight h^Length[#Internal] Einsum[#Rule, Sequence @@ (#Lines /. {G0 -&gt; g, V -&gt; v})] over the terms. A term that is not an Einstein sum (a label that is neither external nor integrated, an external or integrated label in no line, Grassmann sources or fields) gives a message and $Failed.</title>
+<rect class="box" x="30" y="1507.8" width="110.9" height="19" rx="5" fill="#f7dde3" stroke="#e490a6" stroke-width="1"/>
+<text x="36" y="1521.8" font-size="12.5" fill="#1f2328">DiagramEinsum</text></g>
+<text x="304" y="1192" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#a82900">DIMENSIONAL REGULARISATION<tspan dx="6" font-weight="400" letter-spacing="0" fill="#59636e"></tspan></text>
 <g><title>DiagramLoopIntegral: DiagramLoopIntegral[diagrams, {x1 -&gt; p1, x2 -&gt; p2, ...}, {G0 -&gt; {&quot;Scalar&quot;, m}, ...}] is the momentum-space form of the diagrams of the package (functions of labels, local vertices), for a translation-invariant theory at zero temperature in Euclidean space: the momentum pi enters at the external label xi (they add up to zero), the momenta are routed through the lines as in EvaluateMatsubara, and each term is its weight times LoopIntegral[product of the lines, loop momenta]. A rule G0 -&gt; {&quot;Scalar&quot;, m} makes the line G0[x, y] the propagator ScalarPropagator[q, m] = 1/(q^2 + m^2) (m = 0: massless); G0 -&gt; {&quot;Kernel&quot;, f} gives it the value f[q] (an insertion such as a counterterm). The momentum q of a line is written with the sign that makes its first term positive, so f must be even, f[-q] = f[q] (a function of q^2). Option &quot;LoopMomenta&quot; -&gt; {k1, ...} names the loop momenta (default LoopMomentum[i]).</title>
-<rect class="box" x="264" y="1199.5" width="143.3" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
-<text x="270" y="1213.5" font-size="12.5" fill="#1f2328">DiagramLoopIntegral</text></g>
+<rect class="box" x="304" y="1199.5" width="143.3" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
+<text x="310" y="1213.5" font-size="12.5" fill="#1f2328">DiagramLoopIntegral</text></g>
 <g><title>GFunction: GFunction[a, b, ϵ] is the coefficient G(a, b) = Γ(d/2 - a) Γ(d/2 - b) Γ(a + b - d/2)/(Γ(a) Γ(b) Γ(d - a - b)), d = 4 - 2ϵ, of the massless one-loop integral ∫ d^dk/(2π)^d 1/((k^2)^a ((k + p)^2)^b) = (4π)^(-d/2) G(a, b) (p^2)^(d/2 - a - b); a and b can be any powers.</title>
-<rect class="box" x="264" y="1221.5" width="74.2" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
-<text x="270" y="1235.5" font-size="12.5" fill="#1f2328">GFunction</text></g>
+<rect class="box" x="304" y="1221.5" width="74.2" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
+<text x="310" y="1235.5" font-size="12.5" fill="#1f2328">GFunction</text></g>
 <g><title>BubbleIntegral: BubbleIntegral[{a, b}, p2, {m1, m2}, ϵ] is the one-loop bubble ∫_k 1/((k^2 + m1^2)^a ((k + p)^2 + m2^2)^b) at p^2 = p2, with the MS-bar measure of LoopIntegral. It evaluates to closed forms in d when there is one: both lines massless (GFunction); a power that is an integer &lt;= 0 (a numerator, reduced to tadpoles); p2 = 0 with equal masses or a massless line (tadpoles and Gamma functions) and p2 = 0 with unequal masses for a = b = 1 (partial fractions). Otherwise it stays as the Feynman-parameter integral e^(ϵ γE) μ^(2ϵ) Γ(a + b - d/2)/(16 π^2 Γ(a) Γ(b)) ∫_0^1 dx x^(a - 1) (1 - x)^(b - 1) Δ^(d/2 - a - b), Δ = x (1 - x) p2 + x m1^2 + (1 - x) m2^2, which EpsilonExpand expands when the powers are positive, independent of ϵ, and less than 2 on a massless line: in closed form (logarithms; the square root of the Källén function, and ArcTanh for equal masses) for the finite part of a = b = 1 and for a + b = 3, as FeynmanParameterIntegral beyond.</title>
-<rect class="box" x="282" y="1243.5" width="103.1" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
-<text x="288" y="1257.5" font-size="12.5" fill="#1f2328">BubbleIntegral</text></g>
-<text x="392.1" y="1256.9" font-size="10.8" font-style="italic"><tspan fill="#5f6872">uses</tspan><tspan dx="3.4" fill="#a82900">TadpoleIntegral</tspan></text>
+<rect class="box" x="322" y="1243.5" width="103.1" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
+<text x="328" y="1257.5" font-size="12.5" fill="#1f2328">BubbleIntegral</text></g>
+<text x="330" y="1271.3" font-size="10.8" font-style="italic"><tspan fill="#5f6872">uses</tspan><tspan dx="3.4" fill="#a82900">TadpoleIntegral</tspan></text>
 <g><title>IntegrateLoops: IntegrateLoops[expr, ϵ] evaluates the LoopIntegral objects of expr in d = 4 - 2ϵ when the loops can be done one after the other as one-loop integrals: at each step a loop momentum that appears in at most two different propagators is integrated, giving a tadpole (TadpoleIntegral), a massless one-loop integral (GFunction times (P^2)^(2 - ϵ - a - b), a new massless line of non-integer power) or a massive bubble (BubbleIntegral). This covers the massless propagator-type integrals that reduce to nested one-loop ones (the sunset, bubble insertions, the two-loop four-point diagrams with the external momentum through two legs) and products of massive one-loop factors. Numerators q^2 are written 1/ScalarPropagator[q, m] - m^2 with the mass of a line of the same momentum (1/ScalarPropagator[q, 0] otherwise); a numerator in a bubble with a massive line is reduced to tadpoles. Scaleless integrals are 0, as in dimensional regularisation; when one of them is logarithmically divergent, its ultraviolet pole (cancelled by an infrared one) is lost, and a message says so. A message is also given for an infrared divergence (a massless line of power 2 or more at ϵ = 0, or of zero momentum): the poles of the result are then not only ultraviolet ones. For ultraviolet counterterms give the lines a mass, or use InfraredRearrangedIntegral. A loop integral that is not reduced gives a message and stays unevaluated.</title>
-<rect class="box" x="300" y="1265.5" width="105.8" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
-<text x="306" y="1279.5" font-size="12.5" fill="#1f2328">IntegrateLoops</text></g>
-<path d="M286.5 1275H300" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<rect class="box" x="340" y="1276.8" width="105.8" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
+<text x="346" y="1290.8" font-size="12.5" fill="#1f2328">IntegrateLoops</text></g>
+<path d="M326.5 1286.3H340" stroke="#8c959f" stroke-width="1.3" fill="none"/>
 <g><title>EpsilonExpand: EpsilonExpand[expr, ϵ, n] is the Laurent expansion of expr in ϵ up to ϵ^n included, computed without Series: Gamma functions of arguments n0 + c ϵ through PolyGamma (and their recurrence at the poles), powers X^(c ϵ) through logarithms (ln(X/μ^2) when the powers of μ = RenormalizationScale balance them), exponentials and rational functions of ϵ term by term, and massive bubbles (BubbleIntegral in this ϵ) through their Feynman parameters. With the MS-bar measure of LoopIntegral no Euler constant and no ln(4π) appears. An unevaluated LoopIntegral or MinkowskiLoopIntegral, whose dependence on ϵ is not explicit, gives a message and $Failed.</title>
-<rect class="box" x="300" y="1287.5" width="102.8" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
-<text x="306" y="1301.5" font-size="12.5" fill="#1f2328">EpsilonExpand</text></g>
+<rect class="box" x="340" y="1298.8" width="102.8" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
+<text x="346" y="1312.8" font-size="12.5" fill="#1f2328">EpsilonExpand</text></g>
 <g><title>PolePart: PolePart[expr, ϵ] is the part of the Laurent expansion of expr with negative powers of ϵ (EpsilonExpand[expr, ϵ, -1]): the MS-bar counterterm is minus it.</title>
-<rect class="box" x="318" y="1309.5" width="62.7" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
-<text x="324" y="1323.5" font-size="12.5" fill="#1f2328">PolePart</text></g>
-<path d="M304.5 1319H318" stroke="#8c959f" stroke-width="1.3" fill="none"/>
-<path d="M304.5 1306.5V1319" stroke="#8c959f" stroke-width="1.3" fill="none"/>
-<path d="M286.5 1297H300" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<rect class="box" x="358" y="1320.8" width="62.7" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
+<text x="364" y="1334.8" font-size="12.5" fill="#1f2328">PolePart</text></g>
+<path d="M344.5 1330.3H358" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<path d="M344.5 1317.8V1330.3" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<path d="M326.5 1308.3H340" stroke="#8c959f" stroke-width="1.3" fill="none"/>
 <g><title>InfraredRearrangedIntegral: InfraredRearrangedIntegral[diagrams, {x1, ..., xn}, p, rules, ϵ] evaluates each term of diagrams with one momentum p entering at one external label and leaving at another (the other external momenta zero), trying the pairs of labels in order until the term reduces to nested one-loop integrals without infrared divergences (no massless line of power 2 or more at ϵ = 0) and without logarithmically divergent scaleless integrals: the infrared rearrangement, legitimate for the ultraviolet poles of logarithmically divergent functions once their subdivergences are subtracted, since those are polynomial in the external momenta and the masses. A part of a term with a scaleless loop that is only power divergent in the ultraviolet (a massless tadpole) is 0: in a massless theory such a loop has no ultraviolet counterterm. A term without a valid routing gives a message and $Failed. Only the counterterms left after the subtraction of the subdivergences are physical: the finite parts and the pole parts of the single rearranged diagrams (with their logarithms of p^2/μ^2) depend on the routing. With the option &quot;Routing&quot; -&gt; True the result is the list of {term, {label in, label out}, value}.</title>
-<rect class="box" x="300" y="1331.5" width="181.6" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
-<text x="306" y="1345.5" font-size="12.5" fill="#1f2328">InfraredRearrangedIntegral</text></g>
-<path d="M286.5 1341H300" stroke="#8c959f" stroke-width="1.3" fill="none"/>
-<path d="M286.5 1262.5V1341" stroke="#8c959f" stroke-width="1.3" fill="none"/>
-<path d="M268.5 1253H282" stroke="#8c959f" stroke-width="1.3" fill="none"/>
-<path d="M268.5 1240.5V1253" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<rect class="box" x="340" y="1342.8" width="181.6" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
+<text x="346" y="1356.8" font-size="12.5" fill="#1f2328">InfraredRearrangedIntegral</text></g>
+<path d="M326.5 1352.3H340" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<path d="M326.5 1262.5V1352.3" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<path d="M308.5 1253H322" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<path d="M308.5 1240.5V1253" stroke="#8c959f" stroke-width="1.3" fill="none"/>
 <g><title>TadpoleIntegral: TadpoleIntegral[a, m, ϵ] is the one-loop tadpole ∫_k 1/(k^2 + m^2)^a with the MS-bar measure of LoopIntegral: e^(ϵ γE) μ^(2ϵ) Γ(a - d/2)/(16 π^2 Γ(a)) (m^2)^(d/2 - a), exact in d = 4 - 2ϵ (0 for m = 0, and for a power a that is an integer a &lt;= 0).</title>
-<rect class="box" x="264" y="1353.5" width="107.5" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
-<text x="270" y="1367.5" font-size="12.5" fill="#1f2328">TadpoleIntegral</text></g>
+<rect class="box" x="304" y="1364.8" width="107.5" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
+<text x="310" y="1378.8" font-size="12.5" fill="#1f2328">TadpoleIntegral</text></g>
 <g><title>MassInsertion: MassInsertion[diagrams, G0, z] is -∂/∂m^2 of the diagrams through their lines G0 = 1/(q^2 + m^2): the sum, over the lines G0[x, y], of the diagram with that line replaced by G0[x, z] G0[z, y], z a new external label, a symbol that does not appear in the diagrams (the insertion of the operator ϕ^2/2 at z). At m = 0 the momentum entering at z makes the infrared rearrangement of ∂Σ/∂m^2 possible (InfraredRearrangedIntegral).</title>
-<rect class="box" x="264" y="1375.5" width="97.7" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
-<text x="270" y="1389.5" font-size="12.5" fill="#1f2328">MassInsertion</text></g>
-<text x="368.7" y="1388.9" font-size="10.8" font-style="italic"><tspan fill="#5f6872">uses</tspan><tspan dx="3.4" fill="#02786a">SimplifyDiagrams</tspan></text>
+<rect class="box" x="304" y="1386.8" width="97.7" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
+<text x="310" y="1400.8" font-size="12.5" fill="#1f2328">MassInsertion</text></g>
+<text x="312" y="1414.6" font-size="10.8" font-style="italic"><tspan fill="#5f6872">uses</tspan><tspan dx="3.4" fill="#02786a">SimplifyDiagrams</tspan></text>
 <g><title>BetaFunctionFromZ: BetaFunctionFromZ[Z, g, ϵ, n] is the beta function β(g) = μ dg/dμ (at ϵ = 0, to order g^n) of a coupling renormalised as g_B = μ^(2ϵ) Z g (MS-bar, d = 4 - 2ϵ): β = -2 ϵ g/(1 + g ∂_g ln Z) + 2 ϵ g, expanded in g; the limit ϵ -&gt; 0 must exist (a check of the poles of Z), otherwise a message is given. Option &quot;ScalePower&quot; -&gt; s for g_B = μ^(s ϵ) Z g (s = 2 for λ ϕ^4, s = 1 for a gauge or Yukawa coupling in d = 4 - 2ϵ).</title>
-<rect class="box" x="264" y="1397.5" width="133.3" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
-<text x="270" y="1411.5" font-size="12.5" fill="#1f2328">BetaFunctionFromZ</text></g>
+<rect class="box" x="304" y="1420.1" width="133.3" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
+<text x="310" y="1434.1" font-size="12.5" fill="#1f2328">BetaFunctionFromZ</text></g>
 <g><title>AnomalousDimensionFromZ: AnomalousDimensionFromZ[Z, g, ϵ, betaEpsilon, n] is μ d ln Z/dμ = betaEpsilon ∂_g ln Z at ϵ = 0, to order g^n, with betaEpsilon = -s ϵ g + β(g) the beta function in d = 4 - 2ϵ (s = 2 for g_B = μ^(2ϵ) Z_g g); the limit ϵ -&gt; 0 must exist, otherwise a message is given. For a field ϕ_B = Z_ϕ^(1/2) ϕ, γ_ϕ = 1/2 μ d ln Z_ϕ/dμ.</title>
-<rect class="box" x="264" y="1419.5" width="187.3" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
-<text x="270" y="1433.5" font-size="12.5" fill="#1f2328">AnomalousDimensionFromZ</text></g>
+<rect class="box" x="304" y="1442.1" width="187.3" height="19" rx="5" fill="#f0dbd4" stroke="#cf8973" stroke-width="1"/>
+<text x="310" y="1456.1" font-size="12.5" fill="#1f2328">AnomalousDimensionFromZ</text></g>
 <g><title>ScalarPropagator: ScalarPropagator[q, m] is the Euclidean scalar propagator 1/(q^2 + m^2) of a line with momentum q (a linear combination of momenta) and mass m (0 for a massless line); ScalarPropagator[q, m]^a is 1/(q^2 + m^2)^a, with a any power (massless lines get powers a + b - 2 + ϵ from the one-loop integrals inside them).</title>
-<rect class="box" x="264" y="1446" width="104.9" height="16" rx="5" fill="#ffffff" stroke="#b54926" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="269" y="1458" font-size="11" fill="#424a53">ScalarPropagator</text></g>
-<g><title>MomentumSquared: MomentumSquared[q] is the square q^2 of a momentum q, a linear combination of momenta (c p gives c^2 p^2 for a single momentum p and a number c).</title>
-<rect class="box" x="372.9" y="1446" width="117.7" height="16" rx="5" fill="#ffffff" stroke="#b54926" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="377.9" y="1458" font-size="11" fill="#424a53">MomentumSquared</text></g>
-<g><title>RenormalizationScale: RenormalizationScale is the scale μ of dimensional regularisation: every loop is μ^(2ϵ) (e^γE/(4π))^ϵ ∫ d^dk/(2π)^d, d = 4 - 2ϵ (the MS-bar measure: minimal subtraction of the poles in ϵ is then the MS-bar scheme, and μ is the MS-bar scale).</title>
-<rect class="box" x="264" y="1466" width="128.4" height="16" rx="5" fill="#ffffff" stroke="#b54926" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="269" y="1478" font-size="11" fill="#424a53">RenormalizationScale</text></g>
+<rect class="box" x="304" y="1468.6" width="104.9" height="16" rx="5" fill="#ffffff" stroke="#b54926" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="309" y="1480.6" font-size="11" fill="#424a53">ScalarPropagator</text></g>
 <g><title>LoopIntegral: LoopIntegral[f, {k1, k2, ...}] is the inert Euclidean loop integral of f over the loop momenta k1, k2, ..., each with the MS-bar measure μ^(2ϵ) (e^γE/(4π))^ϵ ∫ d^dk/(2π)^d in d = 4 - 2ϵ (μ = RenormalizationScale); f is a product of ScalarPropagator factors, possibly with numerators that are squares of momenta (MomentumSquared[q], or k^2 for a loop momentum k). It depends on ϵ only through d: EpsilonExpand refuses it (evaluate it first with IntegrateLoops).</title>
-<rect class="box" x="396.4" y="1466" width="78.3" height="16" rx="5" fill="#ffffff" stroke="#b54926" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="401.4" y="1478" font-size="11" fill="#424a53">LoopIntegral</text></g>
+<rect class="box" x="412.9" y="1468.6" width="78.3" height="16" rx="5" fill="#ffffff" stroke="#b54926" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="417.9" y="1480.6" font-size="11" fill="#424a53">LoopIntegral</text></g>
+<g><title>MomentumSquared: MomentumSquared[q] is the square q^2 of a momentum q, a linear combination of momenta (c p gives c^2 p^2 for a single momentum p and a number c).</title>
+<rect class="box" x="304" y="1488.6" width="117.7" height="16" rx="5" fill="#ffffff" stroke="#b54926" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="309" y="1500.6" font-size="11" fill="#424a53">MomentumSquared</text></g>
+<g><title>RenormalizationScale: RenormalizationScale is the scale μ of dimensional regularisation: every loop is μ^(2ϵ) (e^γE/(4π))^ϵ ∫ d^dk/(2π)^d, d = 4 - 2ϵ (the MS-bar measure: minimal subtraction of the poles in ϵ is then the MS-bar scheme, and μ is the MS-bar scale).</title>
+<rect class="box" x="304" y="1508.6" width="128.4" height="16" rx="5" fill="#ffffff" stroke="#b54926" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="309" y="1520.6" font-size="11" fill="#424a53">RenormalizationScale</text></g>
 <g><title>FeynmanParameterIntegral: FeynmanParameterIntegral[f, FeynmanParameter] is the inert integral ∫_0^1 dx f of the Feynman parameter x = FeynmanParameter, left by EpsilonExpand for the coefficients of a massive bubble that it does not give in closed form; N evaluates it by NIntegrate (N[expr, n] to n digits).</title>
-<rect class="box" x="264" y="1486" width="159.5" height="16" rx="5" fill="#ffffff" stroke="#b54926" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="269" y="1498" font-size="11" fill="#424a53">FeynmanParameterIntegral</text></g>
+<rect class="box" x="304" y="1528.6" width="159.5" height="16" rx="5" fill="#ffffff" stroke="#b54926" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="309" y="1540.6" font-size="11" fill="#424a53">FeynmanParameterIntegral</text></g>
 <g><title>FeynmanParameter: FeynmanParameter is the Feynman parameter x, integrated from 0 to 1, in FeynmanParameterIntegral[f, FeynmanParameter]. FeynmanParameter[i] are the Feynman parameters of IntegrateOneLoop (in ParameterIntegral and SimplexIntegral).</title>
-<rect class="box" x="264" y="1506" width="118" height="16" rx="5" fill="#ffffff" stroke="#b54926" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="269" y="1518" font-size="11" fill="#424a53">FeynmanParameter</text></g>
-<text x="521" y="1192" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#a540b5">QED AT ONE LOOP<tspan dx="6" font-weight="400" letter-spacing="0" fill="#59636e"></tspan></text>
+<rect class="box" x="304" y="1548.6" width="118" height="16" rx="5" fill="#ffffff" stroke="#b54926" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="309" y="1560.6" font-size="11" fill="#424a53">FeynmanParameter</text></g>
+<text x="541" y="1192" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#a540b5">QED AT ONE LOOP<tspan dx="6" font-weight="400" letter-spacing="0" fill="#59636e"></tspan></text>
 <g><title>DiracSimplify: DiracSimplify[expr] expands the Dirac matrices of expr (DiracProduct, DiracTrace, SpinorChain), makes slashed momenta, four-vectors and scalar products linear, contracts the repeated Lorentz indices (γ^μ γ_μ = d, γ^μ a γ_μ = (2 - d) a, γ^μ a b γ_μ = 4 a·b - (4 - d) a b, ..., in general γ^μ X a γ_μ = 2 a X - (γ^μ X γ_μ) a), p-slash p-slash = p^2, evaluates the traces and applies the Dirac equation in the spinor chains. It gives a message and $Failed for GammaMatrix[5], explicit component indices, a commutative product of matrices and an index that appears more than twice in a term (also in a term of the integrand of a loop integral); a momentum that is not a linear combination of momenta with coefficients that are numbers or polynomials in the Feynman parameters is left as it is (message). An unevaluated MinkowskiLoopIntegral is simplified inside (one in a SpinorChain or a DiracTrace is first taken out of it: the spinors do not depend on the loop momentum, which is renamed if a spinor has a momentum of the same name, and the trace is linear; an integrand that is 0 gives 0): its integrand is expanded and its indices are counted term by term, and in the term outside it counts with its free indices.</title>
-<rect class="box" x="521" y="1199.5" width="94.8" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
-<text x="527" y="1213.5" font-size="12.5" fill="#1f2328">DiracSimplify</text></g>
+<rect class="box" x="541" y="1199.5" width="94.8" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
+<text x="547" y="1213.5" font-size="12.5" fill="#1f2328">DiracSimplify</text></g>
 <g><title>DiracOrder: DiracOrder[expr] is DiracSimplify[expr] with the factors of every product put in a canonical order by {a, b} = 2 a·b: two expressions are equal when DiracOrder of their difference is 0.</title>
-<rect class="box" x="539" y="1221.5" width="80.7" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
-<text x="545" y="1235.5" font-size="12.5" fill="#1f2328">DiracOrder</text></g>
-<path d="M525.5 1231H539" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<rect class="box" x="559" y="1221.5" width="80.7" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
+<text x="565" y="1235.5" font-size="12.5" fill="#1f2328">DiracOrder</text></g>
+<path d="M545.5 1231H559" stroke="#8c959f" stroke-width="1.3" fill="none"/>
 <g><title>IntegrateOneLoop: IntegrateOneLoop[expr, ϵ] evaluates the MinkowskiLoopIntegral objects of expr in d = 4 - 2ϵ: Feynman parameters FeynmanParameter[i] for any number of denominators and any integer powers, the shift k = l - Σ xi ri, the tensor reduction l^μ1 ... l^μ2n -&gt; (l^2)^n (sum of the products of metrics)/(d (d+2) ... (d+2n-2)) (odd ranks vanish), and ∫_l (l^2)^J/(l^2 - Δ)^A = i (-1)^(A+J) e^(ϵ γE) μ^(2ϵ) Γ(J + d/2) Γ(A - J - d/2)/(16 π^2 Γ(d/2) Γ(A)) Δ^(d/2 + J - A), with Δ - i0 (Feynman). The result is a sum of Dirac and tensor structures times exact Feynman-parameter integrals: ParameterIntegral (two denominators) or SimplexIntegral (three or more). An integral with more than one loop momentum, a non-integer power of a denominator or a numerator that is not polynomial in k is left unevaluated with a message; without a denominator depending on k it is 0 (scaleless).</title>
-<rect class="box" x="539" y="1243.5" width="124.7" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
-<text x="545" y="1257.5" font-size="12.5" fill="#1f2328">IntegrateOneLoop</text></g>
-<path d="M525.5 1253H539" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<rect class="box" x="559" y="1243.5" width="124.7" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
+<text x="565" y="1257.5" font-size="12.5" fill="#1f2328">IntegrateOneLoop</text></g>
+<path d="M545.5 1253H559" stroke="#8c959f" stroke-width="1.3" fill="none"/>
 <g><title>VertexFormFactors: VertexFormFactors[Γ, μ, {p1, p2, m}] gives {F1, F2, F3} for a vertex ubar(p2) Γ^μ u(p1) = ubar(p2) [γ^μ F1 + i σ^μν q_ν F2/(2m) + q^μ F3] u(p1), q = p2 - p1, between spinors of mass m (Γ a sum of SpinorChain[{p2, m}, ..., {p1, m}] terms; it is reduced by DiracSimplify to γ^μ A + p1^μ B1 + p2^μ B2 and decomposed by the Gordon identity: F1 = A + m (B1 + B2), F2 = -m (B1 + B2), F3 = (B2 - B1)/2). A part of another form gives VertexFormFactors::rest and $Failed.</title>
-<rect class="box" x="539" y="1265.5" width="128.2" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
-<text x="545" y="1279.5" font-size="12.5" fill="#1f2328">VertexFormFactors</text></g>
-<path d="M525.5 1275H539" stroke="#8c959f" stroke-width="1.3" fill="none"/>
-<path d="M525.5 1218.5V1275" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<rect class="box" x="559" y="1265.5" width="128.2" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
+<text x="565" y="1279.5" font-size="12.5" fill="#1f2328">VertexFormFactors</text></g>
+<path d="M545.5 1275H559" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<path d="M545.5 1218.5V1275" stroke="#8c959f" stroke-width="1.3" fill="none"/>
 <g><title>QEDIntegrand: QEDIntegrand[diagrams, {x1 -&gt; p1, ...}, {S -&gt; {&quot;Fermion&quot;, m}, Ph -&gt; {&quot;Photon&quot;, ξ}, V -&gt; {&quot;Vertex&quot;, c}}] is the momentum-space form of one-loop diagrams of the package with spinor and Lorentz indices (condensed notation): S[x, y] = &lt;T ψ(x) ψbar(y)&gt; is the fermion line, i (q-slash + m)/(q^2 - m^2) with q flowing from y to x; Ph[z, w] the photon, -i [g^μν - (1 - ξ) q^μ q^ν/(q^2 - λ^2)]/(q^2 - λ^2) (Ph -&gt; {&quot;Photon&quot;, {ξ, λ}} for a photon mass λ, an infrared regulator); V[x, y, z] the local vertex c γ^μ (spinor indices of x and y, Lorentz index of z). The momentum pi enters at the external label xi (they add up to zero). The spinor indices are followed along the fermion lines: an open line is a DiracProduct (from its ψ end to its ψbar end), a closed loop a DiracTrace (its minus sign is in the weight of the package); at most one open line, one loop. Each term is its weight times MinkowskiLoopIntegral[numerator FeynmanDenominator[q, m]..., {k}]. Options &quot;LoopMomentum&quot; -&gt; k (default LoopMomentum[1], written ℓ_1 by ExpressionToLaTeX) and &quot;Indices&quot; -&gt; {x -&gt; μ, ...} (the Lorentz index of a label; by default the label itself).</title>
-<rect class="box" x="521" y="1287.5" width="99.4" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
-<text x="527" y="1301.5" font-size="12.5" fill="#1f2328">QEDIntegrand</text></g>
+<rect class="box" x="541" y="1287.5" width="99.4" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
+<text x="547" y="1301.5" font-size="12.5" fill="#1f2328">QEDIntegrand</text></g>
 <g><title>CombineParameterIntegrals: CombineParameterIntegrals[expr] writes the Feynman-parameter integrals of expr that have the same variables and the same factor in front as one integral of the sum of their integrands. The factor in front is the Dirac or tensor structure and the factors that do not appear in the integrand, such as the coupling; the numbers and the other factors go into the integrand. ReduceParameterIntegrals does it at the end.</title>
-<rect class="box" x="521" y="1309.5" width="187.3" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
-<text x="527" y="1323.5" font-size="12.5" fill="#1f2328">CombineParameterIntegrals</text></g>
+<rect class="box" x="541" y="1309.5" width="187.3" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
+<text x="547" y="1323.5" font-size="12.5" fill="#1f2328">CombineParameterIntegrals</text></g>
 <g><title>ReduceParameterIntegrals: ReduceParameterIntegrals[expr] does the Feynman-parameter integrals of expr where possible, exactly in d: a SimplexIntegral whose non-polynomial factors depend on one parameter only (after the delta function is used, e.g. the vertex at q^2 = 0), and polynomially on the others, is integrated over the others; a ParameterIntegral of powers of monomials c x^a (1 - x)^b, with exponents that do not depend on x (e.g. on shell), is a product of Gamma functions (infrared divergences then appear as poles in ϵ, dimensional regularisation of the infrared). The powers c^a of the coefficients are taken at c - i0 when c is a negative number; for a symbolic c, c^a is the principal power (valid for c &gt; 0, below thresholds). The others stay.</title>
-<rect class="box" x="539" y="1331.5" width="178" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
-<text x="545" y="1345.5" font-size="12.5" fill="#1f2328">ReduceParameterIntegrals</text></g>
+<rect class="box" x="559" y="1331.5" width="178" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
+<text x="565" y="1345.5" font-size="12.5" fill="#1f2328">ReduceParameterIntegrals</text></g>
 <g><title>ExpandParameterIntegrals: ExpandParameterIntegrals[expr, ϵ, n] is the Laurent expansion of expr in ϵ up to ϵ^n: ReduceParameterIntegrals, then EpsilonExpand, with the integrands of the remaining Feynman-parameter integrals expanded under the integral sign to the order that the factor in front of each needs (polynomial coefficients integrated exactly, the others inert ParameterIntegral and SimplexIntegral, evaluated by N). The expansion under the integral sign needs coefficients integrable at ϵ = 0: an integrand that is not (an infrared divergence at a face of the region, where a base vanishes) has its singular part subtracted, exactly in d (Beta functions times integrals over the face, which carry the infrared poles), when there is one singular face (in one dimension, each endpoint) and every factor of the singular terms that depends on the parameters is a power of a polynomial (as in the results of IntegrateOneLoop), the exponents of those that vanish there linear in ϵ and regulated by it; otherwise ExpandParameterIntegrals::ir and $Failed. Other factors (logarithms, Gamma functions of the parameters) are assumed regular and are not checked. A list is expanded element by element.</title>
-<rect class="box" x="557" y="1353.5" width="178.5" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
-<text x="563" y="1367.5" font-size="12.5" fill="#1f2328">ExpandParameterIntegrals</text></g>
-<text x="565" y="1381.3" font-size="10.8" font-style="italic"><tspan fill="#5f6872">uses</tspan><tspan dx="3.4" fill="#a82900">EpsilonExpand</tspan></text>
-<path d="M543.5 1363H557" stroke="#8c959f" stroke-width="1.3" fill="none"/>
-<path d="M543.5 1350.5V1363" stroke="#8c959f" stroke-width="1.3" fill="none"/>
-<path d="M525.5 1341H539" stroke="#8c959f" stroke-width="1.3" fill="none"/>
-<path d="M525.5 1328.5V1341" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<rect class="box" x="577" y="1353.5" width="178.5" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
+<text x="583" y="1367.5" font-size="12.5" fill="#1f2328">ExpandParameterIntegrals</text></g>
+<text x="585" y="1381.3" font-size="10.8" font-style="italic"><tspan fill="#5f6872">uses</tspan><tspan dx="3.4" fill="#a82900">EpsilonExpand</tspan></text>
+<path d="M563.5 1363H577" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<path d="M563.5 1350.5V1363" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<path d="M545.5 1341H559" stroke="#8c959f" stroke-width="1.3" fill="none"/>
+<path d="M545.5 1328.5V1341" stroke="#8c959f" stroke-width="1.3" fill="none"/>
 <g><title>DifferentiateUnderIntegral: DifferentiateUnderIntegral[expr, v] is the derivative of expr with respect to v, with the integrands of its ParameterIntegral and SimplexIntegral objects differentiated under the integral sign (e.g. d/dp^2 of a self-energy, for the wave-function renormalisation).</title>
-<rect class="box" x="521" y="1386.8" width="175.9" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
-<text x="527" y="1400.8" font-size="12.5" fill="#1f2328">DifferentiateUnderIntegral</text></g>
+<rect class="box" x="541" y="1386.8" width="175.9" height="19" rx="5" fill="#f4e0f7" stroke="#dc9be6" stroke-width="1"/>
+<text x="547" y="1400.8" font-size="12.5" fill="#1f2328">DifferentiateUnderIntegral</text></g>
 <g><title>GammaMatrix: GammaMatrix[μ] is the Dirac matrix γ^μ in d dimensions (Minkowski metric (+,-,-,-), {γ^μ, γ^ν} = 2 g^μν, Tr 1 = 4). The Lorentz indices are abstract: an index that appears twice in a term is contracted, more than twice is an error, and explicit components (GammaMatrix[0], ...) are not supported. There is no γ5: GammaMatrix[5] is refused by DiracSimplify, DiracOrder and IntegrateOneLoop (message GammaMatrix::gamma5; $Failed, or the integral left unevaluated).</title>
-<rect class="box" x="521" y="1413.3" width="88" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="526" y="1425.3" font-size="11" fill="#424a53">GammaMatrix</text></g>
+<rect class="box" x="541" y="1413.3" width="88" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="546" y="1425.3" font-size="11" fill="#424a53">GammaMatrix</text></g>
 <g><title>SlashedMomentum: SlashedMomentum[p] is p-slash = γ^μ p_μ, linear in p: a linear combination of momenta (symbols, or objects such as p[1] and LoopMomentum[i]) with coefficients that are numbers or polynomials in FeynmanParameter[i]. A symbolic coefficient (x p, m p, p/m) is ambiguous: the object is left as it is, with the message DiracSimplify::momentum.</title>
-<rect class="box" x="613" y="1413.3" width="115.3" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="618" y="1425.3" font-size="11" fill="#424a53">SlashedMomentum</text></g>
+<rect class="box" x="633" y="1413.3" width="115.3" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="638" y="1425.3" font-size="11" fill="#424a53">SlashedMomentum</text></g>
 <g><title>DiracProduct: DiracProduct[a, b, ...] is the product of Dirac matrices a b ... (GammaMatrix, SlashedMomentum, sums of them and scalars); DiracProduct[] is the unit matrix. DiracSimplify expands it, takes the scalars out and contracts its indices. A product of matrices written with Times or Power is refused (DiracSimplify::product).</title>
-<rect class="box" x="521" y="1433.3" width="80.7" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="526" y="1445.3" font-size="11" fill="#424a53">DiracProduct</text></g>
+<rect class="box" x="541" y="1433.3" width="80.7" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="546" y="1445.3" font-size="11" fill="#424a53">DiracProduct</text></g>
 <g><title>DiracTrace: DiracTrace[X] is the trace of the Dirac matrix X (Tr 1 = 4, no γ5); DiracSimplify evaluates it.</title>
-<rect class="box" x="605.7" y="1433.3" width="67.8" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="610.7" y="1445.3" font-size="11" fill="#424a53">DiracTrace</text></g>
-<g><title>SpinorChain: SpinorChain[{p2, m2}, X, {p1, m1}] is ubar(p2) X u(p1), with on-shell spinors: p2^2 = m2^2, p1^2 = m1^2, ubar(p2) p2-slash = m2 ubar(p2), p1-slash u(p1) = m1 u(p1). DiracSimplify moves p1-slash to the right and p2-slash to the left and uses the Dirac equation; the other momenta should be written in terms of p1 and p2 (q -&gt; p2 - p1).</title>
-<rect class="box" x="677.4" y="1433.3" width="76.1" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="682.4" y="1445.3" font-size="11" fill="#424a53">SpinorChain</text></g>
-<g><title>LorentzMetric: LorentzMetric[μ, ν] is the metric g^μν (symmetric; g^μ_μ = d = SpacetimeDimension; abstract indices, no components).</title>
-<rect class="box" x="521" y="1453.3" width="84.6" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="526" y="1465.3" font-size="11" fill="#424a53">LorentzMetric</text></g>
+<rect class="box" x="625.7" y="1433.3" width="67.8" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="630.7" y="1445.3" font-size="11" fill="#424a53">DiracTrace</text></g>
 <g><title>FourVector: FourVector[p, μ] is the component p^μ of the momentum p (μ an abstract index).</title>
-<rect class="box" x="609.6" y="1453.3" width="69.5" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="614.6" y="1465.3" font-size="11" fill="#424a53">FourVector</text></g>
+<rect class="box" x="697.4" y="1433.3" width="69.5" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="702.4" y="1445.3" font-size="11" fill="#424a53">FourVector</text></g>
+<g><title>SpinorChain: SpinorChain[{p2, m2}, X, {p1, m1}] is ubar(p2) X u(p1), with on-shell spinors: p2^2 = m2^2, p1^2 = m1^2, ubar(p2) p2-slash = m2 ubar(p2), p1-slash u(p1) = m1 u(p1). DiracSimplify moves p1-slash to the right and p2-slash to the left and uses the Dirac equation; the other momenta should be written in terms of p1 and p2 (q -&gt; p2 - p1).</title>
+<rect class="box" x="541" y="1453.3" width="76.1" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="546" y="1465.3" font-size="11" fill="#424a53">SpinorChain</text></g>
+<g><title>LorentzMetric: LorentzMetric[μ, ν] is the metric g^μν (symmetric; g^μ_μ = d = SpacetimeDimension; abstract indices, no components).</title>
+<rect class="box" x="621.1" y="1453.3" width="84.6" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="626.1" y="1465.3" font-size="11" fill="#424a53">LorentzMetric</text></g>
 <g><title>ScalarProduct: ScalarProduct[p, q] is the Minkowski scalar product p·q (symmetric and bilinear; ScalarProduct[p, p] = p^2).</title>
-<rect class="box" x="683.2" y="1453.3" width="85.9" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="688.2" y="1465.3" font-size="11" fill="#424a53">ScalarProduct</text></g>
+<rect class="box" x="541" y="1473.3" width="85.9" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="546" y="1485.3" font-size="11" fill="#424a53">ScalarProduct</text></g>
 <g><title>SpacetimeDimension: SpacetimeDimension is the dimension d of the Dirac algebra (g^μ_μ = d); IntegrateOneLoop and ExpandParameterIntegrals set d = 4 - 2ϵ.</title>
-<rect class="box" x="521" y="1473.3" width="126.2" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="526" y="1485.3" font-size="11" fill="#424a53">SpacetimeDimension</text></g>
-<g><title>SimplexIntegral: SimplexIntegral[f, {x1, ..., xn}] is the inert Feynman-parameter integral ∫_0^1 dx1 ... dxn δ(1 - x1 - ... - xn) f. DifferentiateUnderIntegral differentiates under the integral sign, ReduceParameterIntegrals does it in closed form where possible, N evaluates it by NIntegrate over the unit cube, with Δ - i0: the logarithms and non-integer powers of a base that is negative somewhere (above a threshold) are Log|b| - iπ and |b|^a e^(-iπ a) there; N does not evaluate a power &lt;= -1 of a base that changes sign in the region (with Δ - i0 the integral is finite, but NIntegrate cannot integrate the pole): SimplexIntegral::threshold and Indeterminate.</title>
-<rect class="box" x="651.2" y="1473.3" width="95.8" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="656.2" y="1485.3" font-size="11" fill="#424a53">SimplexIntegral</text></g>
+<rect class="box" x="630.9" y="1473.3" width="126.2" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="635.9" y="1485.3" font-size="11" fill="#424a53">SpacetimeDimension</text></g>
 <g><title>FeynmanDenominator: FeynmanDenominator[q, m] is the Minkowski propagator denominator 1/(q^2 - m^2 + i0).</title>
-<rect class="box" x="521" y="1493.3" width="132.7" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="526" y="1505.3" font-size="11" fill="#424a53">FeynmanDenominator</text></g>
-<g><title>ParameterIntegral: ParameterIntegral[f, x] is the inert integral ∫_0^1 dx f (exact in d: f may contain ϵ). DifferentiateUnderIntegral differentiates under the integral sign, ReduceParameterIntegrals does it in closed form where possible, N evaluates it by NIntegrate (N[expr, n] to n digits), with Δ - i0: the logarithms and non-integer powers of a base that is negative somewhere (above a threshold) are Log|b| - iπ and |b|^a e^(-iπ a) there, the interval split at the real roots of the bases; N does not evaluate a power &lt;= -1 of a base with a root inside the interval (with Δ - i0 the integral is finite, but NIntegrate cannot integrate the pole): ParameterIntegral::threshold and Indeterminate.</title>
-<rect class="box" x="657.7" y="1493.3" width="109.1" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="662.7" y="1505.3" font-size="11" fill="#424a53">ParameterIntegral</text></g>
+<rect class="box" x="541" y="1493.3" width="132.7" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="546" y="1505.3" font-size="11" fill="#424a53">FeynmanDenominator</text></g>
 <g><title>MinkowskiLoopIntegral: MinkowskiLoopIntegral[f, {k}] is the inert one-loop integral of f over the loop momentum k with the measure μ^(2ϵ) (e^γE/(4π))^ϵ ∫ d^dk/(2π)^d in Minkowski space, d = 4 - 2ϵ (μ = RenormalizationScale; MS-bar); f is a product of FeynmanDenominator factors (integer powers; a negative power is a numerator) and of a numerator polynomial in k (slashed momenta, four-vectors, scalar products, Dirac products and traces). DiracSimplify simplifies its integrand, IntegrateOneLoop evaluates it.</title>
-<rect class="box" x="521" y="1513.3" width="134.7" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
-<text x="526" y="1525.3" font-size="11" fill="#424a53">MinkowskiLoopIntegral</text></g>
+<rect class="box" x="541" y="1513.3" width="134.7" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="546" y="1525.3" font-size="11" fill="#424a53">MinkowskiLoopIntegral</text></g>
+<g><title>SimplexIntegral: SimplexIntegral[f, {x1, ..., xn}] is the inert Feynman-parameter integral ∫_0^1 dx1 ... dxn δ(1 - x1 - ... - xn) f. DifferentiateUnderIntegral differentiates under the integral sign, ReduceParameterIntegrals does it in closed form where possible, N evaluates it by NIntegrate over the unit cube, with Δ - i0: the logarithms and non-integer powers of a base that is negative somewhere (above a threshold) are Log|b| - iπ and |b|^a e^(-iπ a) there; N does not evaluate a power &lt;= -1 of a base that changes sign in the region (with Δ - i0 the integral is finite, but NIntegrate cannot integrate the pole): SimplexIntegral::threshold and Indeterminate.</title>
+<rect class="box" x="541" y="1533.3" width="95.8" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="546" y="1545.3" font-size="11" fill="#424a53">SimplexIntegral</text></g>
+<g><title>ParameterIntegral: ParameterIntegral[f, x] is the inert integral ∫_0^1 dx f (exact in d: f may contain ϵ). DifferentiateUnderIntegral differentiates under the integral sign, ReduceParameterIntegrals does it in closed form where possible, N evaluates it by NIntegrate (N[expr, n] to n digits), with Δ - i0: the logarithms and non-integer powers of a base that is negative somewhere (above a threshold) are Log|b| - iπ and |b|^a e^(-iπ a) there, the interval split at the real roots of the bases; N does not evaluate a power &lt;= -1 of a base with a root inside the interval (with Δ - i0 the integral is finite, but NIntegrate cannot integrate the pole): ParameterIntegral::threshold and Indeterminate.</title>
+<rect class="box" x="640.8" y="1533.3" width="109.1" height="16" rx="5" fill="#ffffff" stroke="#c965d9" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="645.8" y="1545.3" font-size="11" fill="#424a53">ParameterIntegral</text></g>
 </svg>

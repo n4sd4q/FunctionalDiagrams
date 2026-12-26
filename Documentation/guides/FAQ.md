@@ -20,6 +20,7 @@ that give the same results. For the fermions with a two-body interaction of the 
 | full vertex F(x₁, x₂; x₃, x₄) | the fourth derivative of the 1PI action with respect to the means | `PerturbativeFullVertex[Z0, interaction,`<br>`n, {psi, psibar}, {x1, x2, x3, x4},`<br>`G0 -> G]` |
 | vertex of the density Λ(x₁, x₂; z) | −δG⁻¹(x₁, x₂)/δU(z), U coupled to the density | `PerturbativeDensityVertex[Z0, interaction,`<br>`n, {psi, psibar}, {x1, x2, z},`<br>`G0 -> G]` |
 | 2PI effective action Γ[G] | Legendre transform of −log Z in the two-point source | `EffectiveAction2PI[Phi, G0 -> G]` |
+| value of a diagram on a grid | a sum, over the internal points, of a product of matrices, one for each line ([example](From-Diagrams-to-Numbers.md)) | `DiagramEinsum[Sigma, {x, y}]` |
 
 The effective actions are written out in [Conventions](Conventions.md#effective-actions). The
 [map of the functions](https://n4sd4q.github.io/FunctionalDiagrams/Documentation/function_map.html) places every

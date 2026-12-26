@@ -1,0 +1,1 @@
+DiagramEinsum[OrderPart[sigmaG, V, 1], {x, y}]
