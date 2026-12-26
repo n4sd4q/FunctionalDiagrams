@@ -2547,8 +2547,16 @@ self-energy:
 \extext{diagram_einsum}
 The rule is an argument of \pkg{Einsum} of the package Summa (\url{https://n4sd4q.github.io/Summa/}), followed by the arrays of the
 lines in their order. With a matrix \pkg{g} for $G$, \pkg{g[[i, j]]} being $G(x_i,x_j)$, and a grid of step $h$, the value of a term is
-the contraction multiplied by its weight and by $h^n$, where $n$ is the number of internal labels; $\delta(x-y)$ is the identity matrix
-divided by $h$. The value of a propagator at equal times, on the diagonal of
+the contraction multiplied by its weight and by a factor $h$ for each internal label; $\delta(x-y)$ is the identity matrix
+divided by $h$. For the two terms above, with \pkg{n} points and a matrix \pkg{v} for $V$:
+\begin{code}
+Total[#Weight h^Length[#Internal] Einsum[#Rule, Sequence @@ (#Lines /.
+     {G -> g, V -> v, DeltaFunction -> IdentityMatrix[n]/h})] & /@
+  DiagramEinsum[OrderPart[sigmaG, V, 1], {x, y}]]
+\end{code}
+The value of a term without lines is its weight. The arguments of a line are labels, without fixed values: a propagator for each
+spin has a name of its own, \pkg{Gup[x, y]} and not \pkg{G[x, up, y, up]}, and a coupling is a symbol or a \pkg{Subscript},
+\pkg{Subscript[U, 1]} and not \pkg{U[1]}. The external labels are symbols, not numbers. The value of a propagator at equal times, on the diagonal of
 \pkg{g}, has to be chosen as for the convergence factors of section~\ref{sec:matsubara-conventions}. A term that is not an
 Einstein sum gives a message and \pkg{\$Failed} (section~\ref{sec:troubleshooting}). A list of expressions gives the list of
 their results.
@@ -3547,7 +3555,7 @@ zero-dimensional theory.
   \pkg{::loopnames}, \pkg{::loops}, a value of \opt{LoopMomenta} that is not a list, or that gives fewer names than
   loops; \pkg{::convergence}, a value of \opt{ConvergenceFactor} other than 1, $-1$ and 0.
 \item Invalid input of \fnref{DiagramEinsum}, with the result \pkg{\$Failed}: \pkg{DiagramEinsum::externals}, external labels
-  that are not a list of different labels; \pkg{::label}, a label that is neither external nor integrated; \pkg{::absent},
+  that are not a list of different labels, or are numbers; \pkg{::label}, a label that is neither external nor integrated; \pkg{::absent},
   \pkg{::free}, an external or an integrated label that is in no line of a term; \pkg{::grassmann}, a term with Grassmann sources
   or fields; \pkg{::factor}, a factor that is neither a line nor a constant, such as $1/G(x,y)$.
 \item \pkg{EvaluateMatsubara::conv}: a frequency sum that depends on the convergence factor, with no line at equal times

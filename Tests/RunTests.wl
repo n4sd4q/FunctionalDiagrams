@@ -719,6 +719,9 @@ check["closed loops at a local vertex (Hubbard)", ClosedLoopCount[IntegralOver[G
 check["skeleton vacuum diagrams are the 2PI ones", Length[DiagramTerms[SkeletonDiagrams[vacuumPhi4, {}, {D0}]]], 2];
 check["a Grassmann source squared vanishes", SimplifyDiagrams[eta[x] eta[x] f[x]], 0];
 check["powers of a delta between external labels", SimplifyDiagrams[DeltaFunction[a, b]^2 (f[a] - f[b])], 0];
+DeclareDiscreteIndexValues[{surplusUp, surplusDown}];
+check["a power of a delta between external labels: a point, and an index with a fixed value", DiagramTerms /@ {DeltaFunction[a, b]^2, DeltaFunction[a, surplusUp]^2},
+  {{DeltaFunction[a, a] DeltaFunction[a, b]}, {DeltaFunction[a, surplusUp]}}];
 check["an unknown value of \"Statistics\": a message", quietCheck[ParquetDecomposition[0, {a, b, c, d}, {G}, "Statistics" -> "boson"], "message"],
   "message"];
 check["tree expansion with one label: a message", quietCheck[ConnectedFunctionFromVertices[{a}], "message"], "message"];
@@ -1320,7 +1323,18 @@ check["Einstein sums: a coupling at a point, a local vertex, a blob, a delta fun
    <|gridCoupling -> gridArray[1], gridV3 -> gridArray[3], gridBlob -> gridArray[4], gridG -> gridArray[2], DeltaFunction -> IdentityMatrix[gridPoints]|>],
   {2, True, True}];
 
+(* delta functions between external labels, more than those that join them: on a grid of step 1/2 each one is twice the identity *)
+check["Einstein sums: a power and a triangle of delta functions between external labels", einsumComparison[#1, #2,
+    <|DeltaFunction -> 2 IdentityMatrix[gridPoints], gridG -> gridArray[2], gridL3 -> gridArray[3]|>] & @@@
+   {{DeltaFunction[a, b]^2, {a, b}}, {DeltaFunction[a, b]^3 gridG[a, b], {a, b}},
+    {DeltaFunction[a, b] DeltaFunction[b, c] DeltaFunction[a, c] gridL3[a, b, c], {a, b, c}}}, ConstantArray[{1, True, True}, 3]];
+check["Einstein sums: an external label with the name of an integration variable", einsumComparison[
+   IntegralOver[gridG[DummyVariable[1, 1], z] gridG[z, w] gridG[w, x], {z, w}], {DummyVariable[1, 1], x}, <|gridG -> gridArray[2]|>], {1, True, True}];
+
 (* what is not an Einstein sum *)
+checkMessage[DiagramEinsum[gridG[x, y] K[a, b], {x, y}], "Einstein sums: a kernel K with labels of its own is not a weight", DiagramEinsum::label, $Failed];
+checkMessage[DiagramEinsum[IntegralOver[gridG[DummyVariable[1, 1], z] gridG[z, x], {z}], {x}],
+  "Einstein sums: a label with the name of an integration variable, not integrated", DiagramEinsum::label, $Failed];
 checkMessage[DiagramEinsum[IntegralOver[gridG[x, z] gridG[z, a], {z}], {x}], "Einstein sums: a label neither external nor integrated", DiagramEinsum::label, $Failed];
 checkMessage[DiagramEinsum[gridG[1, 2], {}], "Einstein sums: a line without any label of the diagram is not a weight", DiagramEinsum::label, $Failed];
 checkMessage[DiagramEinsum[gridG[x, y] + gridG[x, x], {x, y}], "Einstein sums: an external label missing in one term", DiagramEinsum::absent, $Failed];
@@ -1329,8 +1343,8 @@ checkMessage[DiagramEinsum[IntegralOver[gridG0[x, z] gridEta[z], {z}], {x}], "Ei
 checkMessage[DiagramEinsum[gridPsib[x] ** gridPsi[x], {x}], "Einstein sums: Grassmann fields left", DiagramEinsum::grassmann, $Failed];
 check["Einstein sums: factors that are neither lines nor constants", messageAndValue[DiagramEinsum[#, {x, y}], DiagramEinsum::factor] & /@
    {1/gridG[x, y], x gridG[x, y], Exp[gridG[x, y]], gridG[x + 1, y], Log[IntegralOver[gridG[x, z] gridG[z, y], {z}]]}, ConstantArray[{True, $Failed}, 5]];
-check["Einstein sums: external labels that are not a list of different labels", messageAndValue[DiagramEinsum[gridG[x, y], #], DiagramEinsum::externals] & /@
-   {{x, y, x}, x}, ConstantArray[{True, $Failed}, 2]];
+check["Einstein sums: external labels that are not a list of different labels, or are numbers", messageAndValue[DiagramEinsum[gridG[x, y], #], DiagramEinsum::externals] & /@
+   {{x, y, x}, x, {1, 2}}, ConstantArray[{True, $Failed}, 3]];
 
 
 section["dimensional regularization: integrands of the diagrams"];

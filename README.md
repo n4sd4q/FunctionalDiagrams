@@ -238,7 +238,7 @@ sums are compared with a direct summation over the frequencies and with the cutt
 integration in non-integer dimension, and both with textbook results; the density response to second order in *U*, from the forty-five
 diagrams of its proper part and their frequency sums, with the exact diagonalisation of the Hubbard model on two sites. To fifth order the self-energy has as many diagrams as
 their enumeration requires ([Kugler, 2018](https://doi.org/10.1103/PhysRevE.98.023303)). The code printed in the showcase, in the guides and on
-this page gives what is shown after it; the test suite (`Tests/RunTests.wl`, 917 tests) passes.
+this page gives what is shown after it; the test suite (`Tests/RunTests.wl`, 922 tests) passes.
 
 ## Related software
 
