@@ -100,15 +100,19 @@ integrateDeltaFunctionsInTerm[diagramTerm[c0_, o0_, d0_]] := Module[{c = c0, o =
    normalizeExternalDeltas[diagramTerm[c, o, d]]];
 
 (* Delta functions between labels that are not integrated over: the labels of a class joined by deltas are replaced,
-   everywhere else in the term, by the first of them in canonical order; delta(a, b) f(a, b) = delta(a, b) f(a, a). *)
+   everywhere else in the term, by the first of them in canonical order; delta(a, b) f(a, b) = delta(a, b) f(a, a). A delta
+   more than those that join the class, as in a power, is one of these factors: delta(a, b)^2 = delta(a, b) delta(a, a), as
+   when a or b is integrated; it is 1 if the class has a discrete value *)
 normalizeExternalDeltas[t : diagramTerm[c_, o_, d_]] := If[FreeQ[c, DeltaFunction], t, Module[{factors = expandIntegerPowers[factorList[c]], positions, classes, rules},
    positions = Select[Range[Length[factors]], Head[factors[[#]]] === DeltaFunction && Length[factors[[#]]] == 2 &&
        factors[[#, 1]] =!= factors[[#, 2]] && FreeQ[factors[[#]], Alternatives @@ d] &];
    If[positions === {}, t,
     classes = Sort /@ mergeOverlapping[{}, Table[List @@ factors[[p]], {p, positions}]];
     rules = Flatten[Table[(# -> First[cl] &) /@ Rest[cl], {cl, classes}]];
-    diagramTerm[((Times @@ Delete[factors, List /@ positions]) /. rules) Times @@ Flatten[Table[DeltaFunction[First[cl], m], {cl, classes}, {m, Rest[cl]}]],
+    diagramTerm[((Times @@ Delete[factors, List /@ positions]) /. rules) Times @@ Flatten[Table[DeltaFunction[First[cl], m], {cl, classes}, {m, Rest[cl]}]] *
+       Times @@ (surplusDeltas[#, Count[positions, p_ /; MemberQ[#, factors[[p, 1]]]] - Length[#] + 1] & /@ classes),
      o /. rules, d]]]];
+surplusDeltas[class_, n_] := If[n === 0 || AnyTrue[class, discreteIndexValueQ], 1, DeltaFunction[First[class], First[class]]^n];
 
 (* ========================================================================= *)
 (*  5. The functional derivative                                             *)
@@ -463,7 +467,7 @@ canonicalTermListAt[terms_List, depth_] := Module[{keys = MapIndexed[copyKey[#1,
 Scan[Function[f, f[expressions_List, arguments___] := (f[#, arguments] & /@ expressions)],
   {FunctionalDerivative, SimplifyDiagrams, DiagramTerms, OrderPart, ConnectedDiagrams, DropVacuumBubbles, DropClosedLoops,
    ParticleIrreducibleDiagrams, SkeletonDiagrams, AmputateExternalLegs, ReducibleDiagrams, IrreducibleDiagrams, EvaluateMatsubara,
-   DiagramIntegrand, DiagramPlot, DiagramToTikZ, ExpressionToLaTeX}];
+   DiagramIntegrand, DiagramEinsum, DiagramPlot, DiagramToTikZ, ExpressionToLaTeX}];
 
 (* "MaximumOrder" -> {x, n}: only the orders 0 to n in x of the result (OrderPart[result, x, Range[0, n]]), the terms of
    higher order dropped after each derivative. This needs derivatives that never lower the order of a term: x a coupling,

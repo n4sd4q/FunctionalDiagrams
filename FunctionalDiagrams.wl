@@ -153,6 +153,9 @@ CheckCuttingRules::usage = "CheckCuttingRules[diagrams, externals, rules, w -> o
 ZeroTemperatureLimit::usage = "ZeroTemperatureLimit[expr] is the limit T -> 0 of the statistical factors: n_F(e) -> UnitStep[-e], n_B(e) -> -UnitStep[-e], and their derivatives give derivatives of EnergyDelta (n_F'(e) -> -EnergyDelta[e]). n_F(0) = 1/2 at every temperature, while UnitStep[0] = 1: substitute an energy that may vanish before taking the limit. The terms of the sums of logarithms go as Temperature Log[1 - FermiFunction[e]] -> e UnitStep[-e] and Temperature Log[1 + BoseFunction[e]] -> 0.";
 Temperature::usage = "Temperature is the temperature T of the statistical factors, n_F(e) = 1/(e^(e/Temperature) + 1) (FermiFunction) and n_B(e) = 1/(e^(e/Temperature) - 1) (BoseFunction). It appears explicitly only in the sums of logarithms of MatsubaraSum and in the traces Tr ln of EvaluateMatsubara: T Sum_n e^(I \[Omega]_n 0+) ln(a - I \[Omega]_n) = -Temperature Log[1 - FermiFunction[a]] = T ln(1 + e^(-a/T)), minus the grand potential of one level (\[CapitalOmega] = -Tr ln(-G0^-1) per level).";
 
+(* ------------------------------------------------ evaluation: Einstein sums on a grid *)
+DiagramEinsum::usage = "DiagramEinsum[diagrams, {x, y, ...}] writes each term of a sum of diagrams with the external labels x, y, ... ({} for a vacuum diagram) as an Einstein sum, for its evaluation on a grid: a list of associations <|\"Weight\" -> w, \"Rule\" -> {{x, z}, {z, y}, ...} -> {x, y, ...}, \"Lines\" -> {G0, V, ...}, \"Internal\" -> {z, ...}|>. \"Lines\" are the heads of the factors that depend on labels (propagators, interaction lines, vertices, delta functions; a power is a repeated factor), \"Rule\" has the labels of each one, in the order of its arguments, and the external labels, \"Internal\" are the integrated labels, and \"Weight\" is the coefficient of the term in the expression, with its couplings (not the weight written beside a picture). The rule is an argument of Einsum of the package Summa: with a matrix g, g[[i, j]] = G0[x_i, x_j], for each head, n points and a step h of the grid, a self-energy is the sum of #Weight h^Length[#Internal] Einsum[#Rule, Sequence @@ (#Lines /. {G0 -> g, V -> v, DeltaFunction -> IdentityMatrix[n]/h})] over the terms; the value of a term without lines is its weight. A term that is not an Einstein sum (a label that is neither external nor integrated, an external or integrated label in no line, Grassmann sources or fields) gives a message and $Failed.";
+
 (* ------------------------------------------------ evaluation: dimensional regularisation *)
 ScalarPropagator::usage = "ScalarPropagator[q, m] is the Euclidean scalar propagator 1/(q^2 + m^2) of a line with momentum q (a linear combination of momenta) and mass m (0 for a massless line); ScalarPropagator[q, m]^a is 1/(q^2 + m^2)^a, with a any power (massless lines get powers a + b - 2 + \[Epsilon] from the one-loop integrals inside them).";
 MomentumSquared::usage = "MomentumSquared[q] is the square q^2 of a momentum q, a linear combination of momenta (c p gives c^2 p^2 for a single momentum p and a number c).";
@@ -509,15 +512,19 @@ integrateDeltaFunctionsInTerm[diagramTerm[c0_, o0_, d0_]] := Module[{c = c0, o =
    normalizeExternalDeltas[diagramTerm[c, o, d]]];
 
 (* Delta functions between labels that are not integrated over: the labels of a class joined by deltas are replaced,
-   everywhere else in the term, by the first of them in canonical order; delta(a, b) f(a, b) = delta(a, b) f(a, a). *)
+   everywhere else in the term, by the first of them in canonical order; delta(a, b) f(a, b) = delta(a, b) f(a, a). A delta
+   more than those that join the class, as in a power, is one of these factors: delta(a, b)^2 = delta(a, b) delta(a, a), as
+   when a or b is integrated; it is 1 if the class has a discrete value *)
 normalizeExternalDeltas[t : diagramTerm[c_, o_, d_]] := If[FreeQ[c, DeltaFunction], t, Module[{factors = expandIntegerPowers[factorList[c]], positions, classes, rules},
    positions = Select[Range[Length[factors]], Head[factors[[#]]] === DeltaFunction && Length[factors[[#]]] == 2 &&
        factors[[#, 1]] =!= factors[[#, 2]] && FreeQ[factors[[#]], Alternatives @@ d] &];
    If[positions === {}, t,
     classes = Sort /@ mergeOverlapping[{}, Table[List @@ factors[[p]], {p, positions}]];
     rules = Flatten[Table[(# -> First[cl] &) /@ Rest[cl], {cl, classes}]];
-    diagramTerm[((Times @@ Delete[factors, List /@ positions]) /. rules) Times @@ Flatten[Table[DeltaFunction[First[cl], m], {cl, classes}, {m, Rest[cl]}]],
+    diagramTerm[((Times @@ Delete[factors, List /@ positions]) /. rules) Times @@ Flatten[Table[DeltaFunction[First[cl], m], {cl, classes}, {m, Rest[cl]}]] *
+       Times @@ (surplusDeltas[#, Count[positions, p_ /; MemberQ[#, factors[[p, 1]]]] - Length[#] + 1] & /@ classes),
      o /. rules, d]]]];
+surplusDeltas[class_, n_] := If[n === 0 || AnyTrue[class, discreteIndexValueQ], 1, DeltaFunction[First[class], First[class]]^n];
 
 (* ========================================================================= *)
 (*  5. The functional derivative                                             *)
@@ -872,7 +879,7 @@ canonicalTermListAt[terms_List, depth_] := Module[{keys = MapIndexed[copyKey[#1,
 Scan[Function[f, f[expressions_List, arguments___] := (f[#, arguments] & /@ expressions)],
   {FunctionalDerivative, SimplifyDiagrams, DiagramTerms, OrderPart, ConnectedDiagrams, DropVacuumBubbles, DropClosedLoops,
    ParticleIrreducibleDiagrams, SkeletonDiagrams, AmputateExternalLegs, ReducibleDiagrams, IrreducibleDiagrams, EvaluateMatsubara,
-   DiagramIntegrand, DiagramPlot, DiagramToTikZ, ExpressionToLaTeX}];
+   DiagramIntegrand, DiagramEinsum, DiagramPlot, DiagramToTikZ, ExpressionToLaTeX}];
 
 (* "MaximumOrder" -> {x, n}: only the orders 0 to n in x of the result (OrderPart[result, x, Range[0, n]]), the terms of
    higher order dropped after each derivative. This needs derivatives that never lower the order of a term: x a coupling,
@@ -8905,6 +8912,69 @@ kernelDerivative[f : OperatorKernel[a_][_, _], source : _[_]] /; ! FreeQ[a, Head
   (Message[FunctionalDiagrams::opsource, userForm[a], Head[source], userForm[f]]; 0);
 
 (* ========================================================================= *)
+(*  22. Diagrams as Einstein sums                                            *)
+(*                                                                           *)
+(*  A diagram evaluated on a grid is a sum, over its internal points, of a   *)
+(*  product of arrays, one for each line: DiagramEinsum reads the indices of *)
+(*  the arrays from the labels of the lines. It gives data, in the form      *)
+(*  {{x, z}, {z, y}} -> {x, y} of Einsum (package Summa), and loads nothing. *)
+(* ========================================================================= *)
+
+DiagramEinsum::externals = "`1` is not a list of external labels, all different and none of them a number: use {x, y, ...}, or {} for a vacuum diagram.";
+DiagramEinsum::label = "The label `1` of `2` is neither external nor integrated: add it to the external labels, or integrate over it with IntegralOver. An index with a fixed value belongs in the name: Gup[x, y] and not G[x, up, y, up], U1 or Subscript[U, 1] and not U[1].";
+DiagramEinsum::absent = "The external label `1` is in no line of the term `2`.";
+DiagramEinsum::free = "The integration variable `1` is in no line of the term `2`: its integral is a volume, not a contraction.";
+DiagramEinsum::grassmann = "The term `1` contains Grassmann-odd factors, `2`: only diagrams with the sources set to zero (SetSourcesToZero) are Einstein sums.";
+DiagramEinsum::factor = "The factor `1` is neither a line, that is a function of labels or a positive integer power of it, nor a constant.";
+
+(* the terms as they are written, once the products are expanded and the delta functions of integrated labels are gone. They
+   are not brought to the canonical form, which takes most of the time of a long sum: a result of the package has it
+   already, and the value of a sum does not depend on it. The first term that is not an Einstein sum stops the reading,
+   since a sum without one of its terms would be a wrong number *)
+DiagramEinsum[e_, externals_List] /; ! hasDuplicatesQ[externals] && NoneTrue[externals, NumericQ] :=
+  Catch[einsumTerm[namedDummies[#, externals], externals] & /@ rawTermsOf[e], einsumFailure];
+DiagramEinsum[_, externals_] := (Message[DiagramEinsum::externals, externals]; $Failed);
+
+(* the working names of the integration variables replaced by z1, z2, ... in the order of the integral: those of a result
+   of the package come back. A name that the term or the external labels have for a point not integrated over is left out *)
+namedDummies[t : diagramTerm[_, _, {}], _] := t;
+namedDummies[diagramTerm[c_, o_, d_], externals_List] := With[{taken = Complement[Cases[{c, o, externals}, _DummyVariable, Infinity], d]},
+  With[{names = Take[Complement[Table[DummyVariable[1, k], {k, Length[d] + Length[taken]}], taken], Length[d]]},
+   With[{rules = Dispatch[Thread[d -> names]]}, diagramTerm[c /. rules, o /. rules, names]]]];
+
+SetAttributes[einsumFail, HoldFirst];
+einsumFail[message_, arguments__] := (Message[message, arguments]; Throw[$Failed, einsumFailure]);
+
+einsumTerm[t : diagramTerm[c_, o_, d_], externals_List] := Module[{labels = Join[externals, d], factors, lineQ, lines, used, missing},
+   If[o =!= {}, einsumFail[DiagramEinsum::grassmann, userForm[termToExpression[t]], o]];
+   factors = expandIntegerPowers[factorList[c]];
+   lineQ = einsumLineQ[#, labels] & /@ factors;
+   lines = Pick[factors, lineQ];
+   used = Union @@ (List @@@ lines);
+   missing = Select[labels, ! MemberQ[used, #] &];
+   If[missing =!= {}, With[{l = First[missing]},
+     If[MemberQ[externals, l], einsumFail[DiagramEinsum::absent, l, userForm[termToExpression[t]]],
+      einsumFail[DiagramEinsum::free, l, userForm[termToExpression[t]]]]]];
+   <|"Weight" -> Times @@ Pick[factors, lineQ, False], "Rule" -> (List @@@ lines) -> externals, "Lines" -> Head /@ lines, "Internal" -> d|>];
+
+(* True for a line, False for a constant, which goes in the weight. Any function that is not built in is taken for a line,
+   also when none of its arguments is a label of the diagram: a mistyped or forgotten label gives a message, and is not
+   hidden in the weight. C and K, which the kernel only uses as names of constants, count as functions of the user *)
+einsumLineQ[f_, labels_List] := Which[
+   MemberQ[labels, f], einsumFail[DiagramEinsum::factor, f],
+   AtomQ[f], False,
+   lineShapeQ[f, labels], With[{unknown = Select[List @@ f, ! MemberQ[labels, #] &]}, Which[
+      unknown === {}, True,
+      MatchQ[First[unknown], _?AtomQ | _DummyVariable], einsumFail[DiagramEinsum::label, First[unknown], userForm[f]],
+      True, einsumFail[DiagramEinsum::factor, userForm[f]]]],
+   FreeQ[f, Alternatives @@ labels] && FreeQ[f, h_[__] /; ! builtinHeadQ[h]], False,
+   True, einsumFail[DiagramEinsum::factor, userForm[f]]];
+lineShapeQ[f_, labels_List] := Length[f] > 0 && (! builtinHeadQ[Head[f]] || SubsetQ[labels, List @@ f]) && ! MemberQ[$compositeHeads, Head[f]];
+builtinHeadQ[C | K] := False;
+builtinHeadQ[h_Symbol] := Context[h] === "System`";
+builtinHeadQ[_] := False;
+
+(* ========================================================================= *)
 (*  21. Load-time check and banner                                           *)
 (* ========================================================================= *)
 
@@ -8929,7 +8999,7 @@ $publicNames = {"IntegralOver", "DeltaFunction", "GrassmannProduct", "DummyVaria
    "InfraredRearrangedIntegral", "MassInsertion", "BetaFunctionFromZ", "AnomalousDimensionFromZ",
    "GammaMatrix", "SlashedMomentum", "DiracProduct", "DiracTrace", "SpinorChain", "LorentzMetric", "FourVector", "ScalarProduct", "SpacetimeDimension", "DiracSimplify", "DiracOrder", "QEDIntegrand", "FeynmanDenominator", "MinkowskiLoopIntegral", "IntegrateOneLoop", "SimplexIntegral", "ParameterIntegral", "ReduceParameterIntegrals", "CombineParameterIntegrals", "ExpandParameterIntegrals", "DifferentiateUnderIntegral", "VertexFormFactors",
    "EffectiveAction2PI", "EffectiveAction1PI", "TraceLog", "OperatorTrace", "OperatorKernel", "ExpandTrace", "LegendreTransform",
-   "LegendrePropagator", "SelfEnergyFunctional", "ZeroDimensionalValue", "SuperfieldComponents",
+   "LegendrePropagator", "SelfEnergyFunctional", "ZeroDimensionalValue", "SuperfieldComponents", "DiagramEinsum",
    "FunctionalDiagramsUpdateCheck"};
 With[{bad = Select[$publicNames, With[{sym = Symbol[#]}, Context[sym]] =!= "FunctionalDiagrams`" &]},
   If[bad =!= {}, Message[FunctionalDiagrams::clash, bad]]];

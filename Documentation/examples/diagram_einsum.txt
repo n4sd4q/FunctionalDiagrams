@@ -1,0 +1,1 @@
+{<|"Weight" -> 1, "Rule" -> {{x, y}, {DummyVariable[1, 1], DummyVariable[1, 1]}, {x, DummyVariable[1, 1]}} -> {x, y}, "Lines" -> {DeltaFunction, G, V}, "Internal" -> {DummyVariable[1, 1]}|>, <|"Weight" -> -1, "Rule" -> {{x, y}, {x, y}} -> {x, y}, "Lines" -> {G, V}, "Internal" -> {}|>}

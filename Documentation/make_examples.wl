@@ -356,6 +356,7 @@ example["sigma_cutting_rules", "CuttingRuleImaginaryPart[OrderPart[sigmaG, V, 2]
 example["check_cutting_rules", "{CheckCuttingRules[OrderPart[sigmaG, V, 2],
    {y -> {k, I w}, x -> {-k, -I w}}, rules, w -> omega],
  CheckCuttingRules[bubble, {b -> {q, I nu}, a -> {-q, -I nu}}, rules, nu -> omega]}", "Text"];
+example["diagram_einsum", "DiagramEinsum[OrderPart[sigmaG, V, 1], {x, y}]", "Text"];
 example["fock_insertion", "fockInsertion = IntegralOver[G0[x, u] G0[u, v] G0[v, y] V[x, y] V[u, v], {u, v}]", "Pictures", {x, y}];
 example["double_pole_diagram", "EvaluateMatsubara[fockInsertion, {y -> {k, I w}, x -> {-k, -I w}}, rules,
   \"LoopMomenta\" -> {p1, p2}]", "Formula", {}, "Subscripts" -> {v}, "Names" -> energyNames];

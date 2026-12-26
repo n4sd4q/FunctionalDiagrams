@@ -719,6 +719,9 @@ check["closed loops at a local vertex (Hubbard)", ClosedLoopCount[IntegralOver[G
 check["skeleton vacuum diagrams are the 2PI ones", Length[DiagramTerms[SkeletonDiagrams[vacuumPhi4, {}, {D0}]]], 2];
 check["a Grassmann source squared vanishes", SimplifyDiagrams[eta[x] eta[x] f[x]], 0];
 check["powers of a delta between external labels", SimplifyDiagrams[DeltaFunction[a, b]^2 (f[a] - f[b])], 0];
+DeclareDiscreteIndexValues[{surplusUp, surplusDown}];
+check["a power of a delta between external labels: a point, and an index with a fixed value", DiagramTerms /@ {DeltaFunction[a, b]^2, DeltaFunction[a, surplusUp]^2},
+  {{DeltaFunction[a, a] DeltaFunction[a, b]}, {DeltaFunction[a, surplusUp]}}];
 check["an unknown value of \"Statistics\": a message", quietCheck[ParquetDecomposition[0, {a, b, c, d}, {G}, "Statistics" -> "boson"], "message"],
   "message"];
 check["tree expansion with one label: a message", quietCheck[ConnectedFunctionFromVertices[{a}], "message"], "message"];
@@ -1250,6 +1253,99 @@ kappa = 1/(16 Pi^2);
 plainMeasure[eps_] := (4 Pi)^eps Exp[-eps EulerGamma] (RenormalizationScale^2)^(-eps);
 (* the tadpoles A(a; m) *)
 tadpole[a_, m_] := TadpoleIntegral[a, m, eps];
+(* ------------------------------------------------------------------------- *)
+section["diagrams as Einstein sums"];
+(* DiagramEinsum (section 22 of the package) against the expression itself: every label takes the values 1, 2, 3, every head is
+   an array of random integers. gridValue puts the numbers directly in the expression, with a sum in place of each integral;
+   contraction writes out the sum that an association describes. Both give the array of the values at the external labels *)
+SeedRandom[20261226];
+gridPoints = 3;
+gridArray[rank_] := RandomInteger[{-5, 5}, ConstantArray[gridPoints, rank]];
+gridValue[e_, externals_List, arrays_] := Array[Function[Null, e /. Thread[externals -> {##}] /.
+      IntegralOver[f_, v_List] :> Total[(f /. Thread[v -> #]) & /@ Tuples[Range[gridPoints], Length[v]]] /.
+     h_Symbol[i__Integer] /; KeyExistsQ[arrays, h] :> arrays[h][[i]]], ConstantArray[gridPoints, Length[externals]]];
+gridValue[e_, {}, arrays_] := First[gridValue[e, {gridDummy}, arrays]];
+contraction[a_Association, arrays_] := Module[{indices = a["Rule"][[1]], externals = a["Rule"][[2]], value, inner},
+   value[labels_] := Sum[a["Weight"] Times @@ MapThread[Extract[arrays[#1], #2 /. labels /. Thread[a["Internal"] -> inner]] &, {a["Lines"], indices}],
+     {inner, Tuples[Range[gridPoints], Length[a["Internal"]]]}];
+   If[externals === {}, value[{}], Array[value[Thread[externals -> {##}]] &, ConstantArray[gridPoints, Length[externals]]]]];
+(* {number of terms, whether the values agree, whether they are not all zero} *)
+einsumComparison[e_, externals_List, arrays_] := With[{terms = DiagramEinsum[e, externals], direct = Expand[gridValue[e, externals, arrays]]},
+   {Length[terms], Expand[Total[contraction[#, arrays] & /@ terms]] === direct, Union[Flatten[{direct}]] =!= {0}}];
+
+check["Einstein sum of a self-energy: weight, rule, lines, internal labels", DiagramEinsum[-U^2/2 IntegralOver[gridG[x, z]^2 gridW[w, z] gridG[w, y], {z, w}], {x, y}],
+  {<|"Weight" -> -U^2/2, "Rule" -> {{x, DummyVariable[1, 1]}, {x, DummyVariable[1, 1]}, {DummyVariable[1, 2], y}, {DummyVariable[1, 2], DummyVariable[1, 1]}} -> {x, y},
+    "Lines" -> {gridG, gridG, gridG, gridW}, "Internal" -> {DummyVariable[1, 1], DummyVariable[1, 2]}|>}];
+check["Einstein sums: a constant, zero, a list of expressions", {DiagramEinsum[U Sqrt[m]/3, {}], DiagramEinsum[0, {x}], DiagramEinsum[{gridG[x, y], 2 gridG[y, x]}, {x, y}]},
+  {{<|"Weight" -> U Sqrt[m]/3, "Rule" -> {} -> {}, "Lines" -> {}, "Internal" -> {}|>}, {},
+   {{<|"Weight" -> 1, "Rule" -> {{x, y}} -> {x, y}, "Lines" -> {gridG}, "Internal" -> {}|>},
+    {<|"Weight" -> 2, "Rule" -> {{y, x}} -> {x, y}, "Lines" -> {gridG}, "Internal" -> {}|>}}}];
+
+(* the Hubbard model, a field for each spin and a local interaction, to fourth order *)
+DeclareGrassmannSource[gridEu, gridEub, gridEd, gridEdb]; DeclareDirectedPropagator[gridUp, gridDn];
+DeclareField[gridPsiu, gridEub]; DeclareField[gridPsiub, gridEu, -1]; DeclareField[gridPsid, gridEdb]; DeclareField[gridPsidb, gridEd, -1];
+gridHubbard = LuttingerWardFunctional[Exp[-IntegralOver[gridUp[x, y] gridEub[x] ** gridEu[y], {x, y}] - IntegralOver[gridDn[x, y] gridEdb[x] ** gridEd[y], {x, y}]],
+   gridU IntegralOver[gridPsiub[z] ** gridPsiu[z] ** gridPsidb[z] ** gridPsid[z], {z}], 4, {gridUp -> gridUp, gridDn -> gridDn}];
+hubbardArrays = <|gridUp -> gridArray[2], gridDn -> gridArray[2], DeltaFunction -> IdentityMatrix[gridPoints]|>;
+check["Einstein sums: the self-energy of the Hubbard model, orders 1 to 4", Table[einsumComparison[
+    OrderPart[SelfEnergy[gridHubbard, gridUp, {x, y}], gridU, n], {x, y}, hubbardArrays], {n, 4}], {{1, True, True}, {1, True, True}, {2, True, True}, {9, True, True}}];
+check["Einstein sums: the Luttinger-Ward functional of the Hubbard model, no external label",
+  Rest[einsumComparison[gridHubbard, {}, hubbardArrays]], {True, True}];
+
+(* the electron gas: the line V(x, y) is symmetric, and so is its matrix *)
+DeclareGrassmannSource[gridEta, gridEtab]; DeclareDirectedPropagator[gridG0]; DeclareSymmetric[gridV]; DeclareInteractionLine[gridV];
+DeclareField[gridPsi, gridEtab]; DeclareField[gridPsib, gridEta, -1];
+gridGasZ0 = Exp[-IntegralOver[gridG0[x, y] gridEtab[x] ** gridEta[y], {x, y}]];
+gridGasInteraction = 1/2 IntegralOver[gridV[x, y] gridPsib[x] ** gridPsib[y] ** gridPsi[y] ** gridPsi[x], {x, y}];
+gridGas = LuttingerWardFunctional[gridGasZ0, gridGasInteraction, 3, {gridG0 -> gridG0}];
+gasArrays = <|gridG0 -> gridArray[2], gridV -> (# + Transpose[#]) &[gridArray[2]], DeltaFunction -> IdentityMatrix[gridPoints]|>;
+check["Einstein sums: the self-energy of the electron gas, Hartree and Fock and second order", Table[einsumComparison[
+    OrderPart[SelfEnergy[gridGas, gridG0, {x, y}], gridV, n], {x, y}, gasArrays], {n, 2}], {{2, True, True}, {2, True, True}}];
+check["Einstein sums: the irreducible vertex of the electron gas, four external labels, orders 1 to 3", Table[Rest[einsumComparison[
+     OrderPart[IrreducibleVertex[gridGas, gridG0, {x1, x2, x3, x4}], gridV, n], {x1, x2, x3, x4}, gasArrays]], {n, 3}], ConstantArray[{True, True}, 3]];
+check["Einstein sums: the density response, two lines at each external point", Rest[einsumComparison[ConnectedCorrelationFunction[gridGasZ0,
+     {gridPsib[a], gridPsi[a], gridPsib[b], gridPsi[b]}, gridGasInteraction, 1], {a, b}, gasArrays]], {True, True}];
+check["Einstein sums: a density, one label twice in a line", einsumComparison[-gridG0[a, a], {a}, gasArrays], {1, True, True}];
+
+(* phi^4: powers of a line; and a term with a coupling that depends on the point, a local vertex, a blob and a delta function *)
+DeclareSource[gridJ]; DeclareSymmetric[gridD0]; DeclareField[gridPhi, gridJ];
+gridBoseZ0 = Exp[1/2 IntegralOver[gridJ[x] gridD0[x, y] gridJ[y], {x, y}]];
+gridPhi4 = lambda/24 IntegralOver[gridPhi[z]^4, {z}];
+boseArrays = <|gridD0 -> (# + Transpose[#]) &[gridArray[2]]|>;
+check["Einstein sums: phi^4, vacuum, two and four points", {einsumComparison[ConnectedVacuumDiagrams[gridBoseZ0, gridPhi4, 2], {}, boseArrays],
+   Rest[einsumComparison[PerturbativeCorrelationFunction[gridBoseZ0, {gridPhi[a], gridPhi[b]}, gridPhi4, 2], {a, b}, boseArrays]],
+   Rest[einsumComparison[PerturbativeCorrelationFunction[gridBoseZ0, {gridPhi[a], gridPhi[b], gridPhi[c], gridPhi[d]}, gridPhi4, 1], {a, b, c, d}, boseArrays]]},
+  {{3, True, True}, {True, True}, {True, True}}];
+DeclareLocalVertex[gridV3]; DeclareBlob[gridBlob, "\\Gamma"];
+check["Einstein sums: a coupling at a point, a local vertex, a blob, a delta function", einsumComparison[
+   DeltaFunction[a, b] IntegralOver[gridCoupling[z] gridV3[z, w, a] gridBlob[w, z, c, b] gridG[z, w]^2, {z, w}] +
+    3 lambda gridG[b, a] gridCoupling[c], {a, b, c},
+   <|gridCoupling -> gridArray[1], gridV3 -> gridArray[3], gridBlob -> gridArray[4], gridG -> gridArray[2], DeltaFunction -> IdentityMatrix[gridPoints]|>],
+  {2, True, True}];
+
+(* delta functions between external labels, more than those that join them: on a grid of step 1/2 each one is twice the identity *)
+check["Einstein sums: a power and a triangle of delta functions between external labels", einsumComparison[#1, #2,
+    <|DeltaFunction -> 2 IdentityMatrix[gridPoints], gridG -> gridArray[2], gridL3 -> gridArray[3]|>] & @@@
+   {{DeltaFunction[a, b]^2, {a, b}}, {DeltaFunction[a, b]^3 gridG[a, b], {a, b}},
+    {DeltaFunction[a, b] DeltaFunction[b, c] DeltaFunction[a, c] gridL3[a, b, c], {a, b, c}}}, ConstantArray[{1, True, True}, 3]];
+check["Einstein sums: an external label with the name of an integration variable", einsumComparison[
+   IntegralOver[gridG[DummyVariable[1, 1], z] gridG[z, w] gridG[w, x], {z, w}], {DummyVariable[1, 1], x}, <|gridG -> gridArray[2]|>], {1, True, True}];
+
+(* what is not an Einstein sum *)
+checkMessage[DiagramEinsum[gridG[x, y] K[a, b], {x, y}], "Einstein sums: a kernel K with labels of its own is not a weight", DiagramEinsum::label, $Failed];
+checkMessage[DiagramEinsum[IntegralOver[gridG[DummyVariable[1, 1], z] gridG[z, x], {z}], {x}],
+  "Einstein sums: a label with the name of an integration variable, not integrated", DiagramEinsum::label, $Failed];
+checkMessage[DiagramEinsum[IntegralOver[gridG[x, z] gridG[z, a], {z}], {x}], "Einstein sums: a label neither external nor integrated", DiagramEinsum::label, $Failed];
+checkMessage[DiagramEinsum[gridG[1, 2], {}], "Einstein sums: a line without any label of the diagram is not a weight", DiagramEinsum::label, $Failed];
+checkMessage[DiagramEinsum[gridG[x, y] + gridG[x, x], {x, y}], "Einstein sums: an external label missing in one term", DiagramEinsum::absent, $Failed];
+checkMessage[DiagramEinsum[IntegralOver[gridG[x, x], {z}], {x}], "Einstein sums: an integrated label in no line", DiagramEinsum::free, $Failed];
+checkMessage[DiagramEinsum[IntegralOver[gridG0[x, z] gridEta[z], {z}], {x}], "Einstein sums: a Grassmann source left", DiagramEinsum::grassmann, $Failed];
+checkMessage[DiagramEinsum[gridPsib[x] ** gridPsi[x], {x}], "Einstein sums: Grassmann fields left", DiagramEinsum::grassmann, $Failed];
+check["Einstein sums: factors that are neither lines nor constants", messageAndValue[DiagramEinsum[#, {x, y}], DiagramEinsum::factor] & /@
+   {1/gridG[x, y], x gridG[x, y], Exp[gridG[x, y]], gridG[x + 1, y], Log[IntegralOver[gridG[x, z] gridG[z, y], {z}]]}, ConstantArray[{True, $Failed}, 5]];
+check["Einstein sums: external labels that are not a list of different labels, or are numbers", messageAndValue[DiagramEinsum[gridG[x, y], #], DiagramEinsum::externals] & /@
+   {{x, y, x}, x, {1, 2}}, ConstantArray[{True, $Failed}, 3]];
+
 
 section["dimensional regularization: integrands of the diagrams"];
 DeclareSource[J]; DeclareSymmetric[FreePropagator]; DeclareField[phi, J];

@@ -76,7 +76,7 @@
     CheckParquetEquations,DysonSeries,ConnectedFunctionFromVertices,FullPropagator,VertexFunction,MeanField,
     ExternalSource,DrawDiagram,DiagramPlot,DiagramToTikZ,ExpressionToLaTeX,DeclareBlob,PerturbativeDensityVertex,
     LabelFunction,ExactEquation,CheckEquation,FermiFunction,BoseFunction,DeclareMatsubaraFrequency,MatsubaraSum,
-    LoopMomentum,LoopFrequency,MomentumSum,DiagramIntegrand,EvaluateMatsubara,AnalyticContinuation,RetardedImaginaryPart,
+    LoopMomentum,LoopFrequency,MomentumSum,DiagramEinsum,DiagramIntegrand,EvaluateMatsubara,AnalyticContinuation,RetardedImaginaryPart,
     EnergyDelta,CuttingRuleImaginaryPart,CheckCuttingRules,ZeroTemperatureLimit,HubbardStratonovich,IntegrateOutField,
     DiagramLoopIntegral,IntegrateLoops,LoopIntegral,ScalarPropagator,EpsilonExpand,InfraredRearrangedIntegral,
     MassInsertion,PolePart,RenormalizationScale,AnomalousDimensionFromZ,BetaFunctionFromZ,BubbleIntegral,
@@ -110,6 +110,10 @@
 % the output of the package, typeset by ExpressionToLaTeX (figures/formula_NAME.tex), with a small "out" tag
 \newtcolorbox{outputbox}{output cell, top=1pt, bottom=1pt,
   before skip=2pt, after skip=6pt}
+% an output that is neither a sum nor a formula, as Mathematica prints it (figures/NAME.txt)
+\newcommand{\outputlisting}[1]{\IfFileExists{figures/#1.txt}{\tcbinputlisting{listing only, output cell, top=2pt, bottom=2pt,
+  before skip=2pt, after skip=6pt, listing file={figures/#1.txt}, listing options={language={}, basicstyle=\ttfamily\small}}}%
+  {\textcolor{red}{[missing: \detokenize{#1}]}}}
 \newcommand{\formula}[1]{\IfFileExists{figures/formula_#1.tex}{\input{figures/formula_#1.tex}}{\text{\textcolor{red}{[missing: \detokenize{#1}]}}}}
 \newcommand{\formulasplit}[1]{\IfFileExists{figures/formula_#1_split.tex}{\input{figures/formula_#1_split.tex}}{\formula{#1}}}
 \newcommand{\formulalines}[1]{\IfFileExists{figures/formula_#1_lines.tex}{\input{figures/formula_#1_lines.tex}}{\formulasplit{#1}}}
@@ -1459,6 +1463,20 @@ the first-order change of the occupations in the Hartree and Fock terms,
 $n_F(\xi+\Sigma^{(1)})=n_F(\xi)+\Sigma^{(1)}n_F^{\prime}(\xi)+\cdots$, which the skeleton expansion in the dressed $G$
 (section~\ref{sec:lw}) takes into account. They are static; in the bubble the same insertions make the imaginary part a sum of derivatives of delta
 functions, $\delta^{\prime}(\omega-\epsilon)$ (\val{CheckDeltaPrime}), and the cutting rules follow them.
+
+\paragraph{Diagrams on a grid} The sums above need a system invariant under translations, and lines that are rational functions of the
+frequency. With any other propagator a diagram is evaluated on the points themselves: each line is a matrix, and the diagram a contraction
+of matrices, an Einstein sum over its internal points. \pkg{DiagramEinsum} writes each term in this form, so that a
+self-energy, a vertex or a functional can be computed on a small cluster or on a grid of imaginary times. The exchange
+diagram of $\Sigma^{(2)}$:
+\begin{code}
+First[DiagramEinsum[OrderPart[sigmaSkeleton, InteractionPotential, 2], {x, y}]]
+\end{code}
+\outputlisting{einsum_exchange}
+\pkg{Rule} has the labels of each line, in the order of \pkg{Lines}. On a grid of step $h$, with a matrix for $G_0$ and one
+for $V$, the diagram is the weight times $h^2$, a factor $h$ for each internal label, times the contraction. The guide
+\url{https://n4sd4q.github.io/FunctionalDiagrams/guides/from-diagrams-to-numbers.html} goes on to numbers, with the
+package Summa, and compares them with the exact answer.
 
 \paragraph{Numbers} Each of the evaluations of this section is checked against the brute-force sum of its integrand: \pkg{DiagramIntegrand}
 gives the integrand before the sums, a function of the loop frequencies, which is summed over up to $2\times40000$
@@ -4447,6 +4465,7 @@ ZeroDimensionalValue & the value of diagrams in zero dimensions\\
 \toprule
 \multicolumn{2}{@{}l}{\itshape Momentum and Matsubara frequency}\\
 EvaluateMatsubara, DiagramIntegrand & diagrams in momentum and frequency, the frequencies summed; the integrand\\
+DiagramEinsum & diagrams as Einstein sums, for their evaluation on a grid\\
 MatsubaraSum, DeclareMatsubaraFrequency & frequency sums by residues; frequencies and their statistics\\
 AnalyticContinuation, RetardedImaginaryPart, ZeroTemperatureLimit & real frequency, imaginary part, $T\to0$\\
 CuttingRuleImaginaryPart, CheckCuttingRules & the cutting rules at finite temperature\\

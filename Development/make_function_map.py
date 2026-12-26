@@ -84,8 +84,8 @@ TITLES = {'notation': 'Notation', 'declarations': 'Declarations', 'calculus': 'C
           'perturbation theory': 'Perturbation theory', 'diagram classes': 'Diagram classes',
           'functionals and vertices': 'Functionals and vertices', 'channels and the parquet': 'Channels and the parquet',
           'tree expansion': 'Tree expansion', 'pictures': 'Pictures', 'evaluation: Matsubara sums': 'Matsubara sums',
-          'evaluation: dimensional regularization': 'Dimensional regularization',
-          'evaluation: QED at one loop': 'QED at one loop',
+          'evaluation: dimensional regularisation': 'Dimensional regularisation',
+          'evaluation: QED at one loop': 'QED at one loop', 'evaluation: Einstein sums on a grid': 'Einstein sums on a grid',
           'effective actions and operator traces': 'Effective actions and operator traces', 'the package': 'The package'}
 
 
@@ -106,6 +106,8 @@ STAGE_OVERRIDE = {'TraceLog': 'write', 'OperatorTrace': 'write', 'OperatorKernel
                   'LegendreTransform': 'write', 'LegendrePropagator': 'write',
                   'HubbardStratonovich': 'write', 'IntegrateOutField': 'write', 'ZeroDimensionalValue': 'classify'}
 TRANSFORMS = {'HubbardStratonovich', 'IntegrateOutField'}
+# the groups of stage 6 with few names, drawn under another group and not in a column of their own
+BELOW = {'evaluation: Einstein sums on a grid': 'evaluation: Matsubara sums'}
 # the names of stage 3 that FunctionalDerivative itself uses, drawn beside it, and what it uses them for
 PARTNER_NOTE = {'SimplifyDiagrams': 'the canonical form', 'OrderPart': 'the orders kept'}
 
@@ -143,6 +145,8 @@ PALETTE = [('#1d5b92', '#4681bc'), ('#00b5d1', '#46e0ff'), ('#027d6e', '#10a895'
            ('#9fb911', '#c6e536'), ('#4366e8', '#7698fc'), ('#ad619f', '#d889c9'), ('#852fbc', '#b16ee5'),
            ('#ba6c00', '#ee8f1b'), ('#ce355d', '#fd6283'), ('#a82900', '#dd4c27'), ('#c04ad2', '#e08ced'),
            ('#7d8590', '#9198a1'), ('#8c6239', '#c4925f')]
+# the colour of each group: one each in the order of the package, and a group of BELOW has that of the group above it
+COLOUR = [[c for c in CATEGORIES if c not in BELOW].index(BELOW.get(cat, cat)) for cat in CATEGORIES]
 THEMES = {
     'light': dict(card='#ffffff', panel='#f6f8fa', ink='#1f2328', ink2='#59636e', muted='#5f6872', hair='#d1d9e0',
                   code='#ffffff', headtext='#424a53', tree='#8c959f', spine='#1d5b92', on='#ffffff', hub='#027d6e',
@@ -191,7 +195,7 @@ def role_colour(role, theme):
         return text_colour(T['hub'], T['panel'], 4.8)
     if role.startswith('g'):
         k, _, kind = role[1:].partition('-')
-        base = PALETTE[int(k)][0 if theme == 'light' else 1]
+        base = PALETTE[COLOUR[int(k)]][0 if theme == 'light' else 1]
         under = T['card'] if theme == 'light' else T['panel']
         if kind == '':
             return base
@@ -940,12 +944,12 @@ def build(cv):
     draw_key(cv, xd + 10, y + hd + 14, colw3 - 12)
     y += hrow + GAP
 
-    # ---- row D: evaluate, one column per group, each in the order of a calculation
+    # ---- row D: evaluate, one column per group (a group of BELOW under another one), each in the order of a calculation
     ev = members('evaluate')
-    cats = sorted({CAT[a] for a in ev}, key=CATEGORIES.index)
+    cats = sorted({CAT[a] for a in ev} - set(BELOW), key=CATEGORIES.index)
     workflow = {'evaluation: Matsubara sums': 'DiagramIntegrand → MatsubaraSum → AnalyticContinuation'}
 
-    def eval_column(s, x0, y0, cat, width):
+    def eval_group(s, x0, y0, cat, width):
         names_ = [a for a in ev if CAT[a] == cat]
         funcs = [a for a in names_ if KIND[a] != 'data']
         heads = [a for a in names_ if KIND[a] == 'data']
@@ -957,6 +961,12 @@ def build(cv):
             yy += 3
         yy += draw_forest(s, x0, yy, funcs, width, keep_order=True) + 4
         yy += flow_chips(s, x0, yy, width, heads, gap=4, row=20, pack=True)
+        return yy - y0
+
+    def eval_column(s, x0, y0, cat, width):
+        yy = y0 + eval_group(s, x0, y0, cat, width)
+        for other in (c for c in CATEGORIES if BELOW.get(c) == cat):
+            yy += 10 + eval_group(s, x0, yy + 10, other, width)
         return yy - y0
 
     total = inner - 2 * PAD - 2 * 16

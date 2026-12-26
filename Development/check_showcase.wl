@@ -42,6 +42,8 @@
      of all the orders together). \val{Key} is a value quoted in the text, computed by make_figures.wl, and is never
      compared with an output. The table figures/parquet_table.tex stands for the values it is made of.
    - A string (the TikZ code of DiagramToTikZ): \inputfigure{NAME} with figures/NAME.tex written by make_figures.wl.
+   - A listing: \outputlisting{NAME}, compared with figures/NAME.txt, the output as Mathematica prints it (OutputForm),
+     spaces and line breaks aside.
    - Part of an output shown (some orders of a sum, the first orders of a formula, an element of a list or association
      whose orders are left out in the others) passes, and is listed at the end: the text must say what is shown.
    - A block preceded by the line "% not run" (or "% not run: why") in the .tex is only parsed: installation lines, paths;
@@ -224,6 +226,9 @@ matchItem[out_, item_] := Switch[item["Kind"],
    "formula", matchFormula[out, item],
    "table", matchTable[out, item],
    "raw", If[StringQ[out], If[StringTrim[out] === StringTrim[item["Text"]], True, "the TikZ code differs from figures/" <> item["Name"] <> ".tex"], None],
+   "listing", With[{file = readFile[item["Name"] <> ".txt"], plain = StringDelete[#, WhitespaceCharacter] &},
+    If[! StringQ[file], "missing figures/" <> item["Name"] <> ".txt",
+     If[plain[ToString[out, OutputForm, PageWidth -> Infinity]] === plain[file], True, "the output differs from figures/" <> item["Name"] <> ".txt"]]],
    _, None];
 
 matchSum[out_, item_] := Module[{rows = item["Rows"], files, sizing, pictures, e, orders, label, problems = {}, shownOrders, notShown, m, name},
@@ -355,6 +360,7 @@ describe[item_] := Switch[item["Kind"],
    "outval", "\\outval" <> If[StringQ[item["Entry"]], "[" <> item["Entry"] <> "]", ""] <> "{" <> item["Key"] <> "}",
    "table", item["Name"] <> ".tex",
    "raw", item["Name"] <> ".tex",
+   "listing", item["Name"] <> ".txt",
    _, "?"];
 
 (* the items after a block: an ordersum whose bands are not orders gives one item per band; \inputfigure is a sum when
@@ -366,6 +372,7 @@ itemsOf[block_] := Flatten[Function[it, Switch[it["kind"],
        Table[<|"Kind" -> "sum", "Rows" -> {r}, "Line" -> it["line"], "Used" -> False|>, {r, it["rows"]}]],
       "formula", <|"Kind" -> "formula", "Name" -> it["name"], "Line" -> it["line"], "Used" -> False|>,
       "outval", <|"Kind" -> "outval", "Key" -> it["key"], "Entry" -> it["entry"], "Line" -> it["line"], "Used" -> False|>,
+      "listing", <|"Kind" -> "listing", "Name" -> it["name"], "Line" -> it["line"], "Used" -> False|>,
       "value", Nothing,
       "figure", Which[
        StringQ[readFile[it["name"] <> ".terms"]], <|"Kind" -> "sum", "Rows" -> {<|"label" -> Null, "name" -> it["name"]|>}, "Line" -> it["line"],

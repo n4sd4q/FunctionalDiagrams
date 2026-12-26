@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/n4sd4q/FunctionalDiagrams/releases/latest"><img src="https://img.shields.io/github/v/release/n4sd4q/FunctionalDiagrams?label=release&color=18587E" alt="latest release"></a>
   <img src="https://img.shields.io/badge/Mathematica-12.1%2B-18587E" alt="Mathematica 12.1 or later">
-  <a href="Tests/RunTests.out"><img src="https://img.shields.io/badge/tests-899%20passed-2E7D32" alt="899 tests passed"></a>
+  <a href="Tests/RunTests.out"><img src="https://img.shields.io/badge/tests-917%20passed-2E7D32" alt="917 tests passed"></a>
   <a href="https://github.com/n4sd4q/FunctionalDiagrams/actions/workflows/consistency.yml"><img src="https://github.com/n4sd4q/FunctionalDiagrams/actions/workflows/consistency.yml/badge.svg" alt="consistency check"></a>
   <img src="https://img.shields.io/badge/license-GPL--3.0--or--later-18587E" alt="GNU GPL v3 or later">
 </p>
@@ -82,7 +82,7 @@ problems: the guide on [Installation](https://n4sd4q.github.io/FunctionalDiagram
   and phonons; with the Nambu propagator as the variable, the gap and the particle–particle kernel; Potthoff's self-energy functional.
 - **Exact equations.** Dyson, Bethe–Salpeter, parquet, Schwinger–Dyson and Hedin's equations, drawn with blobs and compared order by order with perturbation theory.
 - **Response functions.** The density response with its vertex corrections, conserving approximations, the Ward identity.
-- **Matsubara sums.** In closed form, with the analytic continuation and the imaginary part; the integrals over the momenta are left.
+- **Matsubara sums.** In closed form, with the analytic continuation and the imaginary part; the integrals over the momenta are left. On a small cluster or a grid of times, each diagram is written as an Einstein sum, a contraction of arrays, ready to be evaluated.
 - **Pictures and formulas.** Diagrams in the style of many-body papers, in a notebook or as TikZ, and formulas as LaTeX.
 - **Other theories.** A theory is declared by its fields, its propagators and its vertices: real and complex bosons, fermions, phonons, disorder. The second part of the
   showcase treats φ⁴ theory to two loops, QED at one loop and the diagrams of QCD.
@@ -238,7 +238,7 @@ sums are compared with a direct summation over the frequencies and with the cutt
 integration in non-integer dimension, and both with textbook results; the density response to second order in *U*, from the forty-five
 diagrams of its proper part and their frequency sums, with the exact diagonalisation of the Hubbard model on two sites. To fifth order the self-energy has as many diagrams as
 their enumeration requires ([Kugler, 2018](https://doi.org/10.1103/PhysRevE.98.023303)). The code printed in the showcase, in the guides and on
-this page gives what is shown after it; the test suite (`Tests/RunTests.wl`, 899 tests) passes.
+this page gives what is shown after it; the test suite (`Tests/RunTests.wl`, 922 tests) passes.
 
 ## Related software
 

@@ -16,7 +16,7 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
   (Feynman integrals in dimensional regularization: loop integrals of the diagrams, one-loop integrals in closed form,
   Laurent expansion in ε, infrared rearrangement, renormalization-group functions from Z factors), `10_qed` (QED at one
   loop: Dirac algebra in d, `QEDIntegrand`, `IntegrateOneLoop`, Feynman-parameter integrals, form factors), `11_effective_actions` (the 1PI and 2PI
-  effective actions, traces, Potthoff's functionals, zero dimensions; 09, 10 and 11 are concatenated before 08), `08_footer` (`$publicNames`, load-time checks, the banner and the update check of a notebook session, end of the
+  effective actions, traces, Potthoff's functionals, zero dimensions), `12_einsum` (diagrams as Einstein sums, `DiagramEinsum`; 09 to 12 are concatenated before 08), `08_footer` (`$publicNames`, load-time checks, the banner and the update check of a notebook session, end of the
   package).
 - `Examples.wl` — the guided tour as a script. `Examples.nb` is generated from it:
   `python3 Development/make_notebook.py Examples.wl Examples.nb`. Edit the `.wl`, never the `.nb`.
@@ -41,7 +41,8 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
   `figures/parquet_table.tex`, long formulas split) and pdflatex. In the `.tex`, `\begin{ordersum}{lhs}
   \orderrow{V^2}{name_2} ... \end{ordersum}` draws a sum with one coloured band per order (its left-hand side never
   alone at the foot of a page), `\figuresum{lhs}{name}` a plain sum (as a displayed formula, never at the top of a page
-  apart from the line that introduces it), `\formula{name}` a formula, `\val{Key}` a value of `values.txt` quoted in the
+  apart from the line that introduces it), `\formula{name}` a formula, `\outputlisting{name}` an association
+  as Mathematica prints it (`figures/name.txt`, by `writeListing`), `\val{Key}` a value of `values.txt` quoted in the
   text, `\outval{Key}` (typeset as `\val`) a value that the code block before it gives (`\outval[N]{Key}` when the output
   is the entry N of the value shown, `\outval[Total]{Key}` the sum of its entries). The pictures are small:
   `pictureOptions` in `make_figures.wl`. `Development/check_showcase.wl` (Mathematica, about two minutes) runs every code
