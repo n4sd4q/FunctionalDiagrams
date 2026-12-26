@@ -41,7 +41,8 @@ developer (language, machine, local workflow) go in `CLAUDE.local.md`, which is 
   `figures/parquet_table.tex`, long formulas split) and pdflatex. In the `.tex`, `\begin{ordersum}{lhs}
   \orderrow{V^2}{name_2} ... \end{ordersum}` draws a sum with one coloured band per order (its left-hand side never
   alone at the foot of a page), `\figuresum{lhs}{name}` a plain sum (as a displayed formula, never at the top of a page
-  apart from the line that introduces it), `\formula{name}` a formula, `\val{Key}` a value of `values.txt` quoted in the
+  apart from the line that introduces it), `\formula{name}` a formula, `\outputlisting{name}` an association
+  as Mathematica prints it (`figures/name.txt`, by `writeListing`), `\val{Key}` a value of `values.txt` quoted in the
   text, `\outval{Key}` (typeset as `\val`) a value that the code block before it gives (`\outval[N]{Key}` when the output
   is the entry N of the value shown, `\outval[Total]{Key}` the sum of its entries). The pictures are small:
   `pictureOptions` in `make_figures.wl`. `Development/check_showcase.wl` (Mathematica, about two minutes) runs every code

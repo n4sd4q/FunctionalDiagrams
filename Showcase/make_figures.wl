@@ -3,7 +3,7 @@
 (* The figures and the numbers of the showcase (FunctionalDiagrams_Showcase.pdf). Every picture is drawn by the package
    (DiagramToTikZ) and written to figures/NAME.terms, one term per block: the weight in LaTeX, a separator line, the
    tikzpicture. A sum with several orders is written order by order, to NAME_0.terms, NAME_1.terms, ... Formulas are
-   written by ExpressionToLaTeX to figures/formula_NAME.tex. The checks, the numbers of diagrams and the timings go to
+   written by ExpressionToLaTeX to figures/formula_NAME.tex, an association to figures/NAME.txt. The checks, the numbers of diagrams and the timings go to
    figures/values.txt (lines "name :: value"). assemble.py turns all this into LaTeX, and build_pdf.sh typesets the
    showcase.
 
@@ -45,6 +45,10 @@ writePicture[name_String, e_, ext_List, opts___] := Module[{parts = DiagramToTik
 writeFormula[name_String, e_, opts___] := With[{tex = ExpressionToLaTeX[Lookup[Association[Cases[{opts}, _Rule]], "Display", Identity][e],
      Sequence @@ DeleteCases[{opts}, "Display" -> _]]},
    Export["figures/formula_" <> name <> ".tex", tex, "Text"]; Print[name, ": ", tex]];
+(* an association as Mathematica prints it (OutputForm), one entry on each line, to figures/NAME.txt *)
+writeListing[name_String, e_Association] := (
+   Export["figures/" <> name <> ".txt", "<|" <> StringRiffle[StringTake[ToString[Association[#], OutputForm, PageWidth -> Infinity], {3, -3}] & /@
+       Normal[e], ",\n  "] <> "|>\n", "Text"]; Print[name, ": listing"]);
 (* orderPart: OrderPart remembered, as most sums are both counted and written *)
 orderPart[e_, v_, m_] := orderPart[e, v, m] = OrderPart[e, v, m];
 (* the terms of the orders ms in the coupling or interaction line v, written to NAME_m.terms. The whole sum is drawn at
@@ -593,6 +597,8 @@ sigma2Cut = timed["Sigma(2) cutting rules", CuttingRuleImaginaryPart[selfEnergy2
     "LoopMomenta" -> {p1, p2}]];
 writeValue["check cutting rules Sigma2", {CheckCuttingRules[selfEnergy2, twoPoint, gasRules, w -> omega, "SpinDegeneracy" -> 2],
    If[sigma2Imaginary === sigma2Cut, 0, 1]}];
+(* the exchange diagram as an Einstein sum *)
+writeListing["einsum_exchange", First[DiagramEinsum[selfEnergy2, {x, y}]]];
 (* self-energy insertions: the second-order diagrams of the perturbative self-energy that are not skeletons have a double
    pole, which gives the derivative of the Fermi function *)
 insertions2 = SimplifyDiagrams[OrderPart[selfEnergyPerturbative - skeletonSelfEnergy, InteractionPotential, 2]];

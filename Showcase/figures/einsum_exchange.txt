@@ -1,0 +1,4 @@
+<|Weight -> 1,
+  Rule -> {{x, z2}, {z1, y}, {z2, z1}, {x, z1}, {y, z2}} -> {x, y},
+  Lines -> {BareGreenFunction, BareGreenFunction, BareGreenFunction, InteractionPotential, InteractionPotential},
+  Internal -> {z1, z2}|>
