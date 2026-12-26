@@ -177,7 +177,7 @@ if os.path.isdir(guides):
     known = set(public) | set(code_symbols(package)) | {
         'Integrate', 'Moment', 'PoissonDistribution', 'FunctionalDiagrams', 'Needs', 'Get', 'Put', 'Export', 'Print', 'ToString', 'AbsoluteTiming', 'SetOptions',
         'Options', 'SystemOpen', 'NotebookOpen', 'FindFile', 'PacletInstall', 'PacletFind', 'PacletObject', 'PacletUninstall',
-        'PacletDirectoryLoad', '$UserBaseDirectory', '$Version', 'Times', 'LightDarkSwitched', 'Remove',
+        'PacletDirectoryLoad', '$UserBaseDirectory', '$Version', 'Times', 'LightDarkSwitched', 'Remove', 'Normal',
         'ArrayFlatten', 'Einsum', '$Spins', 'DOp', 'FockSpace', 'PlusHC', 'ThermalExpectation',      # the last six, of Summa and of FermiWick
         'C', 'D', 'E', 'I', 'K', 'N', 'O', 'Beta', 'Gamma', 'GreenFunction'}
     code = {name: re.findall(r'```mathematica\n(.*?)```', text, re.S) for name, text in pages.items()}
