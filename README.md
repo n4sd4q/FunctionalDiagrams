@@ -82,7 +82,7 @@ problems: the guide on [Installation](https://n4sd4q.github.io/FunctionalDiagram
   and phonons; with the Nambu propagator as the variable, the gap and the particle–particle kernel; Potthoff's self-energy functional.
 - **Exact equations.** Dyson, Bethe–Salpeter, parquet, Schwinger–Dyson and Hedin's equations, drawn with blobs and compared order by order with perturbation theory.
 - **Response functions.** The density response with its vertex corrections, conserving approximations, the Ward identity.
-- **Matsubara sums.** In closed form, with the analytic continuation and the imaginary part; the integrals over the momenta are left.
+- **Matsubara sums.** In closed form, with the analytic continuation and the imaginary part; the integrals over the momenta are left. On a small cluster or a grid of times, each diagram is written as an Einstein sum, a contraction of arrays, ready to be evaluated.
 - **Pictures and formulas.** Diagrams in the style of many-body papers, in a notebook or as TikZ, and formulas as LaTeX.
 - **Other theories.** A theory is declared by its fields, its propagators and its vertices: real and complex bosons, fermions, phonons, disorder. The second part of the
   showcase treats φ⁴ theory to two loops, QED at one loop and the diagrams of QCD.
