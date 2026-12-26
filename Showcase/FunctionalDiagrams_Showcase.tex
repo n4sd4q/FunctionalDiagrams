@@ -1464,8 +1464,8 @@ $n_F(\xi+\Sigma^{(1)})=n_F(\xi)+\Sigma^{(1)}n_F^{\prime}(\xi)+\cdots$, which the
 (section~\ref{sec:lw}) takes into account. They are static; in the bubble the same insertions make the imaginary part a sum of derivatives of delta
 functions, $\delta^{\prime}(\omega-\epsilon)$ (\val{CheckDeltaPrime}), and the cutting rules follow them.
 
-\paragraph{Diagrams on a grid} The sums above are for lines with one pole and a system invariant under translations. With
-any other propagator a diagram is evaluated on the points themselves: each line is a matrix, and the diagram a contraction
+\paragraph{Diagrams on a grid} The sums above need a system invariant under translations, and lines that are rational functions of the
+frequency. With any other propagator a diagram is evaluated on the points themselves: each line is a matrix, and the diagram a contraction
 of matrices, an Einstein sum over its internal points. \pkg{DiagramEinsum} writes each term in this form, so that a
 self-energy, a vertex or a functional can be computed on a small cluster or on a grid of imaginary times. The exchange
 diagram of $\Sigma^{(2)}$:
