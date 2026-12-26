@@ -6,8 +6,8 @@ authors:
   - family-names: Africani
     given-names: Nazzareno
     affiliation: "SISSA, Trieste"
-version: 2.7.1
-date-released: 2026-12-24
+version: 2.8.0
+date-released: 2026-12-26
 license: GPL-3.0-or-later
 repository-code: "https://github.com/n4sd4q/FunctionalDiagrams"
 url: "https://github.com/n4sd4q/FunctionalDiagrams"

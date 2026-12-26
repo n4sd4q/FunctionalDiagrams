@@ -217,7 +217,7 @@ $FunctionalDiagramsUpdateCheck::usage = "$FunctionalDiagramsUpdateCheck is True 
 
 Begin["`Private`"];
 
-$FunctionalDiagramsVersion = "2.7.1";
+$FunctionalDiagramsVersion = "2.8.0";
 
 (* ========================================================================= *)
 (*  1. Notation and declarations                                             *)

@@ -41,27 +41,26 @@ Z0 = Exp[-IntegralOver[Gup[x, y] eub[x] ** eu[y], {x, y}] -
     IntegralOver[Gdn[x, y] edb[x] ** ed[y], {x, y}]];
 hubbard = U IntegralOver[upbar[z] ** up[z] ** dnbar[z] ** dn[z], {z}];
 phi = LuttingerWardFunctional[Z0, hubbard, 4, {Gup -&gt; Gup, Gdn -&gt; Gdn}];
-sigma = Table[DiagramTerms[OrderPart[SelfEnergy[phi, Gup, {x, y}], U, n]],
-   {n, 2, 4}];
-Length /@ sigma</code></pre><button type="button" data-copy>Copy</button></div>
+sigma = Table[OrderPart[SelfEnergy[phi, Gup, {x, y}], U, n], {n, 2, 4}];
+Length /@ DiagramTerms[sigma]</code></pre><button type="button" data-copy>Copy</button></div>
 <pre class="out"><code>{1, 2, 9}</code></pre>
 <p>The first order is the Hartree term, a shift of the levels that at half filling cancels with the chemical potential.</p>
 <h3 id="a-diagram-is-an-einstein-sum"><a href="#a-diagram-is-an-einstein-sum">A diagram is an Einstein sum</a></h3>
-<p>The points of a diagram are the indices, and its lines the tensors, matrices in site and time. Summa takes any labels, so that those of the diagram can stay as they are. A diagram is read as its weight, its lines and the number of its internal points:</p>
-<div class="code"><pre><code>read[term_] := Module[{f = term /. IntegralOver[a_, _] :&gt; a /. U -&gt; 1, lines},
-   lines = Cases[{f}, h : (Gup | Gdn)[__] :&gt; h, {0, Infinity}];
-   lines = Flatten[Table[ConstantArray[List @@ h, Exponent[f, h]], {h, Union[lines]}], 1];
-   {f /. (Gup | Gdn)[__] -&gt; 1, lines,
-    Length[Complement[Union @@ lines, {x, y}]]}];
-rules = Map[read, sigma, {2}];
-rules[[1, 1]]</code></pre><button type="button" data-copy>Copy</button></div>
-<pre class="out"><code>{-1, {{x, y}, {y, x}, {x, y}}, 0}</code></pre>
-<p>The ring and the time are uniform, and it is enough to have the point <code>y</code> at the first site and at the time zero: the lines that reach it become vectors. Every internal point has a sum over the sites and an integral over the time, here a sum with the step <code>step</code>:</p>
+<p>The points of a diagram are the indices, and its lines the tensors, matrices in site and time. <code><a class="function" href="functions.html#DiagramEinsum">DiagramEinsum</a></code> writes each diagram in this form, given the external labels:</p>
+<div class="code"><pre><code>rules = DiagramEinsum[sigma, {x, y}];
+Column[InputForm /@ Normal[rules[[1, 1]]]]</code></pre><button type="button" data-copy>Copy</button></div>
+<pre class="out"><code>"Weight" -&gt; -U^2
+"Rule" -&gt; {{x, y}, {y, x}, {x, y}} -&gt; {x, y}
+"Lines" -&gt; {Gdn, Gdn, Gup}
+"Internal" -&gt; {}</code></pre>
+<p><code>"Rule"</code> has the labels of each line, in the order of its arguments, and those of the result; <code>"Lines"</code> the propagators in the same order; <code>"Internal"</code> the integrated labels, of which the second order has none; <code>"Weight"</code> the coefficient, with the power of <i>U</i>.</p>
+<p><a href="https://n4sd4q.github.io/Summa/">Summa</a> takes such a rule as it is, with a matrix for each line. The two spins have the same propagator, a matrix <code>g</code>. The ring and the time are uniform, and it is enough to have the point <code>y</code> at the first site and at the time zero: the lines that reach it become vectors. Every internal point has a sum over the sites and an integral over the time, here a sum with the step <code>step</code>:</p>
 <div class="code"><pre><code>Needs["Summa`"]
-column[{weight_, lines_, inner_}, g_, step_] := weight step^inner Einsum[
-    (DeleteCases[#, y] &amp; /@ lines) -&gt; {x},
-    Sequence @@ (Which[Last[#] === y, g[[All, 1]], First[#] === y, g[[1]],
-         True, g] &amp; /@ lines)];</code></pre><button type="button" data-copy>Copy</button></div>
+column[d_, g_, step_, u_] := With[{lines = d["Rule"][[1]]},
+   (d["Weight"] /. U -&gt; u) step^Length[d["Internal"]] Einsum[
+     (DeleteCases[#, y] &amp; /@ lines) -&gt; {x},
+     Sequence @@ (Which[Last[#] === y, g[[All, 1]], First[#] === y, g[[1]],
+          True, g] &amp; /@ lines)]];</code></pre><button type="button" data-copy>Copy</button></div>
 <h3 id="dysons-equation-on-the-ring"><a href="#dysons-equation-on-the-ring">Dyson’s equation on the ring</a></h3>
 <p>The self-energy and the propagator are found together, by iteration. At half filling the interaction is written with <i>n</i> − 1/2, and the diagonal of G at equal times is the mean of its two sides. The result is the double occupancy <i>D</i> of a site, since <i>U</i>(<i>D</i> − 1/4) is the trace of ΣG for one spin and one site:</p>
 <div class="code"><pre><code>sites = 6; beta = 2; k = 2. Pi Range[0, sites - 1]/sites; energy = -2 Cos[k];
@@ -81,8 +80,8 @@ double[u_, order_, times_] := Module[
      {r, 0, sites - 1}, {m, 1 - times, times - 1}];
    g = g0 = uniform[table[[#1, #2 + times]] &amp;, times];
    While[change &gt; 10^-7,
-    s = fill[Sum[u^(n + 1) Total[column[#, g, step] &amp; /@ rules[[n]]],
-       {n, order - 1}]];
+    s = fill[Total[column[#, g, step, u] &amp; /@
+        Flatten[Take[rules, order - 1]]]];
     new = LinearSolve[IdentityMatrix[sites times] - step^2 g0 . s, g0];
     change = Max[Abs[new - g]]; g = (new + g)/2];
    1/4 + step Total[s[[1]] g[[All, 1]]]/u];

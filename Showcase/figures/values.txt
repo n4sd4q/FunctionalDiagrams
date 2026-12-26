@@ -1,4 +1,4 @@
-version :: {"2.7.1", "15.0.0 for Linux x86 (64-bit) (May 19, 2026)"}
+version :: {"2.8.0", "15.0.0 for Linux x86 (64-bit) (May 19, 2026)"}
 maximum order :: 3
 seconds G :: 0.2
 counts G :: {1, 2, 10, 74}

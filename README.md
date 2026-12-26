@@ -43,7 +43,7 @@ The package needs Mathematica 12.1 or later. Install the paclet of the latest
 [release](https://github.com/n4sd4q/FunctionalDiagrams/releases) once:
 
 ```mathematica
-PacletInstall["https://github.com/n4sd4q/FunctionalDiagrams/releases/download/v2.7.1/FunctionalDiagrams-2.7.1.paclet"]
+PacletInstall["https://github.com/n4sd4q/FunctionalDiagrams/releases/download/v2.8.0/FunctionalDiagrams-2.8.0.paclet"]
 ```
 
 then load it in every session:

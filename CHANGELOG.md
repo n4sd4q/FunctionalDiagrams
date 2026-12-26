@@ -9,7 +9,7 @@ The versions are MAJOR.MINOR.PATCH (semantic versioning), read for this package 
 
 Changes to the documents alone need no release; they are listed under the next version.
 
-## Unreleased
+## 2.8.0 (2026-12-26)
 
 - `DiagramEinsum[diagrams, {x, y, ...}]` writes each term of a sum of diagrams as an Einstein sum, for its evaluation on a grid: the weight, the labels of the lines, in the form
   `{{x, z}, {z, y}} -> {x, y}` of `Einsum` of the package [Summa](https://n4sd4q.github.io/Summa/), the heads of the lines and the integrated labels. The guide *From diagrams to numbers* uses it.
