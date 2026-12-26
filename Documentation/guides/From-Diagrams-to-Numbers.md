@@ -33,11 +33,14 @@ The points of a diagram are the indices, and its lines the tensors, matrices in 
 
 ```mathematica
 rules = DiagramEinsum[sigma, {x, y}];
-InputForm[rules[[1, 1]]]
+Column[InputForm /@ Normal[rules[[1, 1]]]]
 ```
 
 ```text
-<|"Weight" -> -U^2, "Rule" -> {{x, y}, {y, x}, {x, y}} -> {x, y}, "Lines" -> {Gdn, Gdn, Gup}, "Internal" -> {}|>
+"Weight" -> -U^2
+"Rule" -> {{x, y}, {y, x}, {x, y}} -> {x, y}
+"Lines" -> {Gdn, Gdn, Gup}
+"Internal" -> {}
 ```
 
 `"Rule"` has the labels of each line, in the order of its arguments, and those of the result; `"Lines"` the propagators in the same order; `"Internal"` the integrated labels, of which the second order has none; `"Weight"` the coefficient, with the power of *U*.
